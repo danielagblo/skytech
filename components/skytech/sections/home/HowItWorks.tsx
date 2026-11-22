@@ -77,7 +77,7 @@ export default function HowItWorks() {
                 />
               </div>
               <div className="absolute bottom-3 right-3 rounded-full bg-[#d5f5a8] px-3 py-1.5 text-xs font-medium text-[#161616] shadow-sm">
-                <Link href="#offers" className="inline-flex items-center gap-1.5">
+                <Link href="#pricing" className="inline-flex items-center gap-1.5">
                   See the offers
                   <span aria-hidden>↗</span>
                 </Link>

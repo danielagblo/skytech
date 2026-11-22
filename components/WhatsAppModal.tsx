@@ -5,6 +5,7 @@ import { createContext, useContext } from "react";
 import BottomSheet from "@/components/skytech/ui/BottomSheet";
 import WhatsAppOfferForm from "@/components/skytech/sections/landing/WhatsAppOfferForm";
 import { WHATSAPP_NUMBER } from "@/app/lib/whatsapp";
+import { useDiscountClaim } from "@/components/DiscountClaimModal";
 
 export interface WhatsAppPackageGroup {
   group: string;
@@ -43,6 +44,7 @@ export function WhatsAppModalProvider({
   const [isOpen, setIsOpen] = useState(false);
   const [selectedPackage, setSelectedPackage] = useState<WhatsAppOpenOptions>({});
   const number = whatsapp || WHATSAPP_NUMBER;
+  const { openDiscountClaim } = useDiscountClaim();
 
   const open = useCallback((arg?: string | WhatsAppOpenOptions) => {
     setSelectedPackage(arg && typeof arg === "object" ? arg : {});
@@ -61,6 +63,7 @@ export function WhatsAppModalProvider({
         <WhatsAppOfferForm
           extended
           onClose={close}
+          onComplete={openDiscountClaim}
           whatsappNumber={number}
           packageName={selectedPackage.packageName}
           packagePrice={selectedPackage.packagePrice}

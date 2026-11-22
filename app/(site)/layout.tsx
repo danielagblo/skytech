@@ -7,6 +7,8 @@ import { getAffiliates } from '../lib/affiliates';
 import FilmFrame from '../../components/skytech/layout/FilmFrame';
 import SmoothScroll from '../../components/skytech/layout/SmoothScroll';
 import { WhatsAppModalProvider } from '../../components/WhatsAppModal';
+import { DiscountClaimProvider } from '../../components/DiscountClaimModal';
+import HashScroll from '../../components/skytech/layout/HashScroll';
 
 export async function generateMetadata() {
   const settings = await getSettings();
@@ -45,17 +47,20 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <SmoothScroll>
-      <WhatsAppModalProvider whatsapp={settings.whatsapp}>
-        <div className="studio-page min-h-screen">
-          <Suspense fallback={null}>
-            <AnalyticsTracker />
-          </Suspense>
-          <FilmFrame>
-            <main>{children}</main>
-          </FilmFrame>
-          <Footer latestPosts={latestPosts} sponsors={sponsors} settings={settings} />
-        </div>
-      </WhatsAppModalProvider>
+      <DiscountClaimProvider>
+        <WhatsAppModalProvider whatsapp={settings.whatsapp}>
+          <HashScroll />
+          <div className="studio-page min-h-screen">
+            <Suspense fallback={null}>
+              <AnalyticsTracker />
+            </Suspense>
+            <FilmFrame>
+              <main>{children}</main>
+            </FilmFrame>
+            <Footer latestPosts={latestPosts} sponsors={sponsors} settings={settings} />
+          </div>
+        </WhatsAppModalProvider>
+      </DiscountClaimProvider>
     </SmoothScroll>
   );
 }

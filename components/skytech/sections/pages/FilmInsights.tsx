@@ -145,7 +145,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
               <Link href="/services" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#161616]">
                 See the services
               </Link>
-              <Link href="/pricing" className="rounded-full bg-black/20 px-4 py-2 text-sm text-white">
+              <Link href="/#pricing" className="rounded-full bg-black/20 px-4 py-2 text-sm text-white">
                 See the offers
               </Link>
             </div>

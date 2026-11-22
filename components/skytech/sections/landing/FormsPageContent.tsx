@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { trackGtagPageView } from "@/app/lib/gtag";
 import WhatsAppOfferForm from "@/components/skytech/sections/landing/WhatsAppOfferForm";
 import ClientsCarousel from "@/components/skytech/sections/home/ClientsCarousel";
+import { useDiscountClaim } from "@/components/DiscountClaimModal";
 
 interface Partner {
   name: string;
@@ -16,6 +17,8 @@ interface Partner {
 }
 
 export default function FormsPageContent({ partners }: { partners: Partner[] }) {
+  const { openDiscountClaim } = useDiscountClaim();
+
   useEffect(() => {
     trackGtagPageView("/forms");
   }, []);
@@ -29,6 +32,7 @@ export default function FormsPageContent({ partners }: { partners: Partner[] }) 
             showReturn={false}
             showWhatsAppLabel={false}
             subtitle="Tell us a little about you. We'll take it from there."
+            onComplete={openDiscountClaim}
           />
         </div>
       </section>

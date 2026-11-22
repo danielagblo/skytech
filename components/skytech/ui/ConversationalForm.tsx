@@ -1,6 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+
+gsap.registerPlugin(useGSAP);
 
 export type ConversationalStep = {
   id: string;
@@ -34,7 +38,7 @@ export function ChoiceList<T extends string>({
             className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-sm transition ${
               active
                 ? "border-[#161616] bg-[#161616] font-medium text-white"
-                : "border-black/10 bg-[#f6f6f4] text-[#161616] hover:border-[#161616]"
+                : "border-black/10 bg-white text-[#161616] hover:border-[#161616]"
             }`}
           >
             <span>{option}</span>
@@ -72,10 +76,11 @@ export function ConversationalForm({
   const last = safeIndex >= steps.length - 1;
   const progress = steps.length ? ((safeIndex + 1) / steps.length) * 100 : 0;
   const bodyRef = useRef<HTMLDivElement>(null);
+  const stepRef = useRef<HTMLDivElement>(null);
   const armedStep = useRef<string | null>(null);
   const [blockedStep, setBlockedStep] = useState<string | null>(null);
-  const blocked = blockedStep === step.id;
-  const canContinue = step.valid || Boolean(step.optional);
+  const blocked = Boolean(step && blockedStep === step.id);
+  const canContinue = Boolean(step && (step.valid || step.optional));
 
   useEffect(() => {
     const field = bodyRef.current?.querySelector<HTMLElement>(
@@ -83,6 +88,23 @@ export function ConversationalForm({
     );
     field?.focus();
   }, [step?.id]);
+
+  useGSAP(
+    () => {
+      if (!stepRef.current) return;
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        gsap.set(stepRef.current, { opacity: 1, y: 0 });
+        return;
+      }
+      gsap.fromTo(
+        stepRef.current,
+        { opacity: 0, y: 14 },
+        { opacity: 1, y: 0, duration: 0.35, ease: "power2.out" },
+      );
+    },
+    { dependencies: [step?.id] },
+  );
 
   if (!step) return null;
 
@@ -105,7 +127,7 @@ export function ConversationalForm({
     goNext();
   };
 
-  const primary = "rounded-full bg-[#161616] hover:bg-black";
+  const primary = "rounded-full bg-[#161616] shadow-[0_10px_28px_rgba(22,22,22,0.18)] hover:bg-black";
 
   return (
     <form
@@ -128,14 +150,12 @@ export function ConversationalForm({
         </div>
       </div>
 
-      <div className="mt-8 text-left">
+      <div ref={stepRef} className="mt-8 text-left">
         <h3 className="font-display text-2xl font-medium tracking-tight text-[#161616]">
           {step.question}
         </h3>
         {step.hint && (
-          <p className="mt-2 text-sm leading-relaxed text-[#5C574F]">
-            {step.hint}
-          </p>
+          <p className="mt-2 text-sm leading-relaxed text-black/55">{step.hint}</p>
         )}
         <div ref={bodyRef} className="mt-4">
           {step.body}
@@ -153,7 +173,7 @@ export function ConversationalForm({
               armedStep.current = step.id;
             }}
             onClick={() => onIndexChange(safeIndex - 1)}
-            className="rounded-full border border-black/10 bg-white px-5 py-3 font-medium text-[#161616]"
+            className="rounded-full border border-black/10 bg-white px-5 py-3 font-medium text-[#161616] transition hover:border-[#161616]"
           >
             Back
           </button>
@@ -163,7 +183,7 @@ export function ConversationalForm({
             type="button"
             onClick={() => (last ? onSubmit() : onIndexChange(safeIndex + 1))}
             disabled={submitting}
-            className="rounded-full border border-black/10 px-5 py-3 font-medium text-black/50"
+            className="rounded-full border border-black/10 px-5 py-3 font-medium text-black/50 transition hover:text-[#161616]"
           >
             {last ? "Skip and finish" : "Skip"}
           </button>
@@ -174,14 +194,14 @@ export function ConversationalForm({
             armedStep.current = step.id;
           }}
           disabled={submitting || (!canContinue && blocked)}
-          className={`flex-1 rounded-full py-3.5 font-medium text-white transition disabled:cursor-not-allowed disabled:bg-black/20 ${
-            canContinue && !submitting ? primary : "bg-black/20"
+          className={`flex-1 rounded-full py-3.5 font-medium text-white transition disabled:cursor-not-allowed ${
+            canContinue && !submitting ? primary : "bg-[#161616]/25"
           }`}
         >
           {submitting ? "Sending..." : last ? submitLabel : "Continue"}
         </button>
       </div>
-      {footerNote && <div className="mt-4 text-center text-sm text-slate-500">{footerNote}</div>}
+      {footerNote && <div className="mt-4 text-center text-sm text-black/45">{footerNote}</div>}
     </form>
   );
 }

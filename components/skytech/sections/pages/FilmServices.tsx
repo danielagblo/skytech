@@ -112,7 +112,7 @@ export default function FilmServices({
                   <p className="mt-3 text-xs leading-relaxed text-black/45">{service.note}</p>
                 ) : null}
                 <Link
-                  href={service.href || "/pricing"}
+                  href={service.href || "/#pricing"}
                   className="mt-3 inline-block text-sm underline decoration-black/30 underline-offset-4"
                 >
                   See this offer
@@ -135,7 +135,7 @@ export default function FilmServices({
               ))}
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/pricing" className="rounded-full bg-[#161616] px-5 py-2.5 text-sm font-medium text-white">
+              <Link href="/#pricing" className="rounded-full bg-[#161616] px-5 py-2.5 text-sm font-medium text-white">
                 See the offers
               </Link>
               <BookMeetingButton className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-medium">

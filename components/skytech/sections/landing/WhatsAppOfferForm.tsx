@@ -1,17 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import { ChoiceList, ConversationalForm, type ConversationalStep } from "@/components/skytech/ui/ConversationalForm";
 import { LEAD_INDUSTRIES, LEAD_SERVICES } from "@/lib/crm-options";
 import { WHATSAPP_NUMBER } from "@/app/lib/whatsapp";
-import { WA_THANKYOU_KEY } from "@/app/lib/waThankYou";
 import { trackGtagLead } from "@/app/lib/gtag";
+import { useDiscountClaim } from "@/components/DiscountClaimModal";
+import type { DiscountClaimPayload } from "@/components/skytech/ui/DiscountClaimPopup";
 
 interface WhatsAppOfferFormProps {
   packageName?: string;
   packagePrice?: string;
   onClose?: () => void;
+  /** Explicit complete handler (preferred). Falls back to discount claim context. */
+  onComplete?: (payload: DiscountClaimPayload) => void;
   whatsappNumber?: string;
   /** Hide the Return button (e.g. embedded on the contact page). */
   showReturn?: boolean;
@@ -44,12 +46,14 @@ function WhatsAppOfferForm({
   packageName,
   packagePrice,
   onClose,
+  onComplete,
   whatsappNumber = DEFAULT_WHATSAPP,
   showReturn = true,
-  subtitle = "One last step to get on",
+  subtitle = "A few details so we know who to call.",
   showWhatsAppLabel = true,
 }: WhatsAppOfferFormProps) {
-  const router = useRouter();
+  const { openDiscountClaim } = useDiscountClaim();
+  const complete = onComplete || openDiscountClaim;
   const [step, setStep] = useState(0);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -70,7 +74,7 @@ function WhatsAppOfferForm({
   const advance = () => setStep((current) => current + 1);
 
   const fieldClass =
-    "w-full rounded-2xl border border-black/10 bg-[#f6f6f4] px-4 py-3.5 text-base text-[#161616] outline-none transition placeholder:text-black/35 focus:border-[#161616]";
+    "w-full rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-base text-[#161616] outline-none transition placeholder:text-black/35 focus:border-[#161616] focus:ring-1 focus:ring-[#161616]/10";
 
   const steps: ConversationalStep[] = [
     {
@@ -286,44 +290,38 @@ function WhatsAppOfferForm({
     }
 
     setSending(true);
-    try {
-      await Promise.allSettled([
-        fetch("/api/content/contact-submissions", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(leadPayload),
-        }),
-        ...crmRequests,
-        fetch("/api/sms/send", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            message,
-            recipients: [whatsappNumber],
-          }),
-        }),
-      ]);
-    } catch (error) {
-      console.error("Failed to save lead / send SMS:", error);
-    } finally {
-      setSending(false);
-    }
 
-    try {
-      sessionStorage.setItem(
-        WA_THANKYOU_KEY,
-        JSON.stringify({
+    // Fire-and-forget lead saves — do not block the discount popup on slow/hanging APIs.
+    void Promise.allSettled([
+      fetch("/api/content/contact-submissions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(leadPayload),
+      }),
+      ...crmRequests,
+      fetch("/api/sms/send", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
           message,
-          number: whatsappNumber,
-          name: name.trim(),
+          recipients: [whatsappNumber],
         }),
-      );
-    } catch {
-      // ignore storage failures
-    }
+      }),
+    ]).catch((error) => console.error("Failed to save lead / send SMS:", error));
 
+    const claimPayload = {
+      email: email.trim(),
+      name: name.trim(),
+      message,
+      number: whatsappNumber,
+    };
+
+    setSending(false);
+    // Close the sheet first, then open the discount claim so the two overlays don't fight.
     onClose?.();
-    router.push("/thank-you");
+    window.setTimeout(() => {
+      complete(claimPayload);
+    }, 320);
   };
 
   return (
@@ -335,30 +333,36 @@ function WhatsAppOfferForm({
       submitting={sending}
       submitLabel="Submit"
       intro={
-        <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-emerald-700">Skytech Ghana</p>
-          <h2 className="mt-2 text-3xl font-semibold tracking-tight text-slate-900">We&apos;re glad you&apos;re here</h2>
-          <p className="mt-2 text-base leading-relaxed text-slate-600">{subtitle}</p>
+        <div className="pr-8 text-center md:pr-10">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">Skytech Ghana</p>
+          <h2 className="mt-2 font-display text-[1.75rem] font-medium leading-tight tracking-tight text-[#161616] md:text-[2rem]">
+            Book a meeting
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-black/55 md:text-[15px]">{subtitle}</p>
           {packageName ? (
-            <p className="mt-3 text-sm font-semibold text-[#161616]">
+            <p className="mt-3 inline-flex rounded-full bg-[#d5f5a8] px-3 py-1 text-sm font-medium text-[#161616]">
               {packageName}
               {packagePrice ? ` · ${packagePrice}` : ""}
             </p>
           ) : null}
-          {showWhatsAppLabel && (
-            <p className="flex items-center justify-center gap-1.5 text-lg font-bold text-emerald-600">
-              <svg viewBox="0 0 24 24" className="h-5 w-5 fill-emerald-600">
+          {showWhatsAppLabel ? (
+            <p className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-[#161616]">
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-[#161616]" aria-hidden>
                 <path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.2.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.4.6.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z" />
               </svg>
-              What&apos;sApp chat
+              Continues on WhatsApp
             </p>
-          )}
+          ) : null}
         </div>
       }
       footerNote={
         showReturn && onClose ? (
-          <button type="button" onClick={onClose} className="font-semibold text-slate-600">
-            Return
+          <button
+            type="button"
+            onClick={onClose}
+            className="text-sm font-medium text-black/50 transition hover:text-[#161616]"
+          >
+            Close
           </button>
         ) : null
       }

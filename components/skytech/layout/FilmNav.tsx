@@ -6,6 +6,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { useLenis } from "lenis/react";
 import BookMeetingButton from "@/components/skytech/ui/BookMeetingButton";
 
 gsap.registerPlugin(useGSAP);
@@ -13,19 +14,28 @@ gsap.registerPlugin(useGSAP);
 const links = [
   { href: "/about", label: "About" },
   { href: "/services", label: "Services" },
-  { href: "/pricing", label: "Pricing" },
+  { href: "/#pricing", label: "Pricing", hash: "pricing" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
-];
+] as const;
 
 export default function FilmNav({ className = "" }: { className?: string }) {
   const pathname = usePathname();
+  const lenis = useLenis();
   const [open, setOpen] = useState(false);
+  const [hash, setHash] = useState("");
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     setOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    const syncHash = () => setHash(window.location.hash.replace(/^#/, ""));
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
   }, [pathname]);
 
   useEffect(() => {
@@ -72,6 +82,27 @@ export default function FilmNav({ className = "" }: { className?: string }) {
     { dependencies: [open] },
   );
 
+  const scrollToPricing = () => {
+    const target = document.getElementById("pricing");
+    if (!target) return false;
+    if (lenis) lenis.scrollTo(target, { offset: -24 });
+    else target.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.history.replaceState(null, "", "/#pricing");
+    setHash("pricing");
+    return true;
+  };
+
+  const onPricingClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.preventDefault();
+    setOpen(false);
+    if (pathname === "/") {
+      scrollToPricing();
+      return;
+    }
+    // Full navigation keeps the hash; App Router often drops it on soft navigations.
+    window.location.assign("/#pricing");
+  };
+
   return (
     <div className={`relative ${open ? "z-[70]" : "z-40"} ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-4">
@@ -94,8 +125,20 @@ export default function FilmNav({ className = "" }: { className?: string }) {
         <div className="flex items-center gap-2">
           <nav className="hidden items-center gap-1 rounded-full bg-white/80 px-2 py-1 text-sm md:flex">
             {links.map((item) => {
-              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return (
+              const isPricing = "hash" in item && item.hash === "pricing";
+              const active = isPricing
+                ? pathname === "/" && hash === "pricing"
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return isPricing ? (
+                <a
+                  key={item.href}
+                  href="/#pricing"
+                  onClick={onPricingClick}
+                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#d5f5a8]" : "hover:bg-black/5"}`}
+                >
+                  {item.label}
+                </a>
+              ) : (
                 <Link
                   key={item.href}
                   href={item.href}
@@ -132,8 +175,25 @@ export default function FilmNav({ className = "" }: { className?: string }) {
           >
             <div className="flex flex-col gap-0.5">
               {links.map((item) => {
-                const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
-                return (
+                const isPricing = "hash" in item && item.hash === "pricing";
+                const active = isPricing
+                  ? pathname === "/" && hash === "pricing"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+                return isPricing ? (
+                  <a
+                    key={item.href}
+                    data-mobile-link
+                    href="/#pricing"
+                    onClick={onPricingClick}
+                    className={`rounded-2xl px-4 py-3.5 text-[15px] font-medium transition ${
+                      active
+                        ? "bg-[#d5f5a8] text-[#161616]"
+                        : "text-[#161616] hover:bg-white/80 active:bg-white"
+                    }`}
+                  >
+                    {item.label}
+                  </a>
+                ) : (
                   <Link
                     key={item.href}
                     data-mobile-link

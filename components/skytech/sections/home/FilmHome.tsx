@@ -436,7 +436,7 @@ export default function FilmHome({
                 <BookMeetingButton className="inline-flex items-center gap-2 rounded-full bg-[#161616] px-5 py-2.5 text-sm font-medium text-white">
                   Book a meeting
                 </BookMeetingButton>
-                <a href="#offers" className="inline-flex items-center rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium">
+                <a href="#pricing" className="inline-flex items-center rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium">
                   See the offers
                 </a>
               </div>
@@ -723,7 +723,7 @@ export default function FilmHome({
 
       <section className="relative px-3 pb-4 md:px-5">
         <a
-          href="#offers"
+          href="#pricing"
           data-rise
           className="mx-auto block max-w-[1180px] overflow-hidden rounded-[28px] bg-[#161616] px-5 py-10 text-white md:px-10 md:py-14"
         >
@@ -850,7 +850,7 @@ export default function FilmHome({
         </div>
       </div>
 
-      <section id="offers" className="relative px-3 pb-4 md:px-5">
+      <section id="pricing" className="relative scroll-mt-24 px-3 pb-4 md:px-5">
         <div data-rise className="mx-auto max-w-[1180px] rounded-[28px] bg-[#f6f6f4] px-6 py-12 md:px-10">
           <h2 className="max-w-xl font-display text-4xl font-medium leading-[1.05] tracking-tight md:text-5xl">
             Choose the offer that fits. We take it from there.

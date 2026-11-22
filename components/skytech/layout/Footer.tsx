@@ -19,7 +19,6 @@ function Footer({ settings, className }: FooterProps) {
     currentPath === "/" ||
     currentPath === "/landing" ||
     currentPath === "/forms" ||
-    currentPath === "/thank-you" ||
     currentPath === "/contact";
 
   if (hide) return null;

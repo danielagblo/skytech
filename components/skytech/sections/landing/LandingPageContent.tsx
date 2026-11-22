@@ -7,6 +7,7 @@ import BottomSheet from "@/components/skytech/ui/BottomSheet";
 import WhatsAppOfferForm from "@/components/skytech/sections/landing/WhatsAppOfferForm";
 import ClientsCarousel from "@/components/skytech/sections/home/ClientsCarousel";
 import AnimatedCounter from "@/components/skytech/sections/home/AnimatedCounter";
+import { useDiscountClaim } from "@/components/DiscountClaimModal";
 import type { HeroStat } from "@/app/lib/hero";
 
 export interface Package {
@@ -157,6 +158,7 @@ export default function LandingPageContent({
   const [activeCategory, setActiveCategory] = useState<string>(defaultCategory);
   const [currency, setCurrency] = useState<"GHC" | "USD">("GHC");
   const [selectedPackage, setSelectedPackage] = useState<Package | null>(null);
+  const { openDiscountClaim } = useDiscountClaim();
 
   const activeCategoryData = categories.find((cat) => cat.category === activeCategory);
 
@@ -321,6 +323,7 @@ export default function LandingPageContent({
             packageName={selectedPackage.name}
             packagePrice={selectedPackage.price}
             onClose={() => setSelectedPackage(null)}
+            onComplete={openDiscountClaim}
           />
         )}
       </BottomSheet>
