@@ -67,19 +67,27 @@ export default function HowItWorks() {
 
           <div className="mt-5 grid items-center gap-6 lg:mt-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-10">
             <div className="relative mx-auto w-full max-w-md lg:mx-0 lg:max-w-none">
-              <div className="relative aspect-[16/11] overflow-hidden rounded-[20px] bg-[#f3f3f1]">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-[#f3f3f1] sm:aspect-[5/6]">
                 <Image
-                  src="/images/images/manSitting.png"
-                  alt="Skytech Ghana work in progress"
+                  src="/images/founder.jpg"
+                  alt="Skytech Ghana founder"
                   fill
                   className="object-cover object-[50%_18%]"
                   sizes="(min-width: 1024px) 480px, 90vw"
+                  priority
                 />
               </div>
-              <div className="absolute bottom-3 right-3 rounded-full bg-[#d5f5a8] px-3 py-1.5 text-xs font-medium text-[#161616] shadow-sm">
-                <Link href="#pricing" className="inline-flex items-center gap-1.5">
+              <div className="absolute bottom-3 left-3 right-3 flex items-end justify-between gap-3">
+                <div className="rounded-2xl bg-white/92 px-3 py-2 shadow-sm backdrop-blur-sm">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-black/45">Founder</p>
+                  <p className="text-sm font-medium text-[#161616]">Skytech Ghana</p>
+                </div>
+                <Link
+                  href="#pricing"
+                  className="rounded-full bg-[#d5f5a8] px-3 py-1.5 text-xs font-medium text-[#161616] shadow-sm"
+                >
                   See the offers
-                  <span aria-hidden>↗</span>
+                  <span aria-hidden> ↗</span>
                 </Link>
               </div>
             </div>
