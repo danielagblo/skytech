@@ -487,6 +487,36 @@ export async function initCrmSchema() {
   `);
 
   await pool.query(`
+    CREATE TABLE IF NOT EXISTS client_feedback (
+      id VARCHAR(36) PRIMARY KEY,
+      site_name VARCHAR(255) NOT NULL,
+      page_url VARCHAR(500),
+      visitor_name VARCHAR(255),
+      visitor_email VARCHAR(255),
+      visitor_phone VARCHAR(50),
+      rating TINYINT,
+      message TEXT NOT NULL,
+      experience TEXT,
+      offer_clear VARCHAR(255),
+      improvement TEXT,
+      user_agent VARCHAR(500),
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      KEY idx_feedback_site (site_name),
+      KEY idx_feedback_created (created_at)
+    );
+  `);
+
+  for (const statement of [
+    "ALTER TABLE client_feedback ADD COLUMN experience TEXT",
+    "ALTER TABLE client_feedback ADD COLUMN offer_clear VARCHAR(255)",
+    "ALTER TABLE client_feedback ADD COLUMN improvement TEXT",
+  ]) {
+    try {
+      await pool.query(statement);
+    } catch {}
+  }
+
+  await pool.query(`
     CREATE TABLE IF NOT EXISTS broadcasts (
       id VARCHAR(36) PRIMARY KEY,
       company_id VARCHAR(36),

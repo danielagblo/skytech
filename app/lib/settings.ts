@@ -35,7 +35,7 @@ export type SiteSettings = {
 export const DEFAULT_SETTINGS: SiteSettings = {
   siteName: "Skytech Ghana",
   siteDescription: "No 1# website development company in Ghana.",
-  contactEmail: "hello@skytechgh.com",
+  contactEmail: "hello@Skytechghana.com",
   contactPhone: "+233 53 831 1626",
   whatsapp: "233538311626",
   address: "Accra, Ghana",

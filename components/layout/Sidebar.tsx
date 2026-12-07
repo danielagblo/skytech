@@ -68,9 +68,9 @@ export const Sidebar = () => {
       <aside className="fixed inset-y-0 left-0 z-50 hidden w-28 flex-col border-r bg-card lg:flex">
         <div className="flex h-[90px] shrink-0 items-center justify-center border-b">
           <img
-            src="/assets/skytech_Logo.png"
+            src="/skytechlogoonly.png"
             alt="Skytech"
-            className="h-12 w-12 rounded-xl object-contain"
+            className="h-12 w-12 rounded-xl object-cover"
           />
         </div>
         <nav className="flex min-h-0 flex-1 flex-col">

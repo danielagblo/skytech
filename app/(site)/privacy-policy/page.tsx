@@ -60,7 +60,7 @@ function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl md:text-2xl font-bold text-slate-900">6. Your Rights</h2>
             <p>
-              You have the right to request access to the personal data we hold about you, request corrections to incorrect data, or ask for the deletion of your personal records. Contact us at hello@skytechgh.com to request these changes.
+              You have the right to request access to the personal data we hold about you, request corrections to incorrect data, or ask for the deletion of your personal records. Contact us at hello@Skytechghana.com to request these changes.
             </p>
           </section>
 

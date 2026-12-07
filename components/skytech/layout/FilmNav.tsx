@@ -111,11 +111,11 @@ export default function FilmNav({ className = "" }: { className?: string }) {
             <Image
               src="/skytech-lockup.png"
               alt="Skytech Ghana"
-              width={900}
-              height={172}
+              width={853}
+              height={225}
               priority
               unoptimized
-              className="h-9 w-auto md:h-10"
+              className="h-12 w-auto md:h-14"
             />
           </Link>
           <BookMeetingButton className="hidden rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium md:inline-flex">

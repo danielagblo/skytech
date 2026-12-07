@@ -194,7 +194,7 @@ export default function InternshipForm() {
             school: formData.institutionType,
             program: formData.programOffering,
             image: uploadJson.url,
-            recipient: "info@skytechghana.com",
+            recipient: "hello@Skytechghana.com",
           }),
         });
       } catch (err) {

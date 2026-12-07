@@ -108,7 +108,7 @@ function HangCard({ person, index }: { person: HangMember; index: number }) {
               <span className="mt-4 font-display text-2xl font-medium tracking-tight">{person.name}</span>
               <span className="mt-1 text-sm text-black/60">{person.role}</span>
               <span className="mt-4 text-sm leading-relaxed text-[#161616]">{person.bio}</span>
-              <span className="mt-auto text-xs text-black/55">hello@skytechgh.com</span>
+              <span className="mt-auto text-xs text-black/55">hello@Skytechghana.com</span>
             </span>
           </span>
         </span>

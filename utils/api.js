@@ -45,7 +45,7 @@ export const fetchSettings = async () => {
     return {
       siteName: "Skytech Ghana",
       siteDescription: "Premium software development solutions",
-      contactEmail: "info@skytechghana.com",
+      contactEmail: "hello@Skytechghana.com",
       contactPhone: "+233 53 831 1626",
       whatsapp: "233538311626",
       address: "Spintex Road, Accra, Ghana",

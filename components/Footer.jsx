@@ -93,11 +93,11 @@ export default async function Footer({ settings }) {
           <div className="space-y-4">
             <h4 className="text-sm font-bold uppercase tracking-wider text-white mb-6">Get in Touch</h4>
             <div className="space-y-3 text-sm">
-              <a href="mailto:hello@skytech.com" className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
+              <a href="mailto:hello@Skytechghana.com" className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
                 <span className="w-8 h-8 rounded-full bg-blue-600/10 flex items-center justify-center flex-shrink-0">
                   <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                 </span>
-                hello@skytech.com
+                hello@Skytechghana.com
               </a>
               <a href="tel:+233538311626" className="flex items-center gap-3 text-slate-400 hover:text-white transition-colors">
                 <span className="w-8 h-8 rounded-full bg-blue-600/10 flex items-center justify-center flex-shrink-0">

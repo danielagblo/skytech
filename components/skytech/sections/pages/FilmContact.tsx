@@ -11,7 +11,7 @@ import WhatsAppOfferForm from "@/components/skytech/sections/landing/WhatsAppOff
 gsap.registerPlugin(useGSAP);
 
 export default function FilmContact({
-  contactEmail = "hello@skytechgh.com",
+  contactEmail = "hello@Skytechghana.com",
   contactPhone = "+233 53 831 1626",
   whatsapp,
   siteName = "Skytech Ghana",
@@ -61,7 +61,7 @@ export default function FilmContact({
             <div data-glow className="pointer-events-none absolute -left-10 top-8 h-48 w-48 rounded-full bg-white/60 blur-3xl" />
             <div className="relative flex flex-wrap items-start justify-between gap-3">
               <div data-intro className="flex max-w-sm items-center gap-3">
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full bg-[#161616]">
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl">
                   <Image src="/skytechlogoonly.png" alt="" fill className="object-cover" sizes="64px" />
                 </span>
                 <p className="text-sm leading-snug">

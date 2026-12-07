@@ -41,7 +41,7 @@ export default function ContactForm() {
               <div className="mt-8 space-y-4 text-base text-[#141413]">
                 <p className="flex items-center gap-3">
                   <Image src="/images/icons/mailIcon.svg" alt="" width={20} height={20} />
-                  <a href="mailto:info@skytechghana.com" className="text-[#1E5AC8]">info@skytechghana.com</a>
+                  <a href="mailto:hello@Skytechghana.com" className="text-[#1E5AC8]">hello@Skytechghana.com</a>
                 </p>
                 <p className="flex items-center gap-3">
                   <Image src="/images/icons/telephoneIcon.svg" alt="" width={20} height={20} />
@@ -57,7 +57,7 @@ export default function ContactForm() {
                 <div className="mt-4 space-y-4 text-base text-[#141413]">
                   <p className="flex items-center gap-3">
                     <Image src="/images/icons/mailIcon.svg" alt="" width={20} height={20} />
-                    <a href="mailto:world@skytechghana.com" className="text-[#1E5AC8]">world@skytechghana.com</a>
+                    <a href="mailto:hello@Skytechghana.com" className="text-[#1E5AC8]">hello@Skytechghana.com</a>
                   </p>
                   <p className="flex items-center gap-3">
                     <Image src="/images/icons/telephoneIcon.svg" alt="" width={20} height={20} />

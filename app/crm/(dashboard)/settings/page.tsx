@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Bell, Bot, Cog, FileText, Radio, Target, Users } from "lucide-react";
+import { ArrowRight, Bell, Bot, Cog, FileText, MessageSquareText, Radio, Target, Users } from "lucide-react";
 import { usePermission, type Permission } from "@/hooks/usePermission";
 import { PageHeader } from "@/components/shared/PageHeader";
 
@@ -53,6 +53,13 @@ const cards: Array<{
     title: "Notification tone",
     description: "Play alert sounds and keep the one you prefer.",
     icon: Bell,
+    permission: "view:settings",
+  },
+  {
+    href: "/settings/feedbacks",
+    title: "Feedbacks",
+    description: "Visitor feedback collected from client website popups.",
+    icon: MessageSquareText,
     permission: "view:settings",
   },
 ];

@@ -20,7 +20,7 @@ type ThankYouFooterProps = {
 
 export default function ThankYouFooter({
   siteName = "Skytech Ghana",
-  contactEmail = "hello@skytechgh.com",
+  contactEmail = "hello@Skytechghana.com",
   contactPhone = "+233 53 831 1626",
   address = "Accra, Ghana",
   className = "",
@@ -118,10 +118,10 @@ export default function ThankYouFooter({
           <Image
             src="/skytech-lockup.png"
             alt={siteName}
-            width={900}
-            height={172}
+            width={853}
+            height={225}
             unoptimized
-            className="h-7 w-auto max-w-[58vw] object-contain object-left sm:h-9 sm:max-w-none md:h-10"
+            className="h-11 w-auto max-w-[70vw] object-contain object-left sm:h-12 sm:max-w-none md:h-14"
           />
         </Link>
 
