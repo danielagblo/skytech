@@ -96,7 +96,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
   }
 
   return (
-    <article ref={root} className="relative bg-[#e8e8ea] px-3 py-3 text-[#161616] md:px-5 md:py-5">
+    <article ref={root} className="relative bg-[#E4E7F4] px-3 py-3 text-[#000364] md:px-5 md:py-5">
       <div
         aria-hidden
         className="pointer-events-none absolute inset-0 opacity-70"
@@ -106,8 +106,8 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
           backgroundSize: "280px 180px, 360px 240px",
         }}
       />
-      <div className="relative mx-auto w-full max-w-[1180px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#8d9872_0%,#74805c_100%)] text-white shadow-[0_20px_60px_rgba(20,20,20,.08)]">
-        <div className="px-5 pt-5 text-[#161616] md:px-7 md:pt-6">
+      <div className="relative mx-auto w-full max-w-[1180px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#0030D6_0%,#000364_100%)] text-white shadow-[0_20px_60px_rgba(20,20,20,.08)]">
+        <div className="px-5 pt-5 text-white md:px-7 md:pt-6">
           <FilmNav />
         </div>
 
@@ -126,7 +126,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
               <button
                 type="button"
                 onClick={() => setCategory("All")}
-                className={`rounded-full px-4 py-2 text-sm ${category === "All" ? "bg-white text-[#161616]" : "bg-black/15 text-white"}`}
+                className={`rounded-full px-4 py-2 text-sm ${category === "All" ? "bg-white text-[#000364]" : "bg-black/15 text-white"}`}
               >
                 All notes
               </button>
@@ -135,14 +135,14 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
                   key={item}
                   type="button"
                   onClick={() => setCategory(item)}
-                  className={`rounded-full px-3 py-2 text-sm ${category === item ? "bg-white text-[#161616]" : "bg-black/15 text-white"}`}
+                  className={`rounded-full px-3 py-2 text-sm ${category === item ? "bg-white text-[#000364]" : "bg-black/15 text-white"}`}
                 >
                   {item}
                 </button>
               ))}
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href="/services" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#161616]">
+              <Link href="/services" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#000364]">
                 See the services
               </Link>
               <Link href="/#pricing" className="rounded-full bg-black/20 px-4 py-2 text-sm text-white">
@@ -152,7 +152,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
           </div>
         </div>
 
-        <div data-sheet className="m-3 rounded-[22px] bg-[#f7f6f3] p-4 text-[#161616] md:m-4 md:p-5">
+        <div data-sheet className="m-3 rounded-[22px] bg-[#F5F6FB] p-4 text-[#000364] md:m-4 md:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button type="button" onClick={() => setFeaturedOpen((open) => !open)} className="flex items-center gap-2 text-sm font-medium">
               Featured notes
@@ -167,7 +167,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search"
-                  className="w-28 bg-transparent text-[#161616] outline-none placeholder:text-black/35 md:w-40"
+                  className="w-28 bg-transparent text-[#000364] outline-none placeholder:text-black/35 md:w-40"
                   aria-label="Search notes"
                 />
               </label>
@@ -175,7 +175,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
                 <button
                   type="button"
                   onClick={() => setFiltersOpen((open) => !open)}
-                  className="rounded-full bg-[#161616] px-4 py-2 text-sm text-white"
+                  className="rounded-full bg-[#0030D6] px-4 py-2 text-sm text-white"
                   aria-expanded={filtersOpen}
                 >
                   Filters
@@ -195,7 +195,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
                           setSort(value);
                           setFiltersOpen(false);
                         }}
-                        className={`block w-full rounded-xl px-3 py-2 text-left ${sort === value ? "bg-[#d5f5a8]" : "hover:bg-black/5"}`}
+                        className={`block w-full rounded-xl px-3 py-2 text-left ${sort === value ? "bg-[#0030D6] text-white" : "hover:bg-black/5"}`}
                       >
                         {label}
                       </button>

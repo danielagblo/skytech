@@ -106,24 +106,19 @@ export default function FilmNav({ className = "" }: { className?: string }) {
   return (
     <div className={`relative ${open ? "z-[70]" : "z-40"} ${className}`}>
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
-          <Link href="/" aria-label="Skytech Ghana" className="inline-flex items-center transition hover:opacity-80">
-            <Image
-              src="/skytech-lockup.png"
-              alt="Skytech Ghana"
-              width={853}
-              height={225}
-              priority
-              unoptimized
-              className="h-12 w-auto md:h-14"
-            />
-          </Link>
-          <BookMeetingButton className="hidden rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium md:inline-flex">
-            Contact us
-          </BookMeetingButton>
-        </div>
+        <Link href="/" aria-label="Skytech Ghana" className="inline-flex items-center transition hover:opacity-80">
+          <Image
+            src="/skytech-lockup.png"
+            alt="Skytech Ghana"
+            width={853}
+            height={225}
+            priority
+            unoptimized
+            className="h-12 w-auto md:h-14"
+          />
+        </Link>
         <div className="flex items-center gap-2">
-          <nav className="hidden items-center gap-1 rounded-full bg-white/80 px-2 py-1 text-sm md:flex">
+          <nav className="hidden items-center gap-1 rounded-full bg-white/80 px-2 py-1 text-sm text-[#000364] md:flex">
             {links.map((item) => {
               const isPricing = "hash" in item && item.hash === "pricing";
               const active = isPricing
@@ -134,7 +129,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
                   key={item.href}
                   href="/#pricing"
                   onClick={onPricingClick}
-                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#d5f5a8]" : "hover:bg-black/5"}`}
+                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#0030D6] text-white" : "hover:bg-black/5"}`}
                 >
                   {item.label}
                 </a>
@@ -142,7 +137,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#d5f5a8]" : "hover:bg-black/5"}`}
+                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#0030D6] text-white" : "hover:bg-black/5"}`}
                 >
                   {item.label}
                 </Link>
@@ -151,7 +146,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
           </nav>
           <button
             type="button"
-            className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium shadow-sm transition md:hidden"
+            className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-[#000364] shadow-sm transition md:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav-panel"
             onClick={() => setOpen((value) => !value)}
@@ -165,13 +160,13 @@ export default function FilmNav({ className = "" }: { className?: string }) {
         <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
           <div
             ref={overlayRef}
-            className="absolute inset-0 bg-[#161616]/35 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#000364]/35 backdrop-blur-[2px]"
             onClick={() => setOpen(false)}
           />
           <nav
             id="mobile-nav-panel"
             ref={panelRef}
-            className="absolute left-3 right-3 top-[4.6rem] overflow-hidden rounded-[22px] border border-black/[0.06] bg-[#f6f6f4]/96 p-2 shadow-[0_24px_60px_rgba(20,20,20,.18)] backdrop-blur-md sm:left-5 sm:right-5"
+            className="absolute left-3 right-3 top-[4.6rem] overflow-hidden rounded-[22px] border border-black/[0.06] bg-[#F5F6FB]/96 p-2 shadow-[0_24px_60px_rgba(20,20,20,.18)] backdrop-blur-md sm:left-5 sm:right-5"
           >
             <div className="flex flex-col gap-0.5">
               {links.map((item) => {
@@ -187,8 +182,8 @@ export default function FilmNav({ className = "" }: { className?: string }) {
                     onClick={onPricingClick}
                     className={`rounded-2xl px-4 py-3.5 text-[15px] font-medium transition ${
                       active
-                        ? "bg-[#d5f5a8] text-[#161616]"
-                        : "text-[#161616] hover:bg-white/80 active:bg-white"
+                        ? "bg-[#0030D6] text-white"
+                        : "text-[#000364] hover:bg-white/80 active:bg-white"
                     }`}
                   >
                     {item.label}
@@ -200,8 +195,8 @@ export default function FilmNav({ className = "" }: { className?: string }) {
                     href={item.href}
                     className={`rounded-2xl px-4 py-3.5 text-[15px] font-medium transition ${
                       active
-                        ? "bg-[#d5f5a8] text-[#161616]"
-                        : "text-[#161616] hover:bg-white/80 active:bg-white"
+                        ? "bg-[#0030D6] text-white"
+                        : "text-[#000364] hover:bg-white/80 active:bg-white"
                     }`}
                   >
                     {item.label}
@@ -210,7 +205,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
               })}
             </div>
             <div className="mt-2 border-t border-black/8 p-2">
-              <BookMeetingButton className="flex w-full items-center justify-center rounded-2xl bg-[#161616] px-4 py-3 text-sm font-medium text-white">
+              <BookMeetingButton className="flex w-full items-center justify-center rounded-2xl bg-[#0030D6] px-4 py-3 text-sm font-medium text-white">
                 Book a meeting
               </BookMeetingButton>
             </div>

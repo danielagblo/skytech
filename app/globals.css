@@ -9,7 +9,7 @@
   --card-foreground: 221 39% 11%;
   --border: 220 14% 92%;
   --input: 220 14% 88%;
-  --ring: 142 69% 58%;
+  --ring: 226 100% 42%;
   --secondary: 138 24% 96%;
   --secondary-foreground: 221 39% 11%;
   --muted: 210 20% 97%;
@@ -38,10 +38,7 @@
 }
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
+  html,
   html.lenis {
     scroll-behavior: auto;
   }

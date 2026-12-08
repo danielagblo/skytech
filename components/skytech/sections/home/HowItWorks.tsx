@@ -59,7 +59,7 @@ export default function HowItWorks() {
         <div className="overflow-hidden rounded-[28px] bg-white px-5 py-6 sm:px-8 sm:py-7 md:px-10 md:py-8">
           <header className="mx-auto max-w-2xl text-center">
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">From the founder</p>
-            <h2 className="mt-2 font-display text-[clamp(1.7rem,3.8vw,2.5rem)] font-medium tracking-tight text-[#161616]">
+            <h2 className="mt-2 font-display text-[clamp(1.7rem,3.8vw,2.5rem)] font-medium tracking-tight text-[#000364]">
               Founder&apos;s Remark
             </h2>
           </header>
@@ -83,22 +83,22 @@ export default function HowItWorks() {
                 aria-hidden
                 className="absolute bottom-3 left-[1.15rem] top-3 hidden w-px overflow-hidden bg-black/10 sm:block"
               >
-                <span data-founder-line className="absolute inset-0 origin-top scale-y-0 bg-[#8dce3a]" />
+                <span data-founder-line className="absolute inset-0 origin-top scale-y-0 bg-[#0030D6]" />
               </div>
               <ol className="space-y-4">
                 {steps.map((step, index) => (
                   <li key={step.id} data-founder-step className="relative flex gap-3.5">
                     <span
                       data-founder-icon
-                      className={`relative z-[1] grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[#161616] ${
-                        index === 0 ? "bg-[#d5f5a8]" : "border border-black/10 bg-white"
+                      className={`relative z-[1] grid h-9 w-9 shrink-0 place-items-center rounded-xl text-[#000364] ${
+                        index === 0 ? "bg-[#D6DCF2]" : "border border-black/10 bg-white"
                       }`}
                     >
                       {step.icon}
                     </span>
                     <div className="min-w-0 pt-0.5">
                       <p className="text-[10px] font-medium uppercase tracking-[0.16em] text-black/40">{step.label}</p>
-                      <p className="mt-1 text-sm font-medium leading-snug tracking-tight text-[#161616] sm:text-[15px]">
+                      <p className="mt-1 text-sm font-medium leading-snug tracking-tight text-[#000364] sm:text-[15px]">
                         {step.body}
                       </p>
                     </div>

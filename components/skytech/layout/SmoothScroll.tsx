@@ -16,7 +16,7 @@ export default function SmoothScroll({ children }: SmoothScrollProps) {
         autoRaf: true,
         anchors: true,
         allowNestedScroll: true,
-        stopInertiaOnNavigate: true,
+        stopInertiaOnNavigate: false,
         respectReducedMotion: true,
       }}
     >

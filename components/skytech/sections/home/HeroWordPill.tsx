@@ -171,7 +171,7 @@ export default function HeroWordPill({
       <span
         ref={root}
         data-hero-word-pill
-        className={`relative inline-flex items-center justify-center overflow-hidden rounded-full bg-[#b7dff6] align-middle will-change-[width,height] ${className}`}
+        className={`relative inline-flex items-center justify-center overflow-hidden rounded-full bg-[#D6DCF2] align-middle will-change-[width,height] ${className}`}
       >
         {list.map((word, index) => (
           <span

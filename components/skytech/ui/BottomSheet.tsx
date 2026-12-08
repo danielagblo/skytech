@@ -172,7 +172,7 @@ export default function BottomSheet({ isOpen, onClose, children }: BottomSheetPr
       <div
         ref={backdropRef}
         onClick={onClose}
-        className="absolute inset-0 bg-[#161616]/55 backdrop-blur-[2px]"
+        className="absolute inset-0 bg-[#000364]/55 backdrop-blur-[2px]"
       />
 
       <div
@@ -186,9 +186,9 @@ export default function BottomSheet({ isOpen, onClose, children }: BottomSheetPr
                 transition: isDragging ? "none" : "height 280ms cubic-bezier(0.22, 1, 0.36, 1)",
               }
         }
-        className="absolute inset-x-0 bottom-0 flex max-h-[100dvh] flex-col overflow-hidden rounded-t-[28px] bg-[#f6f6f4] shadow-[0_-24px_80px_rgba(20,20,20,0.18)] md:inset-0 md:m-auto md:h-fit md:max-h-[86vh] md:w-full md:max-w-[28rem] md:rounded-[28px] md:shadow-[0_28px_80px_rgba(20,20,20,0.2)]"
+        className="absolute inset-x-0 bottom-0 flex max-h-[100dvh] flex-col overflow-hidden rounded-t-[28px] bg-[#F5F6FB] shadow-[0_-24px_80px_rgba(20,20,20,0.18)] md:inset-0 md:m-auto md:h-fit md:max-h-[86vh] md:w-full md:max-w-[28rem] md:rounded-[28px] md:shadow-[0_28px_80px_rgba(20,20,20,0.2)]"
       >
-        <div className="h-1.5 w-full shrink-0 bg-gradient-to-r from-[#d5f5a8] via-[#8dce3a] to-[#b7dff6]" />
+        <div className="h-1.5 w-full shrink-0 bg-gradient-to-r from-[#0030D6] via-[#0030D6] to-[#D6DCF2]" />
 
         <div className="relative shrink-0 px-5 pt-3 md:px-7 md:pt-5">
           <div
@@ -202,7 +202,7 @@ export default function BottomSheet({ isOpen, onClose, children }: BottomSheetPr
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="absolute right-4 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-black/10 bg-white text-[#161616] transition hover:bg-[#161616] hover:text-white md:right-5 md:top-5"
+            className="absolute right-4 top-3 z-10 grid h-9 w-9 place-items-center rounded-full border border-black/10 bg-white text-[#000364] transition hover:bg-[#0030D6] hover:text-white md:right-5 md:top-5"
           >
             <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" aria-hidden>
               <path

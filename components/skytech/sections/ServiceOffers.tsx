@@ -46,10 +46,10 @@ export default function ServiceOffers({
               onClick={() => choose(item.id)}
               className={`shrink-0 rounded-full px-4 py-2 text-sm font-medium ${
                 active
-                  ? "bg-[#161616] text-white"
+                  ? "bg-[#0030D6] text-white"
                   : item.id === "tour"
-                    ? "bg-[#d5f5a8] text-[#161616]"
-                    : "bg-white text-[#161616]"
+                    ? "bg-[#D6DCF2] text-[#000364]"
+                    : "bg-white text-[#000364]"
               }`}
             >
               {item.label}
@@ -65,7 +65,7 @@ export default function ServiceOffers({
           return (
             <article
               key={offer.id}
-              className={`rounded-[28px] p-6 ${featured ? "bg-[#161616] text-white" : "bg-white"}`}
+              className={`rounded-[28px] p-6 ${featured ? "bg-[#000364] text-white" : "bg-white"}`}
             >
               <p className={`text-xs uppercase tracking-[0.16em] ${featured ? "text-white/55" : "text-black/45"}`}>
                 {offer.eyebrow}
@@ -101,7 +101,7 @@ export default function ServiceOffers({
                   })
                 }
                 className={`mt-6 w-full rounded-full px-4 py-3 text-sm font-medium ${
-                  featured ? "bg-white text-[#161616]" : "bg-[#161616] text-white"
+                  featured ? "bg-white text-[#000364]" : "bg-[#0030D6] text-white"
                 }`}
               >
                 {offer.total != null ? "Claim this offer" : "Ask for this offer"}

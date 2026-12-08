@@ -14,7 +14,7 @@ export default function FilmFrame({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className={`relative bg-[#e8e8ea] text-[#161616] ${contact ? "h-screen overflow-hidden" : ""}`}>
+    <div className={`relative bg-[#E4E7F4] text-[#000364] ${contact ? "h-screen overflow-hidden" : ""}`}>
       <div
         aria-hidden
         className="pointer-events-none fixed inset-0 opacity-70"
@@ -26,7 +26,7 @@ export default function FilmFrame({ children }: { children: React.ReactNode }) {
       />
       <div className={`relative ${contact ? "flex h-full flex-col px-3 py-3 md:px-4 md:py-4" : "px-3 py-3 md:px-5 md:py-5"}`}>
         <div
-          className={`mx-auto w-full overflow-hidden rounded-[28px] bg-[#f6f6f4] shadow-[0_20px_60px_rgba(20,20,20,.06)] ${
+          className={`mx-auto w-full overflow-hidden rounded-[28px] bg-[#F5F6FB] shadow-[0_20px_60px_rgba(20,20,20,.06)] ${
             contact ? "flex h-full min-h-0 max-w-none flex-col" : "max-w-[1180px]"
           }`}
         >

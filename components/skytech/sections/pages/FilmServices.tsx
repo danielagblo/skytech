@@ -28,8 +28,12 @@ export default function FilmServices({
   const root = useRef<HTMLDivElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
 
+  const syncingScroll = useRef(false);
   useLenis(() => {
+    if (syncingScroll.current) return;
+    syncingScroll.current = true;
     ScrollTrigger.update();
+    syncingScroll.current = false;
   });
 
   useGSAP(() => {
@@ -104,7 +108,7 @@ export default function FilmServices({
                 <ServiceMedia service={service} />
                 <p className="mt-4 text-sm leading-relaxed text-black/55">{service.body}</p>
                 {service.price ? (
-                  <p className="mt-4 inline-flex rounded-full bg-[#161616] px-4 py-1.5 text-sm font-medium text-white">
+                  <p className="mt-4 inline-flex rounded-full bg-[#0030D6] px-4 py-1.5 text-sm font-medium text-white">
                     {service.price}
                   </p>
                 ) : null}
@@ -127,7 +131,7 @@ export default function FilmServices({
             </h2>
             <div className="mt-8 grid gap-3 md:grid-cols-3">
               {steps.map((step) => (
-                <div key={step.id || step.label} className="rounded-2xl bg-[#f6f6f4] p-5">
+                <div key={step.id || step.label} className="rounded-2xl bg-[#F5F6FB] p-5">
                   <p className="text-[11px] uppercase tracking-[0.16em] text-black/40">{step.label}</p>
                   <h3 className="mt-2 font-display text-2xl font-medium">{step.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-black/55">{step.body}</p>
@@ -135,7 +139,7 @@ export default function FilmServices({
               ))}
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/#pricing" className="rounded-full bg-[#161616] px-5 py-2.5 text-sm font-medium text-white">
+              <Link href="/#pricing" className="rounded-full bg-[#0030D6] px-5 py-2.5 text-sm font-medium text-white">
                 See the offers
               </Link>
               <BookMeetingButton className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-medium">
@@ -184,8 +188,8 @@ export default function FilmServices({
 function ServiceMedia({ service }: { service: FilmServiceItem }) {
   if (service.media === "mark") {
     return (
-      <div className="mt-6 inline-flex h-24 w-36 items-center justify-center rounded-2xl bg-[#d5f5a8]">
-        <span data-chev className="font-display text-4xl font-medium tracking-tighter text-[#161616]">
+      <div className="mt-6 inline-flex h-24 w-36 items-center justify-center rounded-2xl bg-[#0030D6]">
+        <span data-chev className="font-display text-4xl font-medium tracking-tighter text-white">
           {">>"}
         </span>
       </div>

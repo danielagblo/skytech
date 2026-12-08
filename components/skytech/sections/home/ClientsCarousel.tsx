@@ -72,12 +72,12 @@ export default function ClientsCarousel({ partners }: { partners: Partner[] }) {
   const offset = currentIndex * -100;
 
   return (
-    <div className="relative w-full bg-[#e8e8ea]">
+    <div className="relative w-full bg-[#E4E7F4]">
       <div className="relative flex items-center group">
         {/* Left Button */}
         <button
           onClick={prevSlide}
-          className="absolute left-2 z-10 hidden items-center justify-center rounded-full border border-black/10 bg-[#e8e8ea] p-2.5 text-black/55 transition hover:bg-[#f6f6f4] hover:text-[#161616] md:group-hover:flex"
+          className="absolute left-2 z-10 hidden items-center justify-center rounded-full border border-black/10 bg-[#E4E7F4] p-2.5 text-black/55 transition hover:bg-[#F5F6FB] hover:text-[#000364] md:group-hover:flex"
           aria-label="Previous clients"
         >
           <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
@@ -135,7 +135,7 @@ export default function ClientsCarousel({ partners }: { partners: Partner[] }) {
         {/* Right Button */}
         <button
           onClick={nextSlide}
-          className="absolute right-2 z-10 hidden items-center justify-center rounded-full border border-black/10 bg-[#e8e8ea] p-2.5 text-black/55 transition hover:bg-[#f6f6f4] hover:text-[#161616] md:group-hover:flex"
+          className="absolute right-2 z-10 hidden items-center justify-center rounded-full border border-black/10 bg-[#E4E7F4] p-2.5 text-black/55 transition hover:bg-[#F5F6FB] hover:text-[#000364] md:group-hover:flex"
           aria-label="Next clients"
         >
           <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">

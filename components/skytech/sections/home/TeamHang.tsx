@@ -100,14 +100,14 @@ function HangCard({ person, index }: { person: HangMember; index: number }) {
               <span className="px-1 text-sm text-black/55">{person.role}</span>
               <span className="mt-auto flex items-center justify-between px-1 pb-1 text-[11px] uppercase tracking-[0.14em] text-black/45">
                 <span>{flipped ? "Close" : "Turn"}</span>
-                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#161616] text-white">↗</span>
+                <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#000364] text-white">↗</span>
               </span>
             </span>
             <span className="absolute inset-0 flex flex-col overflow-hidden rounded-[26px] bg-gradient-to-br from-[#d7f3b0] via-[#eef8d4] to-[#c5e7f8] p-5 [backface-visibility:hidden] [transform:rotateY(180deg)]">
               <span className="text-[10px] uppercase tracking-[0.16em] text-black/45">{person.detail}</span>
               <span className="mt-4 font-display text-2xl font-medium tracking-tight">{person.name}</span>
               <span className="mt-1 text-sm text-black/60">{person.role}</span>
-              <span className="mt-4 text-sm leading-relaxed text-[#161616]">{person.bio}</span>
+              <span className="mt-4 text-sm leading-relaxed text-[#000364]">{person.bio}</span>
               <span className="mt-auto text-xs text-black/55">hello@Skytechghana.com</span>
             </span>
           </span>
@@ -134,12 +134,12 @@ export default function TeamHang({ members = [] }: { members?: HangMember[] }) {
           50% { transform: rotate(calc(var(--tilt) + 2.2deg)); }
         }
       `}</style>
-      <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-[#f6f6f4] px-5 py-12 md:px-10 md:py-16">
+      <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-[#F5F6FB] px-5 py-12 md:px-10 md:py-16">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">The people</p>
             <h2 className="mt-3 max-w-xl font-display text-4xl font-medium tracking-tight md:text-6xl">
-              Meet the people behind the <span className="rounded-full bg-[#d5f5a8] px-3">work.</span>
+              Meet the people behind the <span className="rounded-full bg-[#0030D6] px-3 text-white">work.</span>
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-black/55">

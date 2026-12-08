@@ -84,7 +84,7 @@ export default function PartnersTrust({ partners = [] }: { partners?: TrustPartn
       ref={rootRef}
       className="relative overflow-x-clip px-4 py-8 sm:px-3 sm:py-10 md:px-5 md:pb-8 md:pt-12"
       style={{
-        backgroundColor: "#e8e8ea",
+        backgroundColor: "#E4E7F4",
         backgroundImage:
           "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E\")",
       }}
@@ -93,10 +93,10 @@ export default function PartnersTrust({ partners = [] }: { partners?: TrustPartn
         <div className="relative min-w-0 max-w-full overflow-visible sm:max-w-xl lg:ml-auto lg:max-w-[30rem] lg:pr-6 xl:pr-8">
           <h2
             data-pt="title"
-            className="mb-4 max-w-full font-display text-[clamp(1.7rem,8.5vw,2.35rem)] font-medium leading-[1.08] tracking-tight text-[#161616] sm:mb-6 sm:max-w-xl sm:text-4xl sm:leading-none md:text-6xl md:tracking-tight"
+            className="mb-4 max-w-full font-display text-[clamp(1.7rem,8.5vw,2.35rem)] font-medium leading-[1.08] tracking-tight text-[#000364] sm:mb-6 sm:max-w-xl sm:text-4xl sm:leading-none md:text-6xl md:tracking-tight"
           >
             Our biggest{" "}
-            <span className="inline-block rounded-full bg-[#d5f5a8] px-2.5 py-[0.05em] sm:px-3">
+            <span className="inline-block rounded-full bg-[#0030D6] px-2.5 py-[0.05em] text-white sm:px-3">
               achievement.
             </span>
           </h2>

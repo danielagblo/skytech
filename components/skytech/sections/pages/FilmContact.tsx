@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { getWhatsAppUrl } from "@/app/lib/whatsapp";
@@ -57,23 +56,20 @@ export default function FilmContact({
     <div ref={ref} className="flex h-full min-h-0 flex-1 flex-col px-3 pb-3 pt-2 md:px-4 md:pb-4">
       <div ref={root} className="flex min-h-0 flex-1 flex-col">
         <div data-board className="grid h-full min-h-[32rem] flex-1 grid-cols-1 overflow-y-auto rounded-[28px] bg-white md:min-h-0 md:grid-cols-2 md:overflow-hidden">
-          <div className="relative flex min-h-0 flex-col bg-gradient-to-b from-[#d5f5a8] via-[#e7f6c4] to-[#f6f6f4] p-5 md:p-6">
-            <div data-glow className="pointer-events-none absolute -left-10 top-8 h-48 w-48 rounded-full bg-white/60 blur-3xl" />
+          <div className="relative flex min-h-0 flex-col bg-[#0030D6] p-5 text-white md:p-6">
+            <div data-glow className="pointer-events-none absolute -left-10 top-8 h-48 w-48 rounded-full bg-white/25 blur-3xl" />
             <div className="relative flex flex-wrap items-start justify-between gap-3">
-              <div data-intro className="flex max-w-sm items-center gap-3">
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-2xl">
-                  <Image src="/skytechlogoonly.png" alt="" fill className="object-cover" sizes="64px" />
-                </span>
+              <div data-intro className="max-w-sm">
                 <p className="text-sm leading-snug">
                   <span className="font-medium">{siteName}</span>
-                  <span className="text-black/70"> — in Accra, here for the first step of the project.</span>
+                  <span className="text-white/75"> — in Accra, here for the first step of the project.</span>
                 </p>
               </div>
               <div data-intro className="flex flex-wrap gap-2">
-                <a href={mailHref} className="rounded-full bg-[#161616] px-4 py-2 text-sm text-white">
+                <a href={mailHref} className="rounded-full bg-white px-4 py-2 text-sm text-[#000364]">
                   {contactEmail}
                 </a>
-                <button type="button" onClick={focusForm} className="rounded-full bg-[#161616] px-4 py-2 text-sm text-white">
+                <button type="button" onClick={focusForm} className="rounded-full bg-white px-4 py-2 text-sm text-[#000364]">
                   Send message
                 </button>
               </div>
@@ -116,7 +112,7 @@ export default function FilmContact({
 
 function RoundLink({ href, label, children }: { href: string; label: string; children: React.ReactNode }) {
   return (
-    <a href={href} aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full bg-[#161616] text-white transition hover:scale-105">
+    <a href={href} aria-label={label} className="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#000364] transition hover:scale-105">
       {children}
     </a>
   );

@@ -132,11 +132,11 @@ export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[
 
   return (
     <section id="reviews" ref={root} className="relative px-3 pb-4 md:px-5">
-      <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-gradient-to-br from-[#c6ef86] via-[#e7f6c9] to-[#b7dff6] px-4 py-12 md:px-8 md:py-16">
-        <p className="text-center text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">
+      <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0030D6] via-[#1a45e8] to-[#000364] px-4 py-12 md:px-8 md:py-16">
+        <p className="text-center text-[11px] font-medium uppercase tracking-[0.18em] text-white/70">
           Customer stories
         </p>
-        <h2 className="mt-3 text-center font-display text-4xl font-medium tracking-tight text-[#161616] md:text-5xl">
+        <h2 className="mt-3 text-center font-display text-4xl font-medium tracking-tight text-white md:text-5xl">
           What customers say.
         </h2>
 
@@ -179,11 +179,11 @@ export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[
                       animation: active ? "story-in 0.55s ease 0.15s both" : "none",
                     }}
                   >
-                      <span className="font-display text-[1.65rem] font-medium leading-tight tracking-tight text-[#161616]">
+                      <span className="font-display text-[1.65rem] font-medium leading-tight tracking-tight text-[#000364]">
                         {story.result}
                       </span>
                       <span className="mt-3 text-sm leading-relaxed text-black/65">“{story.quote}”</span>
-                      <span className="mt-4 text-sm font-medium text-[#161616]">{story.name}</span>
+                      <span className="mt-4 text-sm font-medium text-[#000364]">{story.name}</span>
                       <span className="text-xs text-black/45">{story.company}</span>
                     </span>
                     <span className="relative h-full min-w-0 flex-1">
@@ -228,7 +228,7 @@ export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[
               type="button"
               aria-label={`Show ${story.name}`}
               onClick={() => setIndex(storyIndex)}
-              className={`h-1.5 rounded-full transition-all ${storyIndex === index ? "w-6 bg-[#161616]" : "w-1.5 bg-black/25"}`}
+              className={`h-1.5 rounded-full transition-all ${storyIndex === index ? "w-6 bg-white" : "w-1.5 bg-white/40"}`}
             />
           ))}
         </div>

@@ -10,7 +10,6 @@ import { useLenis } from "lenis/react";
 import BookMeetingButton from "@/components/skytech/ui/BookMeetingButton";
 import PartnersTrust from "@/components/skytech/sections/home/PartnersTrust";
 import HowItWorks from "@/components/skytech/sections/home/HowItWorks";
-import HeroWordPill from "@/components/skytech/sections/home/HeroWordPill";
 import ServiceOffers from "@/components/skytech/sections/ServiceOffers";
 import CustomerSay, { type CustomerStory } from "@/components/skytech/sections/home/CustomerSay";
 import TeamHang, { type HangMember } from "@/components/skytech/sections/home/TeamHang";
@@ -19,7 +18,6 @@ import type { ServiceMenu } from "@/lib/crm/service-offers";
 import type { FilmServiceItem } from "@/app/lib/services-shared";
 import type { HomeStatement } from "@/app/lib/home-statements-shared";
 import { DEFAULT_HOME_STATEMENTS } from "@/app/lib/home-statements-shared";
-import { DEFAULT_HERO_WORDS } from "@/app/lib/hero-words-shared";
 
 function moneyLabel(amount: number | null | undefined) {
   if (amount == null) return null;
@@ -112,7 +110,6 @@ export default function FilmHome({
   menus,
   services = [],
   statements = DEFAULT_HOME_STATEMENTS.statements,
-  heroWords = DEFAULT_HERO_WORDS.words,
 }: {
   partners: FilmPartner[];
   reviews?: CustomerStory[];
@@ -120,13 +117,9 @@ export default function FilmHome({
   menus?: ServiceMenu[];
   services?: FilmServiceItem[];
   statements?: HomeStatement[];
-  heroWords?: string[];
 }) {
   const root = useRef<HTMLElement>(null);
   const statementLines = statements.length ? statements : DEFAULT_HOME_STATEMENTS.statements;
-  const rotatingWords = (heroWords?.length ? heroWords : DEFAULT_HERO_WORDS.words)
-    .map((word) => String(word || "").trim())
-    .filter(Boolean);
   const websiteOffer = menuOffer(menus, "website", "standard") || menuOffer(menus, "website");
   const websitePrice = moneyLabel(websiteOffer?.total) || "GH₵8,399";
   const websitePricePlain = websitePrice.replace("GH₵", "GHS ");
@@ -147,8 +140,12 @@ export default function FilmHome({
     ? tourService.note.split("·").map((part) => part.trim()).filter(Boolean)
     : tourIndustries;
 
+  const syncingScroll = useRef(false);
   useLenis(() => {
+    if (syncingScroll.current) return;
+    syncingScroll.current = true;
     ScrollTrigger.update();
+    syncingScroll.current = false;
   });
 
   useGSAP((_, contextSafe) => {
@@ -162,7 +159,7 @@ export default function FilmHome({
         open.call(contextSafe(() => {
           gsap.utils.toArray<HTMLElement>("[data-pill]:not([data-hero-word-pill])").forEach((pill, index) => {
             gsap.to(pill, {
-              backgroundColor: index % 2 === 0 ? "#b7dff6" : "#d5f5a8",
+              backgroundColor: index % 2 === 0 ? "#003AFE" : "#0030D6",
               duration: 2.8,
               ease: "sine.inOut",
               yoyo: true,
@@ -221,8 +218,8 @@ export default function FilmHome({
           gsap.set(roadmapChecks, { autoAlpha: 0, scale: 0.6 });
           gsap.set(roadmapNums, { autoAlpha: 1 });
           gsap.set(roadmapNodes[0], {
-            backgroundColor: "#4ADE80",
-            borderColor: "#4ADE80",
+            backgroundColor: "#0030D6",
+            borderColor: "#0030D6",
           });
           if (roadmapChecks[0]) gsap.set(roadmapChecks[0], { autoAlpha: 1, scale: 1 });
           if (roadmapNums[0]) gsap.set(roadmapNums[0], { autoAlpha: 0 });
@@ -255,7 +252,7 @@ export default function FilmHome({
           if (roadmapNodes[index]) {
             show.to(
               roadmapNodes[index],
-              { backgroundColor: "#4ADE80", borderColor: "#4ADE80", duration: 0.25 },
+              { backgroundColor: "#0030D6", borderColor: "#0030D6", duration: 0.25 },
               "<0.2",
             );
           }
@@ -323,7 +320,7 @@ export default function FilmHome({
           borderColor: "rgba(0,0,0,0.1)",
         });
         gsap.set(founderIcons[0], {
-          backgroundColor: "#d5f5a8",
+          backgroundColor: "#D6DCF2",
           borderColor: "transparent",
         });
         if (founderLine) {
@@ -351,7 +348,7 @@ export default function FilmHome({
           if (founderIcons[index]) {
             founder.to(
               founderIcons[index],
-              { backgroundColor: "#d5f5a8", borderColor: "transparent", duration: 0.28 },
+              { backgroundColor: "#D6DCF2", borderColor: "transparent", duration: 0.28 },
               "<",
             );
           }
@@ -378,7 +375,7 @@ export default function FilmHome({
       gsap.set("[data-concept]", { opacity: 1, y: 0, scale: 1 });
       gsap.set("[data-metric]", { opacity: 1, y: 0 });
       gsap.set("[data-roadmap-progress]", { scaleX: 1 });
-      gsap.set("[data-roadmap-node]", { backgroundColor: "#4ADE80", borderColor: "#4ADE80" });
+      gsap.set("[data-roadmap-node]", { backgroundColor: "#0030D6", borderColor: "#0030D6" });
       gsap.set("[data-roadmap-check]", { opacity: 1, scale: 1 });
       gsap.set("[data-roadmap-num]", { opacity: 0 });
       gsap.set("[data-roadmap-card]", { opacity: 1, y: 0 });
@@ -392,7 +389,7 @@ export default function FilmHome({
   }, { scope: root });
 
   return (
-    <article ref={root} className="relative bg-[#e8e8ea] text-[#161616]">
+    <article ref={root} className="relative bg-[#E4E7F4] text-[#000364]">
       <div
         aria-hidden
         className="pointer-events-none fixed inset-0 opacity-70"
@@ -405,7 +402,7 @@ export default function FilmHome({
 
       <section className="relative min-h-[100dvh]">
         <div className="flex min-h-[100dvh] items-stretch px-3 py-3 md:px-5 md:py-5">
-          <div className="relative mx-auto flex min-h-[calc(100dvh-1.5rem)] w-full max-w-[1180px] flex-col rounded-[28px] bg-[#f6f6f4] p-4 shadow-[0_20px_60px_rgba(20,20,20,.06)] md:p-8">
+          <div className="relative mx-auto flex min-h-[calc(100dvh-1.5rem)] w-full max-w-[1180px] flex-col rounded-[28px] bg-[#F5F6FB] p-4 shadow-[0_20px_60px_rgba(20,20,20,.06)] md:p-8">
             <header data-hero-item>
               <FilmNav />
             </header>
@@ -417,23 +414,20 @@ export default function FilmHome({
               >
                 <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
                   Sites
-                  <span data-pill className="inline-flex items-center rounded-full bg-[#d5f5a8] px-[0.38em] py-[0.02em]">
+                  <span data-pill className="inline-flex items-center rounded-full bg-[#0030D6] px-[0.38em] py-[0.02em] text-white">
                     that earn
                   </span>
                 </span>
-                <span className="mt-[0.08em] flex flex-wrap items-center gap-x-3 gap-y-2">
-                  your next
-                  <HeroWordPill words={rotatingWords} />
-                </span>
+                <span className="mt-[0.08em] block">your next</span>
                 <span className="mt-[0.12em] flex flex-wrap items-center gap-3 md:gap-5">
-                  <span data-pill className="inline-flex items-center gap-[0.2em] rounded-full bg-[#d5f5a8] px-[0.42em] py-[0.02em]">
+                  <span data-pill className="inline-flex items-center gap-[0.2em] rounded-full bg-[#0030D6] px-[0.42em] py-[0.02em] text-white">
                     sale
                     <span aria-hidden>✦</span>
                   </span>
                 </span>
               </h1>
               <div data-hero-item className="mt-8 flex flex-wrap gap-3">
-                <BookMeetingButton className="inline-flex items-center gap-2 rounded-full bg-[#161616] px-5 py-2.5 text-sm font-medium text-white">
+                <BookMeetingButton className="inline-flex items-center gap-2 rounded-full bg-[#0030D6] px-5 py-2.5 text-sm font-medium text-white">
                   Book a meeting
                 </BookMeetingButton>
                 <a href="#pricing" className="inline-flex items-center rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium">
@@ -446,7 +440,7 @@ export default function FilmHome({
       </section>
 
       <section data-lines className="relative px-3 pb-4 md:px-5">
-        <div className="relative mx-auto flex min-h-[78vh] max-w-[1180px] items-center justify-center overflow-hidden rounded-[28px] bg-[#f6f6f4] px-6">
+        <div className="relative mx-auto flex min-h-[78vh] max-w-[1180px] items-center justify-center overflow-hidden rounded-[28px] bg-[#F5F6FB] px-6">
           {statementLines.map((line, index) => (
             <h2
               key={line.id || `${line.mark}-${index}`}
@@ -454,7 +448,7 @@ export default function FilmHome({
               className={`absolute left-6 right-6 text-center font-display text-3xl font-medium leading-tight tracking-tight md:text-5xl ${index === 0 ? "" : "opacity-0"}`}
             >
               {line.lead}{" "}
-              <span className="rounded-full bg-[#d5f5a8] px-3">{line.mark}</span>{" "}
+              <span className="rounded-full bg-[#0030D6] px-3 text-white">{line.mark}</span>{" "}
               {line.rest}
             </h2>
           ))}
@@ -462,11 +456,11 @@ export default function FilmHome({
       </section>
 
       <section className="relative px-3 pb-4 md:px-5">
-        <div data-rise className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-[#f6f6f4] px-5 py-12 md:px-10 md:py-16">
+        <div data-rise className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-[#F5F6FB] px-5 py-12 md:px-10 md:py-16">
           <h2 className="font-display text-[clamp(2rem,5.2vw,4.2rem)] font-medium leading-[0.92] tracking-tight">
             <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
               Customers
-              <span data-pill className="inline-flex items-center rounded-full bg-[#b7dff6] px-[0.38em] py-[0.02em]">
+              <span data-pill className="inline-flex items-center rounded-full bg-[#0030D6] px-[0.38em] py-[0.02em] text-white">
                 find you
               </span>
             </span>
@@ -477,12 +471,12 @@ export default function FilmHome({
               </span>
             </span>
             <span className="mt-[0.12em] flex flex-wrap items-center gap-3 md:gap-4">
-              <span className="grid h-[2.6rem] w-[2.6rem] shrink-0 place-items-center rounded-full border border-[#8dce3a] text-center text-[7px] font-medium uppercase leading-tight tracking-[0.12em] md:h-[3.4rem] md:w-[3.4rem] md:text-[9px]">
+              <span className="grid h-[2.6rem] w-[2.6rem] shrink-0 place-items-center rounded-full border border-[#0030D6] text-center text-[7px] font-medium uppercase leading-tight tracking-[0.12em] md:h-[3.4rem] md:w-[3.4rem] md:text-[9px]">
                 Then
                 <br />
                 they
               </span>
-              <span data-pill className="inline-flex items-center gap-[0.2em] rounded-full bg-[#d5f5a8] px-[0.42em] py-[0.02em]">
+              <span data-pill className="inline-flex items-center gap-[0.2em] rounded-full bg-[#0030D6] px-[0.42em] py-[0.02em] text-white">
                 pay you
                 <span aria-hidden>✦</span>
               </span>
@@ -494,19 +488,19 @@ export default function FilmHome({
       <section className="relative px-3 pb-4 md:px-5">
         <div
           data-rise
-          className="mx-auto grid max-w-[1180px] items-end overflow-hidden rounded-[28px] bg-[#f6f6f4] md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]"
+          className="mx-auto grid max-w-[1180px] items-end overflow-hidden rounded-[28px] bg-[#F5F6FB] md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]"
         >
           <div className="px-6 py-10 md:px-10 md:py-14">
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">Our clients</p>
             <h2 className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[0.95] tracking-tight">
-              <span data-pill className="inline-flex items-center rounded-full bg-[#d5f5a8] px-[0.34em] py-[0.02em]">
+              <span data-pill className="inline-flex items-center rounded-full bg-[#0030D6] px-[0.34em] py-[0.02em] text-white">
                 Sales skyrocket
               </span>
               <span className="mt-[0.12em] block">within the first year</span>
             </h2>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-black/55 md:text-base">
               of using our{" "}
-              <span data-pill className="inline-flex items-center gap-[0.16em] rounded-full bg-[#b7dff6] px-[0.34em] py-[0.02em] text-[#161616]">
+              <span data-pill className="inline-flex items-center gap-[0.16em] rounded-full bg-[#0030D6] px-[0.34em] py-[0.02em] text-white">
                 WEBSITE+SEO
                 <span aria-hidden>✦</span>
               </span>{" "}
@@ -559,7 +553,7 @@ export default function FilmHome({
                 <div className="absolute left-[12%] right-[12%] top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/20">
                   <div
                     data-roadmap-progress
-                    className="h-full w-full origin-left scale-x-0 bg-[#4ADE80]"
+                    className="h-full w-full origin-left scale-x-0 bg-[#0030D6]"
                   />
                 </div>
                 <div className="relative grid grid-cols-4">
@@ -600,7 +594,7 @@ export default function FilmHome({
                   <div
                     key={step.year}
                     data-roadmap-card
-                    className="flex min-h-0 flex-col rounded-[16px] bg-white p-3 text-[#161616] sm:min-h-[180px] sm:rounded-[18px] sm:p-4"
+                    className="flex min-h-0 flex-col rounded-[16px] bg-white p-3 text-[#000364] sm:min-h-[180px] sm:rounded-[18px] sm:p-4"
                   >
                     <span className="w-fit rounded-full bg-[#d9d9d9] px-3 py-1 text-[11px] font-medium">
                       {step.year}
@@ -617,14 +611,14 @@ export default function FilmHome({
             {/* Slide 2 — Problem & Solution */}
             <article
               data-perf-slide
-              className="absolute inset-0 flex flex-col overflow-hidden rounded-[28px] bg-[#d9d9d9] px-4 pt-5 text-[#161616] opacity-0 sm:px-5 md:px-8 md:pt-7"
+              className="absolute inset-0 flex flex-col overflow-hidden rounded-[28px] bg-[#d9d9d9] px-4 pt-5 text-[#000364] opacity-0 sm:px-5 md:px-8 md:pt-7"
             >
               <header className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span className="flex gap-1.5" aria-hidden>
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#161616]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#161616]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#161616]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#000364]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#000364]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#000364]" />
                   </span>
                   <span className="rounded-md border border-black/20 bg-white/50 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em]">
                     Problem &amp; Solution
@@ -636,7 +630,7 @@ export default function FilmHome({
               </header>
 
               <h2 className="mt-8 max-w-4xl shrink-0 font-display text-[clamp(1.75rem,4.2vw,3.35rem)] font-medium leading-[1.05] tracking-tight md:mt-10">
-                <span data-pill className="inline-flex items-center rounded-full bg-[#d5f5a8] px-[0.28em] py-[0.02em] text-[#161616]">
+                <span data-pill className="inline-flex items-center rounded-full bg-[#0030D6] px-[0.28em] py-[0.02em] text-white">
                   Our solution
                 </span>{" "}
                 bridges the gap between evolving needs and effective execution.
@@ -656,7 +650,7 @@ export default function FilmHome({
                         </p>
                         <p className="mt-2 text-sm leading-relaxed text-black/55">{concept.detail}</p>
                       </div>
-                      <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#161616]" aria-hidden />
+                      <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#000364]" aria-hidden />
                     </div>
                   </div>
                 ))}
@@ -666,14 +660,14 @@ export default function FilmHome({
             {/* Slide 3 — Marketing & Growth */}
             <article
               data-perf-slide
-              className="absolute inset-0 flex flex-col overflow-hidden rounded-[28px] bg-[#b7dff6] px-4 py-5 text-[#161616] opacity-0 sm:px-5 md:px-8 md:py-7"
+              className="absolute inset-0 flex flex-col overflow-hidden rounded-[28px] bg-[#D6DCF2] px-4 py-5 text-[#000364] opacity-0 sm:px-5 md:px-8 md:py-7"
             >
               <header className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
                   <span className="flex gap-1.5" aria-hidden>
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#161616]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#161616]" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-[#161616]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#000364]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#000364]" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#000364]" />
                   </span>
                   <span className="rounded-md border border-black/15 bg-white/70 px-2.5 py-1 text-[10px] font-medium uppercase tracking-[0.14em]">
                     Strategy &amp; Execution
@@ -688,7 +682,7 @@ export default function FilmHome({
                 <div className="min-w-0">
                   <h2 className="font-display text-[clamp(1.85rem,7vw,4rem)] font-medium leading-[1.02] tracking-tight md:text-[clamp(2.2rem,5vw,4rem)] md:leading-[0.98]">
                     Marketing &amp; Growth{" "}
-                    <span data-pill className="inline-flex items-center rounded-full bg-[#d5f5a8] px-[0.28em] py-[0.02em]">
+                    <span data-pill className="inline-flex items-center rounded-full bg-[#0030D6] px-[0.28em] py-[0.02em] text-white">
                       Objectives
                     </span>
                   </h2>
@@ -703,7 +697,7 @@ export default function FilmHome({
                       key={metric.label}
                       data-metric
                       className={`flex items-center justify-between gap-3 rounded-full p-1.5 pl-1.5 sm:gap-4 sm:p-2 sm:pl-2 ${
-                        index % 2 === 0 ? "bg-white/80" : "bg-[#d5f5a8]/90"
+                        index % 2 === 0 ? "bg-white/80 text-[#000364]" : "bg-[#0030D6]/90 text-white"
                       }`}
                     >
                       <span className="rounded-full bg-white px-3 py-2.5 text-xs font-medium shadow-sm sm:px-4 sm:py-3 sm:text-sm">
@@ -725,7 +719,7 @@ export default function FilmHome({
         <a
           href="#pricing"
           data-rise
-          className="mx-auto block max-w-[1180px] overflow-hidden rounded-[28px] bg-[#161616] px-5 py-10 text-white md:px-10 md:py-14"
+          className="mx-auto block max-w-[1180px] overflow-hidden rounded-[28px] bg-[#000364] px-5 py-10 text-white md:px-10 md:py-14"
         >
           <p className="font-display text-[clamp(2.4rem,6.4vw,5.2rem)] font-medium leading-[0.92] tracking-tight">
             <span className="flex flex-wrap items-baseline gap-x-[0.22em]">
@@ -736,7 +730,7 @@ export default function FilmHome({
             <span className="mt-[0.08em] flex flex-wrap items-center gap-x-3 gap-y-2">
               for
               <span className="inline-flex items-center">
-                <span data-pill className="inline-flex items-center rounded-full bg-[#b7dff6] px-[0.38em] py-[0.02em] text-[#161616]">
+                <span data-pill className="inline-flex items-center rounded-full bg-white px-[0.38em] py-[0.02em] text-[#000364]">
                   only {websitePricePlain}
                 </span>
                 .
@@ -759,28 +753,28 @@ export default function FilmHome({
       </section>
 
       <section className="relative px-3 pb-4 md:px-5">
-        <div data-rise className="mx-auto grid max-w-[1180px] items-center gap-8 overflow-hidden rounded-[28px] bg-[#d5f5a8] px-6 py-10 md:grid-cols-[1.05fr_.95fr] md:px-10 md:py-12">
+        <div data-rise className="mx-auto grid max-w-[1180px] items-center gap-8 overflow-hidden rounded-[28px] bg-[#0030D6] px-6 py-10 text-white md:grid-cols-[1.05fr_.95fr] md:px-10 md:py-12">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/50">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/70">
               {tourService?.kicker || "Virtual tour"}
             </p>
             <h2 className="mt-3 font-display text-4xl font-medium leading-[1.02] tracking-tight md:text-6xl">
               {tourService?.line || "Walk the room before you book."}
             </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-black/70 md:text-base">
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80 md:text-base">
               {tourService?.body ||
                 "A guest, a buyer, or an organiser can move through the space before they arrive. Built for hospitality and property."}
             </p>
             <div className="mt-6 flex flex-wrap gap-2">
               {tourTags.map((industry) => (
-                <span key={industry} className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium">
+                <span key={industry} className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-[#000364]">
                   {industry}
                 </span>
               ))}
             </div>
             <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-[clamp(1.8rem,4vw,3.2rem)] font-medium leading-none tracking-tight">
               For only
-              <span className="inline-flex rounded-full bg-[#161616] px-[0.42em] py-[0.06em] text-white">
+              <span className="inline-flex rounded-full bg-white px-[0.42em] py-[0.06em] text-[#000364]">
                 {tourPrice}
               </span>
             </p>
@@ -800,7 +794,7 @@ export default function FilmHome({
       </section>
 
       <section className="relative px-3 pb-4 md:px-5">
-        <div data-rise className="mx-auto grid max-w-[1180px] items-center gap-6 overflow-hidden rounded-[28px] bg-[#b7dff6] px-6 py-8 md:grid-cols-[1.05fr_.95fr] md:gap-8 md:px-10 md:py-9">
+        <div data-rise className="mx-auto grid max-w-[1180px] items-center gap-6 overflow-hidden rounded-[28px] bg-[#D6DCF2] px-6 py-8 md:grid-cols-[1.05fr_.95fr] md:gap-8 md:px-10 md:py-9">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/50">
               {crmService?.kicker || "Customer management software"}
@@ -820,7 +814,7 @@ export default function FilmHome({
               ))}
             </div>
             <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-[clamp(1.55rem,3.2vw,2.4rem)] font-medium leading-none tracking-tight">
-              <span className="inline-flex rounded-full bg-[#161616] px-[0.42em] py-[0.06em] text-white">
+              <span className="inline-flex rounded-full bg-[#0030D6] px-[0.42em] py-[0.06em] text-white">
                 {crmMonthly}
               </span>
               / month
@@ -851,7 +845,7 @@ export default function FilmHome({
       </div>
 
       <section id="pricing" className="relative scroll-mt-24 px-3 pb-4 md:px-5">
-        <div data-rise className="mx-auto max-w-[1180px] rounded-[28px] bg-[#f6f6f4] px-6 py-12 md:px-10">
+        <div data-rise className="mx-auto max-w-[1180px] rounded-[28px] bg-[#F5F6FB] px-6 py-12 md:px-10">
           <h2 className="max-w-xl font-display text-4xl font-medium leading-[1.05] tracking-tight md:text-5xl">
             Choose the offer that fits. We take it from there.
           </h2>

@@ -9,6 +9,7 @@ import SmoothScroll from '../../components/skytech/layout/SmoothScroll';
 import { WhatsAppModalProvider } from '../../components/WhatsAppModal';
 import { DiscountClaimProvider } from '../../components/DiscountClaimModal';
 import HashScroll from '../../components/skytech/layout/HashScroll';
+import ReleaseScrollTriggers from '../../components/skytech/layout/ReleaseScrollTriggers';
 
 export async function generateMetadata() {
   const settings = await getSettings();
@@ -50,6 +51,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <DiscountClaimProvider>
         <WhatsAppModalProvider whatsapp={settings.whatsapp}>
           <HashScroll />
+          <ReleaseScrollTriggers />
           <div className="studio-page min-h-screen">
             <Suspense fallback={null}>
               <AnalyticsTracker />

@@ -21,7 +21,7 @@ const EXIT_MS = 320;
 function GiftIllustration() {
   return (
     <svg viewBox="0 0 160 140" className="h-[7.5rem] w-[7.5rem]" aria-hidden>
-      <ellipse cx="80" cy="128" rx="42" ry="8" fill="#161616" opacity="0.08" />
+      <ellipse cx="80" cy="128" rx="42" ry="8" fill="#000364" opacity="0.08" />
       <rect x="38" y="62" width="84" height="58" rx="8" fill="#e85d5d" />
       <rect x="38" y="62" width="84" height="14" rx="4" fill="#d44848" />
       <rect x="72" y="62" width="16" height="58" fill="#f5c542" />
@@ -195,11 +195,11 @@ export default function DiscountClaimPopup({
             className="relative overflow-hidden rounded-[28px] bg-white px-7 pb-7 pt-16 shadow-[0_28px_80px_rgba(20,20,20,0.28)]"
           >
             <div className="text-center">
-              <p className="text-sm font-medium text-[#161616]/70">Save up to</p>
+              <p className="text-sm font-medium text-[#000364]/70">Save up to</p>
               <p className="mt-1 font-display text-[4.25rem] font-bold leading-none tracking-tight text-[#e85d5d]">
                 {DISCOUNT_PERCENT}%
               </p>
-              <p className="mt-2 text-base font-medium text-[#161616]/75">off in your next order</p>
+              <p className="mt-2 text-base font-medium text-[#000364]/75">off in your next order</p>
             </div>
 
             <label className="mt-7 block">
@@ -209,7 +209,7 @@ export default function DiscountClaimPopup({
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="Enter your mail here"
-                className="w-full rounded-full border-0 bg-[#f2f2f4] px-5 py-3.5 text-sm text-[#161616] outline-none ring-0 placeholder:text-[#161616]/35 focus:bg-[#ececef]"
+                className="w-full rounded-full border-0 bg-[#f2f2f4] px-5 py-3.5 text-sm text-[#000364] outline-none ring-0 placeholder:text-[#000364]/35 focus:bg-[#ececef]"
               />
             </label>
 
@@ -225,7 +225,7 @@ export default function DiscountClaimPopup({
             <button
               type="button"
               onClick={onClose}
-              className="mt-4 w-full text-center text-xs font-semibold uppercase tracking-[0.14em] text-[#161616]/55 underline underline-offset-4 transition hover:text-[#161616]"
+              className="mt-4 w-full text-center text-xs font-semibold uppercase tracking-[0.14em] text-[#000364]/55 underline underline-offset-4 transition hover:text-[#000364]"
             >
               No, thanks
             </button>

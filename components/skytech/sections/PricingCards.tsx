@@ -130,8 +130,8 @@ export default function PricingCards({
                 type="button"
                 className={`w-full rounded-full px-4 py-3.5 text-sm font-medium transition-colors ${
                   isSelected
-                    ? "bg-[#161616] text-white hover:bg-[#2a2a2a]"
-                    : "border border-black/10 bg-white text-[#161616] hover:bg-black/5"
+                    ? "bg-[#0030D6] text-white hover:bg-[#003AFE]"
+                    : "border border-black/10 bg-white text-[#000364] hover:bg-black/5"
                 }`}
               >
                 Choose {plan.name.replace(" Package", "")}

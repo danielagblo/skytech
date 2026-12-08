@@ -74,7 +74,7 @@ function WhatsAppOfferForm({
   const advance = () => setStep((current) => current + 1);
 
   const fieldClass =
-    "w-full rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-base text-[#161616] outline-none transition placeholder:text-black/35 focus:border-[#161616] focus:ring-1 focus:ring-[#161616]/10";
+    "w-full rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-base text-[#000364] outline-none transition placeholder:text-black/35 focus:border-[#000364] focus:ring-1 focus:ring-[#000364]/10";
 
   const steps: ConversationalStep[] = [
     {
@@ -119,7 +119,7 @@ function WhatsAppOfferForm({
       valid: phoneOk,
       body: (
         <div>
-          <div className="flex overflow-hidden rounded-2xl border border-black/10 bg-[#f6f6f4] focus-within:border-[#161616]">
+          <div className="flex overflow-hidden rounded-2xl border border-black/10 bg-[#F5F6FB] focus-within:border-[#000364]">
             <label className="sr-only" htmlFor="wa-country-code">
               Country code
             </label>
@@ -127,7 +127,7 @@ function WhatsAppOfferForm({
               id="wa-country-code"
               value={countryCode}
               onChange={(event) => setCountryCode(event.target.value)}
-              className="max-w-[8.5rem] shrink-0 border-0 border-r border-black/10 bg-transparent px-2 py-3.5 text-sm text-[#161616] outline-none"
+              className="max-w-[8.5rem] shrink-0 border-0 border-r border-black/10 bg-transparent px-2 py-3.5 text-sm text-[#000364] outline-none"
             >
               {COUNTRY_CODES.map((country) => (
                 <option key={country.code} value={country.code}>
@@ -335,19 +335,19 @@ function WhatsAppOfferForm({
       intro={
         <div className="pr-8 text-center md:pr-10">
           <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">Skytech Ghana</p>
-          <h2 className="mt-2 font-display text-[1.75rem] font-medium leading-tight tracking-tight text-[#161616] md:text-[2rem]">
+          <h2 className="mt-2 font-display text-[1.75rem] font-medium leading-tight tracking-tight text-[#000364] md:text-[2rem]">
             Book a meeting
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-black/55 md:text-[15px]">{subtitle}</p>
           {packageName ? (
-            <p className="mt-3 inline-flex rounded-full bg-[#d5f5a8] px-3 py-1 text-sm font-medium text-[#161616]">
+            <p className="mt-3 inline-flex rounded-full bg-[#0030D6] px-3 py-1 text-sm font-medium text-white">
               {packageName}
               {packagePrice ? ` · ${packagePrice}` : ""}
             </p>
           ) : null}
           {showWhatsAppLabel ? (
-            <p className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-[#161616]">
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-[#161616]" aria-hidden>
+            <p className="mt-3 inline-flex items-center justify-center gap-1.5 rounded-full border border-black/10 bg-white px-3 py-1 text-xs font-medium text-[#000364]">
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-[#000364]" aria-hidden>
                 <path d="M12 2a10 10 0 00-8.5 15.2L2 22l4.9-1.5A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-3 .9.9-2.9-.2-.3A8 8 0 1112 20zm4.4-5.9c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5.1-.1.2-.3.4-.4.1-.1.2-.2.2-.4.1-.2 0-.3 0-.4-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.2 1.6 2.5 4 3.4.6.2 1 .4 1.3.5.6.2 1.1.1 1.5.1.5-.1 1.4-.6 1.6-1.1.2-.5.2-1 .1-1.1 0-.1-.2-.2-.4-.3z" />
               </svg>
               Continues on WhatsApp
@@ -360,7 +360,7 @@ function WhatsAppOfferForm({
           <button
             type="button"
             onClick={onClose}
-            className="text-sm font-medium text-black/50 transition hover:text-[#161616]"
+            className="text-sm font-medium text-black/50 transition hover:text-[#000364]"
           >
             Close
           </button>

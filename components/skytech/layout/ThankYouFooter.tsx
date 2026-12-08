@@ -96,10 +96,10 @@ export default function ThankYouFooter({
   return (
     <footer
       ref={rootRef}
-      className={`relative overflow-hidden text-[#2a2a2a] ${className}`}
+      className={`relative overflow-hidden text-[#000364] ${className}`}
       style={{
         background:
-          "radial-gradient(ellipse 70% 55% at 62% 42%, rgba(246, 246, 244, 0.9) 0%, rgba(232, 232, 234, 0.55) 42%, transparent 72%), #e8e8ea",
+          "radial-gradient(ellipse 70% 55% at 62% 42%, rgba(246, 246, 244, 0.9) 0%, rgba(232, 232, 234, 0.55) 42%, transparent 72%), #E4E7F4",
       }}
     >
       <div

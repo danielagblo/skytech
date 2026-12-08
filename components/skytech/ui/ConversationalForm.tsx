@@ -37,8 +37,8 @@ export function ChoiceList<T extends string>({
             onClick={() => onChange(option)}
             className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-sm transition ${
               active
-                ? "border-[#161616] bg-[#161616] font-medium text-white"
-                : "border-black/10 bg-white text-[#161616] hover:border-[#161616]"
+                ? "border-[#0030D6] bg-[#0030D6] font-medium text-white"
+                : "border-black/10 bg-white text-[#000364] hover:border-[#000364]"
             }`}
           >
             <span>{option}</span>
@@ -127,7 +127,7 @@ export function ConversationalForm({
     goNext();
   };
 
-  const primary = "rounded-full bg-[#161616] shadow-[0_10px_28px_rgba(22,22,22,0.18)] hover:bg-black";
+  const primary = "rounded-full bg-[#0030D6] shadow-[0_10px_28px_rgba(0,48,214,0.28)] hover:bg-[#003AFE]";
 
   return (
     <form
@@ -146,12 +146,12 @@ export function ConversationalForm({
           <span>{Math.round(progress)}%</span>
         </div>
         <div className="h-1 overflow-hidden rounded-full bg-black/10">
-          <div className="h-full rounded-full bg-[#8dce3a] transition-all" style={{ width: `${progress}%` }} />
+          <div className="h-full rounded-full bg-[#0030D6] transition-all" style={{ width: `${progress}%` }} />
         </div>
       </div>
 
       <div ref={stepRef} className="mt-8 text-left">
-        <h3 className="font-display text-2xl font-medium tracking-tight text-[#161616]">
+        <h3 className="font-display text-2xl font-medium tracking-tight text-[#000364]">
           {step.question}
         </h3>
         {step.hint && (
@@ -173,7 +173,7 @@ export function ConversationalForm({
               armedStep.current = step.id;
             }}
             onClick={() => onIndexChange(safeIndex - 1)}
-            className="rounded-full border border-black/10 bg-white px-5 py-3 font-medium text-[#161616] transition hover:border-[#161616]"
+            className="rounded-full border border-black/10 bg-white px-5 py-3 font-medium text-[#000364] transition hover:border-[#000364]"
           >
             Back
           </button>
@@ -183,7 +183,7 @@ export function ConversationalForm({
             type="button"
             onClick={() => (last ? onSubmit() : onIndexChange(safeIndex + 1))}
             disabled={submitting}
-            className="rounded-full border border-black/10 px-5 py-3 font-medium text-black/50 transition hover:text-[#161616]"
+            className="rounded-full border border-black/10 px-5 py-3 font-medium text-black/50 transition hover:text-[#000364]"
           >
             {last ? "Skip and finish" : "Skip"}
           </button>
@@ -195,7 +195,7 @@ export function ConversationalForm({
           }}
           disabled={submitting || (!canContinue && blocked)}
           className={`flex-1 rounded-full py-3.5 font-medium text-white transition disabled:cursor-not-allowed ${
-            canContinue && !submitting ? primary : "bg-[#161616]/25"
+            canContinue && !submitting ? primary : "bg-[#000364]/25"
           }`}
         >
           {submitting ? "Sending..." : last ? submitLabel : "Continue"}

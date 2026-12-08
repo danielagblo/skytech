@@ -23,7 +23,7 @@
 html {
   text-rendering: geometricPrecision;
   font-size: 16px;
-  scroll-behavior: smooth;
+  scroll-behavior: auto !important;
 }
 
 body {
@@ -126,13 +126,13 @@ a {
 }
 
 .studio-page {
-  background: #e8e8ea;
-  color: #161616;
+  background: #E4E7F4;
+  color: #000364;
 }
 
 .studio-hero {
   background: transparent;
-  color: #161616;
+  color: #000364;
   border-bottom: none;
   padding-top: 1.5rem;
   padding-bottom: 3.5rem;
@@ -144,22 +144,22 @@ a {
 
 .film-page .btn-primary {
   border-radius: 9999px;
-  background: #161616;
+  background: #0030D6;
   color: #fff;
 }
 
 .film-page .btn-primary:hover {
-  background: #2a2a2a;
+  background: #003AFE;
 }
 
 .film-page .btn-secondary {
   border-radius: 9999px;
   border-color: rgba(0, 0, 0, 0.1);
-  color: #161616;
+  color: #000364;
 }
 
 .film-page .eyebrow {
-  color: #161616;
+  color: #000364;
 }
 
 @keyframes story-in {
@@ -177,7 +177,7 @@ a {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background: #8dce3a;
+  background: #0030D6;
 }
 
 .studio-panel {
