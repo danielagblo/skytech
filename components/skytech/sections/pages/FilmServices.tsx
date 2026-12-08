@@ -44,7 +44,7 @@ export default function FilmServices({
       const panels = gsap.utils.toArray<HTMLElement>("[data-panel]", pin);
       if (panels.length < 2) return;
 
-      gsap.set(pin, { height: "calc(100svh - 7.5rem)", overflow: "hidden" });
+      gsap.set(pin, { height: "calc(100svh - 8.25rem)", overflow: "hidden" });
       panels.forEach((panel, index) => {
         gsap.set(panel, {
           position: "absolute",
@@ -61,7 +61,7 @@ export default function FilmServices({
         defaults: { ease: "none", duration: 1 },
         scrollTrigger: {
           trigger: pin,
-          start: "top 20px",
+          start: "top 84px",
           end: () => `+=${panels.length * 90}%`,
           scrub: true,
           pin: true,
