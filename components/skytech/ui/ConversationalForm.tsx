@@ -37,7 +37,7 @@ export function ChoiceList<T extends string>({
             onClick={() => onChange(option)}
             className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-sm transition ${
               active
-                ? "border-[#0030D6] bg-[#0030D6] font-medium text-white"
+                ? "border-[#1C4B9A] bg-[#1C4B9A] font-medium text-white"
                 : "border-black/10 bg-white text-[#000364] hover:border-[#000364]"
             }`}
           >
@@ -127,7 +127,7 @@ export function ConversationalForm({
     goNext();
   };
 
-  const primary = "rounded-full bg-[#0030D6] shadow-[0_10px_28px_rgba(0,48,214,0.28)] hover:bg-[#003AFE]";
+  const primary = "rounded-full bg-[#1C4B9A] shadow-[0_10px_28px_rgba(28,75,154,0.22)] hover:bg-[#163E82]";
 
   return (
     <form
@@ -146,7 +146,7 @@ export function ConversationalForm({
           <span>{Math.round(progress)}%</span>
         </div>
         <div className="h-1 overflow-hidden rounded-full bg-black/10">
-          <div className="h-full rounded-full bg-[#0030D6] transition-all" style={{ width: `${progress}%` }} />
+          <div className="h-full rounded-full bg-[#1C4B9A] transition-all" style={{ width: `${progress}%` }} />
         </div>
       </div>
 

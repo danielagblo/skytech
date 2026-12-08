@@ -132,7 +132,7 @@ export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[
 
   return (
     <section id="reviews" ref={root} className="relative px-3 pb-4 md:px-5">
-      <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-gradient-to-br from-[#0030D6] via-[#1a45e8] to-[#000364] px-4 py-12 md:px-8 md:py-16">
+      <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-gradient-to-br from-[#1C4B9A] via-[#2458A8] to-[#000364] px-4 py-12 md:px-8 md:py-16">
         <p className="text-center text-[11px] font-medium uppercase tracking-[0.18em] text-white/70">
           Customer stories
         </p>

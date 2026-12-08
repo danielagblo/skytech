@@ -130,7 +130,7 @@ export default function PricingCards({
                 type="button"
                 className={`w-full rounded-full px-4 py-3.5 text-sm font-medium transition-colors ${
                   isSelected
-                    ? "bg-[#0030D6] text-white hover:bg-[#003AFE]"
+                    ? "bg-[#1C4B9A] text-white hover:bg-[#163E82]"
                     : "border border-black/10 bg-white text-[#000364] hover:bg-black/5"
                 }`}
               >

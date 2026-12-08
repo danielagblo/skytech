@@ -340,7 +340,7 @@ function WhatsAppOfferForm({
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-black/55 md:text-[15px]">{subtitle}</p>
           {packageName ? (
-            <p className="mt-3 inline-flex rounded-full bg-[#0030D6] px-3 py-1 text-sm font-medium text-white">
+            <p className="mt-3 inline-flex rounded-full bg-[#1C4B9A] px-3 py-1 text-sm font-medium text-white">
               {packageName}
               {packagePrice ? ` · ${packagePrice}` : ""}
             </p>

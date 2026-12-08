@@ -56,7 +56,7 @@ export default function FilmContact({
     <div ref={ref} className="flex h-full min-h-0 flex-1 flex-col px-3 pb-3 pt-2 md:px-4 md:pb-4">
       <div ref={root} className="flex min-h-0 flex-1 flex-col">
         <div data-board className="grid h-full min-h-[32rem] flex-1 grid-cols-1 overflow-y-auto rounded-[28px] bg-white md:min-h-0 md:grid-cols-2 md:overflow-hidden">
-          <div className="relative flex min-h-0 flex-col bg-[#0030D6] p-5 text-white md:p-6">
+          <div className="relative flex min-h-0 flex-col bg-[#1C4B9A] p-5 text-white md:p-6">
             <div data-glow className="pointer-events-none absolute -left-10 top-8 h-48 w-48 rounded-full bg-white/25 blur-3xl" />
             <div className="relative flex flex-wrap items-start justify-between gap-3">
               <div data-intro className="max-w-sm">

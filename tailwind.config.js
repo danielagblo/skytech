@@ -54,16 +54,16 @@ module.exports = {
           900: '#0f172a',
           950: '#020617',
         },
-        // Skytech brand: navy wordmark #000364, royal blue #0030D6
+        // Skytech brand: navy wordmark #000364, royal blue #1C4B9A
         brand: {
           50: '#eef1ff',
           100: '#D6DCF2',
           200: '#b7c4f5',
           300: '#8aa3f5',
-          400: '#4d74f5',
-          500: '#2454F0',
-          600: '#0030D6',
-          700: '#0028b0',
+          400: '#5C7EBE',
+          500: '#2F5EAE',
+          600: '#1C4B9A',
+          700: '#163E82',
           800: '#001f88',
           900: '#000364',
           950: '#00024a',

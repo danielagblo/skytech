@@ -83,7 +83,7 @@ export default function HowItWorks() {
                 aria-hidden
                 className="absolute bottom-3 left-[1.15rem] top-3 hidden w-px overflow-hidden bg-black/10 sm:block"
               >
-                <span data-founder-line className="absolute inset-0 origin-top scale-y-0 bg-[#0030D6]" />
+                <span data-founder-line className="absolute inset-0 origin-top scale-y-0 bg-[#1C4B9A]" />
               </div>
               <ol className="space-y-4">
                 {steps.map((step, index) => (

@@ -106,7 +106,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
           backgroundSize: "280px 180px, 360px 240px",
         }}
       />
-      <div className="relative mx-auto w-full max-w-[1180px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#0030D6_0%,#000364_100%)] text-white shadow-[0_20px_60px_rgba(20,20,20,.08)]">
+      <div className="relative mx-auto w-full max-w-[1180px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#1C4B9A_0%,#000364_100%)] text-white shadow-[0_20px_60px_rgba(20,20,20,.08)]">
         <div className="px-5 pt-5 text-white md:px-7 md:pt-6">
           <FilmNav />
         </div>
@@ -175,7 +175,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
                 <button
                   type="button"
                   onClick={() => setFiltersOpen((open) => !open)}
-                  className="rounded-full bg-[#0030D6] px-4 py-2 text-sm text-white"
+                  className="rounded-full bg-[#1C4B9A] px-4 py-2 text-sm text-white"
                   aria-expanded={filtersOpen}
                 >
                   Filters
@@ -195,7 +195,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
                           setSort(value);
                           setFiltersOpen(false);
                         }}
-                        className={`block w-full rounded-xl px-3 py-2 text-left ${sort === value ? "bg-[#0030D6] text-white" : "hover:bg-black/5"}`}
+                        className={`block w-full rounded-xl px-3 py-2 text-left ${sort === value ? "bg-[#1C4B9A] text-white" : "hover:bg-black/5"}`}
                       >
                         {label}
                       </button>

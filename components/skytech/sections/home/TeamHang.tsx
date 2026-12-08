@@ -139,7 +139,7 @@ export default function TeamHang({ members = [] }: { members?: HangMember[] }) {
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">The people</p>
             <h2 className="mt-3 max-w-xl font-display text-4xl font-medium tracking-tight md:text-6xl">
-              Meet the people behind the <span className="rounded-full bg-[#0030D6] px-3 text-white">work.</span>
+              Meet the people behind the <span className="rounded-full bg-[#1C4B9A] px-3 text-white">work.</span>
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-black/55">

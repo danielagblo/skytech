@@ -163,7 +163,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
                   key={item.href}
                   href="/#pricing"
                   onClick={onPricingClick}
-                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#0030D6] text-white" : "hover:bg-black/5"}`}
+                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#1C4B9A] text-white" : "hover:bg-black/5"}`}
                 >
                   {item.label}
                 </a>
@@ -171,7 +171,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#0030D6] text-white" : "hover:bg-black/5"}`}
+                  className={`rounded-full px-3 py-1.5 ${active ? "bg-[#1C4B9A] text-white" : "hover:bg-black/5"}`}
                 >
                   {item.label}
                 </Link>
@@ -239,7 +239,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
                     onClick={onPricingClick}
                     className={`rounded-2xl px-4 py-3.5 text-[15px] font-medium transition ${
                       active
-                        ? "bg-[#0030D6] text-white"
+                        ? "bg-[#1C4B9A] text-white"
                         : "text-[#000364] hover:bg-white/80 active:bg-white"
                     }`}
                   >
@@ -252,7 +252,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
                     href={item.href}
                     className={`rounded-2xl px-4 py-3.5 text-[15px] font-medium transition ${
                       active
-                        ? "bg-[#0030D6] text-white"
+                        ? "bg-[#1C4B9A] text-white"
                         : "text-[#000364] hover:bg-white/80 active:bg-white"
                     }`}
                   >
@@ -262,7 +262,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
               })}
             </div>
             <div className="mt-2 border-t border-black/8 p-2">
-              <BookMeetingButton className="flex w-full items-center justify-center rounded-2xl bg-[#0030D6] px-4 py-3 text-sm font-medium text-white">
+              <BookMeetingButton className="flex w-full items-center justify-center rounded-2xl bg-[#1C4B9A] px-4 py-3 text-sm font-medium text-white">
                 Book a meeting
               </BookMeetingButton>
             </div>

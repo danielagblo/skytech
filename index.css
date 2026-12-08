@@ -144,12 +144,12 @@ a {
 
 .film-page .btn-primary {
   border-radius: 9999px;
-  background: #0030D6;
+  background: #1C4B9A;
   color: #fff;
 }
 
 .film-page .btn-primary:hover {
-  background: #003AFE;
+  background: #163E82;
 }
 
 .film-page .btn-secondary {
@@ -177,7 +177,7 @@ a {
   width: 0.5rem;
   height: 0.5rem;
   border-radius: 9999px;
-  background: #0030D6;
+  background: #1C4B9A;
 }
 
 .studio-panel {

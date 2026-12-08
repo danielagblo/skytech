@@ -108,7 +108,7 @@ export default function FilmServices({
                 <ServiceMedia service={service} />
                 <p className="mt-4 text-sm leading-relaxed text-black/55">{service.body}</p>
                 {service.price ? (
-                  <p className="mt-4 inline-flex rounded-full bg-[#0030D6] px-4 py-1.5 text-sm font-medium text-white">
+                  <p className="mt-4 inline-flex rounded-full bg-[#1C4B9A] px-4 py-1.5 text-sm font-medium text-white">
                     {service.price}
                   </p>
                 ) : null}
@@ -139,7 +139,7 @@ export default function FilmServices({
               ))}
             </div>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/#pricing" className="rounded-full bg-[#0030D6] px-5 py-2.5 text-sm font-medium text-white">
+              <Link href="/#pricing" className="rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
                 See the offers
               </Link>
               <BookMeetingButton className="rounded-full border border-black/15 px-5 py-2.5 text-sm font-medium">
@@ -188,7 +188,7 @@ export default function FilmServices({
 function ServiceMedia({ service }: { service: FilmServiceItem }) {
   if (service.media === "mark") {
     return (
-      <div className="mt-6 inline-flex h-24 w-36 items-center justify-center rounded-2xl bg-[#0030D6]">
+      <div className="mt-6 inline-flex h-24 w-36 items-center justify-center rounded-2xl bg-[#1C4B9A]">
         <span data-chev className="font-display text-4xl font-medium tracking-tighter text-white">
           {">>"}
         </span>

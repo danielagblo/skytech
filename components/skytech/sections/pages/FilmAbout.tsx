@@ -27,7 +27,7 @@ export default function FilmAbout({ members = [] }: { members?: HangMember[] }) 
             Skytech Ghana builds websites, mobile apps, SEO, virtual tours, and CRM for businesses here. Virtual tours are for hospitality and property. The work does not end when the site goes live.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <BookMeetingButton className="rounded-full bg-[#0030D6] px-5 py-2.5 text-sm font-medium text-white">
+            <BookMeetingButton className="rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
               Book a meeting
             </BookMeetingButton>
             <Link href="/services" className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium">
@@ -70,7 +70,7 @@ export default function FilmAbout({ members = [] }: { members?: HangMember[] }) 
             A site, an app, and the search around them, still looked after once they are live.
           </p>
         </article>
-        <article className="rounded-[28px] bg-[#0030D6] p-8 text-white">
+        <article className="rounded-[28px] bg-[#1C4B9A] p-8 text-white">
           <p className="text-[11px] uppercase tracking-[0.18em] text-white/70">Vision</p>
           <p className="mt-4 font-display text-3xl font-medium tracking-tight">Useful a year from now.</p>
           <p className="mt-4 text-sm leading-relaxed text-white/80">

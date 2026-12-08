@@ -96,7 +96,7 @@ export default function PartnersTrust({ partners = [] }: { partners?: TrustPartn
             className="mb-4 max-w-full font-display text-[clamp(1.7rem,8.5vw,2.35rem)] font-medium leading-[1.08] tracking-tight text-[#000364] sm:mb-6 sm:max-w-xl sm:text-4xl sm:leading-none md:text-6xl md:tracking-tight"
           >
             Our biggest{" "}
-            <span className="inline-block rounded-full bg-[#0030D6] px-2.5 py-[0.05em] text-white sm:px-3">
+            <span className="inline-block rounded-full bg-[#1C4B9A] px-2.5 py-[0.05em] text-white sm:px-3">
               achievement.
             </span>
           </h2>
