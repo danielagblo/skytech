@@ -403,7 +403,7 @@ export default function FilmHome({
       <section className="relative min-h-[100dvh]">
         <div className="flex min-h-[100dvh] items-stretch px-3 py-3 md:px-5 md:py-5">
           <div className="relative mx-auto flex min-h-[calc(100dvh-1.5rem)] w-full max-w-[1180px] flex-col rounded-[28px] bg-[#F5F6FB] p-4 shadow-[0_20px_60px_rgba(20,20,20,.06)] md:p-8">
-            <header data-hero-item>
+            <header>
               <FilmNav />
             </header>
 

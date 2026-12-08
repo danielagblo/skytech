@@ -29,6 +29,9 @@ export default function FilmNav({ className = "" }: { className?: string }) {
   const panelRef = useRef<HTMLElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const [panelTop, setPanelTop] = useState(72);
+  const [stuck, setStuck] = useState(false);
+  const [slotHeight, setSlotHeight] = useState(0);
+  const stuckRef = useRef(false);
 
   useEffect(() => {
     setOpen(false);
@@ -40,6 +43,28 @@ export default function FilmNav({ className = "" }: { className?: string }) {
     window.addEventListener("hashchange", syncHash);
     return () => window.removeEventListener("hashchange", syncHash);
   }, [pathname]);
+
+  useEffect(() => {
+    const apply = (y: number) => {
+      const next = y > 28;
+      if (next === stuckRef.current) return;
+      if (next && barRef.current) setSlotHeight(barRef.current.offsetHeight);
+      stuckRef.current = next;
+      setStuck(next);
+    };
+    apply(window.scrollY || 0);
+    const onScroll = () => apply(window.scrollY || 0);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useLenis((lenis) => {
+    const next = lenis.scroll > 28;
+    if (next === stuckRef.current) return;
+    if (next && barRef.current) setSlotHeight(barRef.current.offsetHeight);
+    stuckRef.current = next;
+    setStuck(next);
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -113,9 +138,8 @@ export default function FilmNav({ className = "" }: { className?: string }) {
     window.location.assign("/#pricing");
   };
 
-  return (
-    <div className={`relative ${open ? "z-[70]" : "z-40"} ${className}`}>
-      <div ref={barRef} className="flex flex-wrap items-center justify-between gap-4">
+  const chrome = (
+      <div ref={barRef} className={`flex items-center justify-between ${stuck ? "gap-2" : "gap-3"}`}>
         <Link href="/" aria-label="Skytech Ghana" className="inline-flex items-center transition hover:opacity-80">
           <Image
             src="/skytech-lockup-clear.png"
@@ -124,11 +148,11 @@ export default function FilmNav({ className = "" }: { className?: string }) {
             height={225}
             priority
             unoptimized
-            className="h-12 w-auto md:h-14"
+            className={stuck ? "h-7 w-auto md:h-8" : "h-9 w-auto md:h-11"}
           />
         </Link>
         <div className="flex items-center gap-2">
-          <nav className="hidden items-center gap-1 rounded-full bg-white/80 px-2 py-1 text-sm text-[#000364] md:flex">
+          <nav className={`hidden items-center gap-1 rounded-full bg-white/80 text-[#000364] md:flex ${stuck ? "px-1.5 py-1 text-[13px]" : "px-2 py-1 text-sm"}`}>
             {links.map((item) => {
               const isPricing = "hash" in item && item.hash === "pricing";
               const active = isPricing
@@ -156,7 +180,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
           </nav>
           <button
             type="button"
-            className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-[#000364] shadow-sm transition md:hidden"
+            className={`rounded-full bg-white font-medium text-[#000364] shadow-sm transition md:hidden ${stuck ? "px-3 py-1 text-[13px]" : "px-3.5 py-1.5 text-sm"}`}
             aria-expanded={open}
             aria-controls="mobile-nav-panel"
             onClick={() => setOpen((value) => !value)}
@@ -165,6 +189,21 @@ export default function FilmNav({ className = "" }: { className?: string }) {
           </button>
         </div>
       </div>
+  );
+
+  return (
+    <div className={`relative ${open ? "z-[70]" : "z-40"} ${className}`}>
+      {stuck ? <div aria-hidden style={{ height: slotHeight || 44 }} /> : chrome}
+      {stuck && typeof document !== "undefined"
+        ? createPortal(
+            <div className="pointer-events-none fixed inset-x-0 top-0 z-[90] px-3 pt-2 md:px-5 md:pt-3">
+              <div className="pointer-events-auto mx-auto max-w-[1180px] rounded-full border border-black/[0.06] bg-[#F5F6FB]/95 px-3 py-1.5 shadow-[0_12px_40px_rgba(0,3,100,.14)] backdrop-blur-md md:px-4">
+                {chrome}
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
 
       {open && typeof document !== "undefined"
         ? createPortal(
