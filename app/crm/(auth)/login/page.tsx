@@ -16,7 +16,7 @@ export default function LoginPage() {
         <section className="flex flex-col w-full max-w-[600px] max-h-[90vh] overflow-y-auto border border-white/55 bg-white/10 p-6 text-slate-950 shadow-2xl backdrop-blur-[3px] sm:p-12">
           <div className="mb-10 text-center">
             <img
-              src="/skytech-lockup.png"
+              src="/skytech-lockup-clear.png"
               alt="Skytech"
               className="mx-auto mb-6 h-16 w-auto max-w-[16rem] object-contain"
             />

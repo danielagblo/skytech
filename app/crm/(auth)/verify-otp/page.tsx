@@ -13,7 +13,7 @@ export default function OtpPage() {
         <section className="flex min-h-[620px] w-full max-w-[600px] flex-col justify-center border border-white/55 bg-white/10 p-6 text-slate-950 shadow-2xl backdrop-blur-[3px] sm:p-12 lg:min-h-[680px]">
           <div className="mb-10 text-center">
             <img
-              src="/skytech-lockup.png"
+              src="/skytech-lockup-clear.png"
               alt="Skytech"
               className="mx-auto mb-6 h-16 w-auto max-w-[16rem] object-contain"
             />

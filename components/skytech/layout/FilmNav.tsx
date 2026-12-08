@@ -108,7 +108,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/" aria-label="Skytech Ghana" className="inline-flex items-center transition hover:opacity-80">
           <Image
-            src="/skytech-lockup.png"
+            src="/skytech-lockup-clear.png"
             alt="Skytech Ghana"
             width={853}
             height={225}

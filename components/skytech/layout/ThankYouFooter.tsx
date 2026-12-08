@@ -116,7 +116,7 @@ export default function ThankYouFooter({
       <div className="relative mx-auto w-full max-w-[80rem] px-4 pb-7 pt-10 sm:px-6 sm:pb-8 sm:pt-12 md:px-8 md:pb-10 md:pt-16">
         <Link href="/" data-ft-brand className="inline-flex min-w-0 items-center transition hover:opacity-80">
           <Image
-            src="/skytech-lockup.png"
+            src="/skytech-lockup-clear.png"
             alt={siteName}
             width={853}
             height={225}
