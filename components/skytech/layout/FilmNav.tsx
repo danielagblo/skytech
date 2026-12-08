@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -26,6 +27,8 @@ export default function FilmNav({ className = "" }: { className?: string }) {
   const [hash, setHash] = useState("");
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
+  const barRef = useRef<HTMLDivElement>(null);
+  const [panelTop, setPanelTop] = useState(72);
 
   useEffect(() => {
     setOpen(false);
@@ -40,14 +43,21 @@ export default function FilmNav({ className = "" }: { className?: string }) {
 
   useEffect(() => {
     if (!open) return;
+    const place = () => {
+      const bottom = barRef.current?.getBoundingClientRect().bottom ?? 72;
+      setPanelTop(Math.round(bottom + 8));
+    };
+    place();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setOpen(false);
     };
     document.addEventListener("keydown", onKey);
+    window.addEventListener("resize", place);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
+      window.removeEventListener("resize", place);
       document.body.style.overflow = prev;
     };
   }, [open]);
@@ -105,7 +115,7 @@ export default function FilmNav({ className = "" }: { className?: string }) {
 
   return (
     <div className={`relative ${open ? "z-[70]" : "z-40"} ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-4">
+      <div ref={barRef} className="flex flex-wrap items-center justify-between gap-4">
         <Link href="/" aria-label="Skytech Ghana" className="inline-flex items-center transition hover:opacity-80">
           <Image
             src="/skytech-lockup-clear.png"
@@ -156,17 +166,25 @@ export default function FilmNav({ className = "" }: { className?: string }) {
         </div>
       </div>
 
-      {open ? (
-        <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Site menu">
+      {open && typeof document !== "undefined"
+        ? createPortal(
+        <div
+          className="fixed inset-x-0 bottom-0 z-[100] md:hidden"
+          style={{ top: panelTop }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
           <div
             ref={overlayRef}
-            className="absolute inset-0 bg-[#000364]/35 backdrop-blur-[2px]"
+            className="absolute inset-0 bg-[#000364]/40"
             onClick={() => setOpen(false)}
           />
           <nav
             id="mobile-nav-panel"
             ref={panelRef}
-            className="absolute left-3 right-3 top-[4.6rem] overflow-hidden rounded-[22px] border border-black/[0.06] bg-[#F5F6FB]/96 p-2 shadow-[0_24px_60px_rgba(20,20,20,.18)] backdrop-blur-md sm:left-5 sm:right-5"
+            className="absolute left-3 right-3 top-0 overflow-y-auto rounded-[22px] border border-black/[0.06] bg-[#F5F6FB] p-2 shadow-[0_24px_60px_rgba(0,3,100,.18)] sm:left-5 sm:right-5"
+            style={{ maxHeight: `calc(100dvh - ${panelTop}px - 12px)` }}
           >
             <div className="flex flex-col gap-0.5">
               {links.map((item) => {
@@ -210,8 +228,10 @@ export default function FilmNav({ className = "" }: { className?: string }) {
               </BookMeetingButton>
             </div>
           </nav>
-        </div>
-      ) : null}
+        </div>,
+        document.body,
+      )
+        : null}
     </div>
   );
 }
