@@ -107,7 +107,7 @@ export default function ThankYouFooter({
         className="pointer-events-none absolute -bottom-10 -left-8 hidden h-48 w-48 opacity-[0.12] sm:block md:-bottom-16 md:-left-10 md:h-64 md:w-64 md:opacity-[0.14]"
         style={{
           backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 120 L80 50 L160 50 L200 120 L160 190 L80 190 Z' stroke='%232a2a2a' stroke-width='1.2'/%3E%3Cpath d='M70 120 L100 70 L150 70 L180 120 L150 170 L100 170 Z' stroke='%232a2a2a' stroke-width='1'/%3E%3Cpath d='M100 120 L115 95 L145 95 L160 120 L145 145 L115 145 Z' stroke='%232a2a2a' stroke-width='0.8'/%3E%3C/svg%3E\")",
+            "url(\"data:image/svg+xml,%3Csvg width='240' height='240' viewBox='0 0 240 240' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 120 L80 50 L160 50 L200 120 L160 190 L80 190 Z' stroke='%23000364' stroke-width='1.2'/%3E%3Cpath d='M70 120 L100 70 L150 70 L180 120 L150 170 L100 170 Z' stroke='%23000364' stroke-width='1'/%3E%3Cpath d='M100 120 L115 95 L145 95 L160 120 L145 145 L115 145 Z' stroke='%23000364' stroke-width='0.8'/%3E%3C/svg%3E\")",
           backgroundRepeat: "no-repeat",
           backgroundSize: "contain",
         }}
@@ -125,18 +125,18 @@ export default function ThankYouFooter({
           />
         </Link>
 
-        <div data-ft-rule className="mt-3 h-px origin-left bg-[#3a3a3a]/70 sm:mt-4 md:mt-5" />
+        <div data-ft-rule className="mt-3 h-px origin-left bg-[#1C4B9A]/35 sm:mt-4 md:mt-5" />
 
         <div className="mt-8 grid gap-8 sm:mt-10 sm:gap-10 md:mt-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:items-end md:gap-10 lg:mt-16">
           <div data-ft-thanks className="relative min-w-0 max-w-3xl">
-            <h2 className="font-display text-[clamp(2.1rem,12vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-[#242424] sm:text-[clamp(2.35rem,13vw,7.5rem)] sm:leading-[0.88]">
+            <h2 className="font-display text-[clamp(2.1rem,12vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-[#000364] sm:text-[clamp(2.35rem,13vw,7.5rem)] sm:leading-[0.88]">
               Thank
               <br />
               You
             </h2>
             <p
               data-ft-aside
-              className="mt-3 max-w-[12rem] text-[13px] leading-snug text-[#3f3f3f] sm:text-sm md:absolute md:bottom-[0.55em] md:left-[min(52%,18rem)] md:mt-0 md:max-w-[11rem] md:text-[15px]"
+              className="mt-3 max-w-[12rem] text-[13px] leading-snug text-[#1C4B9A] sm:text-sm md:absolute md:bottom-[0.55em] md:left-[min(52%,18rem)] md:mt-0 md:max-w-[11rem] md:text-[15px]"
             >
               for your time
               <br />
@@ -150,9 +150,9 @@ export default function ThankYouFooter({
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex min-h-11 items-center gap-3 rounded-xl px-1 py-2 text-[13px] text-[#2f2f2f] transition hover:text-black active:bg-black/[0.03] sm:min-h-0 sm:rounded-none sm:px-0 sm:py-1.5 sm:text-sm md:text-[15px]"
+                  className="group flex min-h-11 items-center gap-3 rounded-xl px-1 py-2 text-[13px] text-[#000364] transition hover:text-[#1C4B9A] active:bg-[#1C4B9A]/[0.06] sm:min-h-0 sm:rounded-none sm:px-0 sm:py-1.5 sm:text-sm md:text-[15px]"
                 >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#2a2a2a] text-white transition group-hover:scale-105 sm:h-8 sm:w-8">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#1C4B9A] text-white transition group-hover:scale-105 group-hover:bg-[#163E82] sm:h-8 sm:w-8">
                     <Icon className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden />
                   </span>
                   <span className="min-w-0 break-words [overflow-wrap:anywhere]">{label}</span>
@@ -164,17 +164,17 @@ export default function ThankYouFooter({
 
         <div
           data-ft-bottom
-          className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[#2a2a2a]/15 pt-4 text-[11px] leading-relaxed text-[#4a4a4a] sm:mt-12 sm:flex-row sm:items-center sm:pt-5 sm:text-xs md:mt-16"
+          className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[#1C4B9A]/20 pt-4 text-[11px] leading-relaxed text-[#000364]/70 sm:mt-12 sm:flex-row sm:items-center sm:pt-5 sm:text-xs md:mt-16"
         >
           <p>© 2026 {siteName}. All rights reserved.</p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <Link href="/terms-of-use" className="py-1 transition hover:text-black">
+            <Link href="/terms-of-use" className="py-1 transition hover:text-[#1C4B9A]">
               Terms
             </Link>
-            <Link href="/privacy-policy" className="py-1 transition hover:text-black">
+            <Link href="/privacy-policy" className="py-1 transition hover:text-[#1C4B9A]">
               Privacy
             </Link>
-            <Link href="/sitemap" className="py-1 transition hover:text-black">
+            <Link href="/sitemap" className="py-1 transition hover:text-[#1C4B9A]">
               Sitemap
             </Link>
           </p>

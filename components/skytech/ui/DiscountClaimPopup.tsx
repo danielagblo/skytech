@@ -217,7 +217,7 @@ export default function DiscountClaimPopup({
               type="button"
               onClick={claim}
               disabled={claiming}
-              className="mt-3 w-full rounded-full bg-[#e85d5d] px-5 py-3.5 text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:bg-[#d94848] disabled:opacity-60"
+              className="mt-3 w-full rounded-full bg-[#1C4B9A] px-5 py-3.5 text-sm font-bold uppercase tracking-[0.08em] text-white transition hover:bg-[#163E82] disabled:opacity-60"
             >
               {claiming ? "Opening…" : "Get it"}
             </button>
