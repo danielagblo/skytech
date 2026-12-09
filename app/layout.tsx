@@ -27,7 +27,7 @@ export const metadata = {
   },
   manifest: '/brand.webmanifest',
   other: {
-    "business-profile-verification": "NiDCzE1lkbzifgmYh4vFrp2AMlF8HYaFOUd7a3yomA0",
+    "business-profile-verification": "nFnbjN8r7FDucbYfJxgmxPHAz5P0ceNfq-oy1B3KJuU",
   },
 };
 
