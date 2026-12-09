@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
+import { getAllBlogPosts } from "@/app/lib/blog";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 function escapeXml(value: string) {
   return value
@@ -11,8 +12,12 @@ function escapeXml(value: string) {
     .replace(/'/g, "&apos;");
 }
 
-export function GET() {
+export async function GET() {
   const baseUrl = "https://skytechghana.com";
+  const posts = await getAllBlogPosts();
+  const articleRoutes = [...new Set(posts.map((post) => post.slug).filter(Boolean))].map(
+    (slug) => `/insights/${slug}`,
+  );
 
   const routes = [
     "",
@@ -22,9 +27,11 @@ export function GET() {
     "/seo",
     "/pricing",
     "/insights",
+    ...articleRoutes,
     "/gallery",
     "/case-studies",
     "/faqs",
+    "/foundation",
     "/internship",
     "/contact",
     "/sitemap",

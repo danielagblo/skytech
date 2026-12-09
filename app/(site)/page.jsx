@@ -13,6 +13,7 @@ export const metadata = {
   title: "Skytech Ghana - Website Development Company in Ghana | Mobile App Developers",
   description:
     "Skytech Ghana builds websites, mobile apps, SEO, virtual tours, and CRM for businesses in Ghana.",
+  alternates: { canonical: "/" },
 };
 
 export default async function Home() {

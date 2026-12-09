@@ -7,6 +7,7 @@ export const revalidate = 0;
 export const metadata: Metadata = {
   title: { default: "Skytech CRM", template: "%s | Skytech CRM" },
   description: "Skytech customer relationship management workspace",
+  robots: { index: false, follow: false },
 };
 
 export default function CrmLayout({

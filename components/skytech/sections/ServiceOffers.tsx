@@ -57,11 +57,15 @@ export default function ServiceOffers({
           );
         })}
       </div>
-      <p className="mt-4 max-w-xl text-sm leading-relaxed text-black/60">{menu.note}</p>
+      {list.map((group) => {
+        const active = group.id === menu.id;
+        return (
+      <div key={group.id} hidden={!active}>
+      <p className="mt-4 max-w-xl text-sm leading-relaxed text-black/60">{group.note}</p>
       <div className="mt-6 grid gap-3 lg:grid-cols-3">
-        {menu.offers.map((offer) => {
+        {group.offers.map((offer) => {
           const featured = Boolean(offer.featured);
-          const packageName = menu.id === "website" ? offer.name : `${menu.label} · ${offer.name}`;
+          const packageName = group.id === "website" ? offer.name : `${group.label} · ${offer.name}`;
           return (
             <article
               key={offer.id}
@@ -110,6 +114,9 @@ export default function ServiceOffers({
           );
         })}
       </div>
+      </div>
+        );
+      })}
     </div>
   );
 }

@@ -13,6 +13,7 @@ const inter = Inter({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://skytechghana.com"),
   title: 'Skytech Ghana',
   description: 'Skytech Ghana - Website & Mobile App Developers',
   icons: {

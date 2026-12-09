@@ -18,6 +18,13 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   return {
     title: `${post.title} | Skytech Ghana`,
     description: post.excerpt,
+    alternates: { canonical: `/insights/${slug}` },
+    openGraph: {
+      title: post.title,
+      description: post.excerpt,
+      type: "article",
+      url: `/insights/${slug}`,
+    },
   };
 }
 
@@ -67,7 +74,7 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
                   <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[20px]">
                     <Image
                       src={related.coverImage}
-                      alt=""
+                      alt={related.title}
                       fill
                       className="object-cover"
                     />
