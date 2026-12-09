@@ -15,7 +15,7 @@ function escapeXml(value: string) {
 export async function GET() {
   const baseUrl = "https://skytechghana.com";
   const posts = await getAllBlogPosts();
-  const articleRoutes = [...new Set(posts.map((post) => post.slug).filter(Boolean))].map(
+  const articleRoutes = Array.from(new Set(posts.map((post) => post.slug).filter(Boolean))).map(
     (slug) => `/insights/${slug}`,
   );
 
