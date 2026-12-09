@@ -26,6 +26,9 @@ export const metadata = {
     ],
   },
   manifest: '/brand.webmanifest',
+  other: {
+    "business-profile-verification": "NiDCzE1lkbzifgmYh4vFrp2AMlF8HYaFOUd7a3yomA0",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
