@@ -15,6 +15,50 @@ import type { FilmServiceItem, FilmServiceStep } from "@/app/lib/services-shared
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+const practices = [
+  {
+    kicker: "Digital development",
+    title: "Build what the customer actually uses.",
+    body: "A professional business digital development company starts from the step you want someone to take: ask, book, pay, or come back. Skytech Ghana builds that step in Accra, and the figure on the card is the figure on the invoice.",
+    points: [
+      "A website when they need a page that can take the enquiry, the booking, or the payment. A simpler site starts at GH₵3,500. Most businesses start at GH₵8,399.",
+      "A mobile app when the job happens on the phone and the desk needs to see the same order. Android and iOS start at GH₵24,000.",
+      "A virtual tour when a guest or a buyer should walk the room first. Hospitality and property, from GH₵8,799.",
+      "Customer management software when names, requests, and payments are slipping. GH₵200 a month, or GH₵2,400 for the year.",
+    ],
+  },
+  {
+    kicker: "IT services",
+    title: "Keep it online after the launch week.",
+    body: "IT services experts stay on the work. Hosting, the domain, updates, and a person who still answers are part of looking after the build, not a second company you have to find later.",
+    points: [
+      "The site stays up, the domain stays yours, and small changes do not wait for a new project.",
+      "Search is monthly work. A new site does not rank because it launched. Plans start at GH₵1,500 a month. Most sites take GH₵3,500 a month.",
+      "You know who to call in Accra when something breaks, or when the offer on the page needs to change.",
+    ],
+  },
+  {
+    kicker: "Digital consulting",
+    title: "Decide what to build before you spend.",
+    body: "Digital consulting is the brief. We start from what the business sells and the step a customer should take, then say what to build now and what can wait until that first offer is working.",
+    points: [
+      "Whether you need a site, an app, a tour, or the desk software first.",
+      "What the page must let a customer do, in one clear action.",
+      "What to leave out so the first launch is something you can run.",
+    ],
+  },
+  {
+    kicker: "Digital ads",
+    title: "Point the spend at an offer that is ready.",
+    body: "Digital ads strategists plan who should see the ad, which offer it opens, and what a useful result is: a call, a booking, or a payment. The page they land on has to be able to take that step.",
+    points: [
+      "The customer you want, and the offer they should meet.",
+      "The page the ad opens, written so that step can happen.",
+      "A simple way to tell if the spend brought enquiries, or only clicks.",
+    ],
+  },
+];
+
 export default function FilmServices({
   posts = [],
   services = [],
@@ -157,6 +201,32 @@ export default function FilmServices({
             </div>
           </article>
         </div>
+
+        <section className="mt-4">
+          <div className="px-2 md:px-4">
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">The work in plain words</p>
+            <h2 className="mt-2 max-w-3xl font-display text-4xl font-medium leading-[1.02] tracking-tight md:text-5xl">
+              One company for the build, the care, the advice, and the ads.
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-black/60">
+              Skytech Ghana works with businesses in Accra that need the digital product and the plan in the same place. These are the four parts of that work.
+            </p>
+          </div>
+          <div className="mt-4 grid gap-3 md:grid-cols-2">
+            {practices.map((practice) => (
+              <article key={practice.title} className="rounded-[28px] bg-white p-6 md:p-8">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-black/40">{practice.kicker}</p>
+                <h3 className="mt-3 font-display text-3xl font-medium tracking-tight">{practice.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-black/60">{practice.body}</p>
+                <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[#000364]">
+                  {practice.points.map((point) => (
+                    <li key={point}>{point}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        </section>
 
         {posts.length > 0 ? (
           <section data-rise className="mt-4">
