@@ -43,7 +43,7 @@ function serviceById(services: FilmServiceItem[] | undefined, id: string) {
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const ribbon = ["Website", "Mobile app", "SEO", "Virtual tour", "CRM"];
+const ribbon = ["Website", "Mobile app", "IT services", "Digital consulting", "Digital ads", "SEO", "Virtual tour", "CRM"];
 const tourIndustries = ["Hospitality", "Hotels", "Apartments", "Airbnb", "Event centres", "Real estate"];
 const crmPoints = ["Customer names", "What they asked for", "Who to follow up", "Paid or not"];
 
@@ -426,6 +426,9 @@ export default function FilmHome({
                   </span>
                 </span>
               </h1>
+              <p data-hero-item className="mt-6 max-w-xl text-base leading-relaxed text-black/60">
+                Skytech Ghana is a professional business digital development company in Accra. IT services experts for the sites, apps, and systems a business runs on. Digital consulting and digital ads strategists for the customers that should come next.
+              </p>
               <div data-hero-item className="mt-8 flex flex-wrap gap-3">
                 <BookMeetingButton className="inline-flex items-center gap-2 rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
                   Book a meeting
@@ -843,6 +846,25 @@ export default function FilmHome({
           ))}
         </div>
       </div>
+
+      <section className="relative px-3 pb-4 md:px-5">
+        <div className="mx-auto grid max-w-[1180px] gap-3 rounded-[28px] bg-[#F5F6FB] px-6 py-12 md:grid-cols-[1.1fr_.9fr] md:px-10">
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">What we do</p>
+            <h2 className="mt-3 font-display text-4xl font-medium leading-[1.05] tracking-tight md:text-5xl">
+              Digital development, IT services, and the ads around them.
+            </h2>
+          </div>
+          <div className="space-y-4 text-sm leading-relaxed text-black/65 md:pt-8">
+            <p>
+              Skytech Ghana is a professional business digital development company. The build is the website, the mobile app, the search, the virtual tour, and the CRM. The IT services keep that work running after it is live.
+            </p>
+            <p>
+              Digital consulting comes first: what the business should build, and what can wait. Digital ads strategy follows, so the spend points at the offer that is already clear.
+            </p>
+          </div>
+        </div>
+      </section>
 
       <section id="pricing" className="relative scroll-mt-24 px-3 pb-4 md:px-5">
         <div data-rise className="mx-auto max-w-[1180px] rounded-[28px] bg-[#F5F6FB] px-6 py-12 md:px-10">

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Services | Skytech Ghana",
   description:
-    "Website, mobile app, SEO, CRM, and virtual tours for hospitality and property, from Skytech Ghana in Accra.",
+    "IT services from Skytech Ghana in Accra: websites, mobile apps, SEO, CRM, and virtual tours, plus digital consulting and digital ads strategy.",
 };
 
 export default async function ServicesPage() {

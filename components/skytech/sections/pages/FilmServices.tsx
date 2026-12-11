@@ -90,6 +90,15 @@ export default function FilmServices({
     <div ref={ref} className="px-3 pb-16 pt-4 md:px-5 md:pt-5">
       <div ref={root} className="mx-auto max-w-[1280px]">
         <FilmNav />
+        <header className="px-2 pb-2 pt-8 md:px-4">
+          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">Services</p>
+          <h1 className="mt-3 max-w-3xl font-display text-4xl font-medium leading-[1.02] tracking-tight md:text-6xl">
+            IT services, digital consulting, and digital ads.
+          </h1>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-black/60">
+            Skytech Ghana is a professional business digital development company. The IT services are the site, the app, the search, the tour, and the CRM. Digital consulting and digital ads strategy sit in the same plan, so the build and the customers are decided together.
+          </p>
+        </header>
         <div ref={pinRef} className="relative mt-4 overflow-visible rounded-[28px] bg-white">
           {services.map((service, index) => (
             <article

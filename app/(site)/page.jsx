@@ -10,9 +10,9 @@ import { getHomeStatements } from "../lib/home-statements";
 import FilmHome from "../../components/skytech/sections/home/FilmHome";
 
 export const metadata = {
-  title: "Skytech Ghana - Website Development Company in Ghana | Mobile App Developers",
+  title: "Skytech Ghana | Digital Development, IT Services, and Digital Ads",
   description:
-    "Skytech Ghana builds websites, mobile apps, SEO, virtual tours, and CRM for businesses in Ghana.",
+    "Skytech Ghana is a professional business digital development company in Accra. IT services experts for websites, mobile apps, and CRM. Digital consulting and digital ads strategists.",
   alternates: { canonical: "/" },
 };
 

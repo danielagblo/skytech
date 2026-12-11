@@ -24,7 +24,7 @@ export default function FilmAbout({ members = [] }: { members?: HangMember[] }) 
             Skytech Ghana, in Accra.
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-black/60">
-            Skytech Ghana builds websites, mobile apps, SEO, virtual tours, and CRM for businesses here. Virtual tours are for hospitality and property. The work does not end when the site goes live.
+            Skytech Ghana is a professional business digital development company in Accra. IT services experts for websites, mobile apps, SEO, virtual tours, and CRM. Digital consulting and digital ads strategists for the brief that decides what to build, and how it gets found. The work does not end when the site goes live.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <BookMeetingButton className="rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">

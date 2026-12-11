@@ -5,7 +5,8 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "About | Skytech Ghana",
-  description: "Skytech Ghana builds websites, apps, and search in Accra, and stays on the work after launch.",
+  description:
+    "Skytech Ghana is a professional business digital development company in Accra. IT services, digital consulting, and digital ads strategy, still looked after after launch.",
 };
 
 export default async function AboutPage() {
