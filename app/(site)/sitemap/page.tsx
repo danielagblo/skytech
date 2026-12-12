@@ -15,11 +15,13 @@ const sections = [
   {
     title: "Services",
     links: [
-      { name: "Web Solutions", path: "/services" },
+      { name: "Web Solutions", path: "/services/website" },
+      { name: "SEO", path: "/services/seo" },
+      { name: "Virtual tour", path: "/services/virtual-tour" },
+      { name: "CRM", path: "/services/crm" },
+      { name: "Digital consulting", path: "/services/digital-consulting" },
+      { name: "Digital ads", path: "/services/digital-ads" },
       { name: "Security Systems", path: "/services/security-systems" },
-      { name: "SEO & Growth", path: "/seo" },
-      { name: "Virtual tour", path: "/virtual-tour" },
-      { name: "Customer management", path: "/customer-management" },
     ],
   },
   {

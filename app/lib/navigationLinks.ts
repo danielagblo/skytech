@@ -32,5 +32,5 @@ export const servicesNav: ServiceNavigationItem[] = [
       { name: "Hardware Procurement & Supplying", href: "/services/security-systems#hardware" },
     ],
   },
-  { name: "SEO & Growth", href: "/seo" },
+  { name: "SEO & Growth", href: "/services/seo" },
 ];

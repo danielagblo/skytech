@@ -22,7 +22,6 @@ type ServiceCard = {
   offer: string;
   price?: string;
   href: string;
-  action: string;
 };
 
 const serviceCards: ServiceCard[] = [
@@ -32,17 +31,15 @@ const serviceCards: ServiceCard[] = [
     idea: "A website that cannot take the booking is just a brochure.",
     offer: "Ours is where they ask, book, or pay, without chasing you on WhatsApp.",
     price: "GH₵3,500 · GH₵8,399 · GH₵14,755",
-    href: "/pricing?service=website",
-    action: "See offer",
+    href: "/services/website",
   },
   {
     id: "seo",
     kicker: "SEO",
-    idea: "Page ten is where businesses go to be ignored.",
-    offer: "Our SEO puts you in front of people in Ghana already searching for what you sell.",
+    idea: "If you are not in the first results, they buy from the business that is.",
+    offer: "Our SEO puts you in front of people already searching for what you sell, or the service you offer.",
     price: "From GH₵1,500/month · most plans GH₵3,500",
-    href: "/pricing?service=seo",
-    action: "See offer",
+    href: "/services/seo",
   },
   {
     id: "tour",
@@ -50,42 +47,46 @@ const serviceCards: ServiceCard[] = [
     idea: "A guest who cannot walk the room books the place that lets them.",
     offer: "Our virtual tour lets them move through the space before they pay the deposit.",
     price: "GH₵8,799",
-    href: "/virtual-tour",
-    action: "See offer",
+    href: "/services/virtual-tour",
   },
   {
     id: "crm",
     kicker: "CRM",
-    idea: "Losing a name you already paid to get is how you buy the same customer twice.",
-    offer: "Our CRM keeps who they are, what they asked for, and whether they have paid.",
+    idea: "Your customers are stuck in chats. Nobody knows who to call next.",
+    offer: "Skytech CRM keeps the name, the request, and whether they have paid, so the team knows the next step.",
     price: "GH₵200/month · or GH₵2,400/year",
-    href: "/customer-management",
-    action: "See offer",
+    href: "/services/crm",
   },
   {
     id: "consulting",
     kicker: "Digital consulting",
     idea: "Building everything at once is how the budget dies before the first sale.",
     offer: "Our digital consulting tells you what to build now, and what can wait.",
-    href: "/contact",
-    action: "Talk",
+    href: "/services/digital-consulting",
   },
   {
     id: "ads",
     kicker: "Digital ads",
     idea: "Boosting a post and hoping is not a plan.",
     offer: "Our digital ads only send people to a page that can take the call, the booking, or the payment.",
-    href: "/contact",
-    action: "Talk",
+    href: "/services/digital-ads",
   },
 ];
 
 function cardsWithLinks(services: FilmServiceItem[]) {
   const byId = new Map(services.map((service) => [service.id, service]));
   return serviceCards.map((card) => {
-    const match = byId.get(card.id);
-    const page = card.id === "tour" ? "/virtual-tour" : card.id === "crm" ? "/customer-management" : "";
+    const pageById: Record<string, string> = {
+      website: "/services/website",
+      seo: "/services/seo",
+      tour: "/services/virtual-tour",
+      crm: "/services/crm",
+      consulting: "/services/digital-consulting",
+      ads: "/services/digital-ads",
+    };
+    const page = pageById[card.id];
     if (page) return { ...card, href: page };
+    const match = byId.get(card.id);
     return match?.href ? { ...card, href: match.href } : card;
   });
 }
@@ -141,28 +142,19 @@ export default function FilmServices({ services = [] }: { services?: FilmService
                 className="relative flex h-[75vh] min-h-[550px] w-full origin-top flex-col overflow-hidden rounded-[28px] border border-white/25 px-6 py-8 text-white shadow-[0_24px_60px_rgba(0,3,100,.18)] transition-transform duration-300 md:px-12 md:py-10"
                 style={{ backgroundImage: cardFills[index % cardFills.length] }}
               >
-                <p className="inline-flex w-fit rounded-md bg-white/15 px-4 py-2 text-sm font-semibold">{service.kicker}</p>
-                <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-2 pb-16 text-center">
+                <div className="flex items-center justify-between gap-4">
+                  <p className="inline-flex w-fit rounded-md bg-white/15 px-4 py-2 text-sm font-semibold">{service.kicker}</p>
+                  <Link href={service.href} className="text-sm font-semibold underline decoration-white/40 underline-offset-4">
+                    Read more
+                  </Link>
+                </div>
+                <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-2 text-center">
                   <h2 className="max-w-3xl font-display text-[clamp(1.7rem,3.6vw,3.15rem)] font-semibold leading-[1.05] tracking-tight">
                     {service.idea}
                   </h2>
                   <p className="mt-5 max-w-xl text-base leading-snug text-white/90 md:text-lg">{service.offer}</p>
                   {service.price ? <p className="mt-4 text-sm font-semibold tracking-tight">{service.price}</p> : null}
                 </div>
-                <Link
-                  href={service.href}
-                  className="absolute bottom-6 right-6 flex h-[90px] w-[90px] flex-col items-center justify-center rounded-full bg-white text-center text-sm font-medium leading-tight text-[#000364]"
-                >
-                  {service.action === "Talk" ? (
-                    "Talk"
-                  ) : (
-                    <>
-                      See
-                      <br />
-                      offer
-                    </>
-                  )}
-                </Link>
               </article>
             </div>
           ))}

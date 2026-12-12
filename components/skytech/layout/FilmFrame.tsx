@@ -3,7 +3,19 @@
 import { usePathname } from "next/navigation";
 import FilmNav from "@/components/skytech/layout/FilmNav";
 
-const bare = new Set(["/", "/forms", "/landing", "/insights", "/services"]);
+const bare = new Set([
+  "/",
+  "/forms",
+  "/landing",
+  "/insights",
+  "/services",
+  "/services/seo",
+  "/services/website",
+  "/services/virtual-tour",
+  "/services/crm",
+  "/services/digital-consulting",
+  "/services/digital-ads",
+]);
 
 export default function FilmFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

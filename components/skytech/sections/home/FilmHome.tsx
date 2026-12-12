@@ -24,22 +24,22 @@ const ribbon = ["Website", "Mobile app", "IT services", "Digital consulting", "D
 
 const roadmapSteps = [
   {
-    year: "Upon entry",
+    year: "Stage 1",
     title: "Market Entry",
     body: "Product launch, early traction, initial customer base.",
   },
   {
-    year: "Year 2",
+    year: "Stage 2",
     title: "Optimization",
     body: "Operational improvements and revenue acceleration.",
   },
   {
-    year: "Year 3",
+    year: "Stage 3",
     title: "Expansion",
     body: "New markets and product extensions.",
   },
   {
-    year: "Year 4",
+    year: "Stage 4",
     title: "Leadership",
     body: "Strategic growth and long-term profitability.",
   },
@@ -456,7 +456,7 @@ export default function FilmHome({
             {/* Slide 1 — Execution Roadmap */}
             <article
               data-perf-slide
-              className="absolute inset-0 flex flex-col overflow-hidden rounded-[28px] bg-[#111111] px-4 py-5 text-white sm:px-5 md:px-8 md:py-7"
+              className="absolute inset-0 flex flex-col overflow-hidden rounded-[28px] bg-[#000364] px-4 py-5 text-white sm:px-5 md:px-8 md:py-7"
             >
               <header className="flex items-center justify-between gap-4">
                 <div className="flex items-center gap-3">
@@ -482,7 +482,7 @@ export default function FilmHome({
                 <div className="absolute left-[12%] right-[12%] top-1/2 h-[3px] -translate-y-1/2 overflow-hidden rounded-full bg-white/20">
                   <div
                     data-roadmap-progress
-                    className="h-full w-full origin-left scale-x-0 bg-[#1C4B9A]"
+                    className="h-full w-full origin-left scale-x-0 bg-[#D6DCF2]"
                   />
                 </div>
                 <div className="relative grid grid-cols-4">
@@ -525,7 +525,7 @@ export default function FilmHome({
                     data-roadmap-card
                     className="flex min-h-0 flex-col rounded-[16px] bg-white p-3 text-[#000364] sm:min-h-[180px] sm:rounded-[18px] sm:p-4"
                   >
-                    <span className="w-fit rounded-full bg-[#d9d9d9] px-3 py-1 text-[11px] font-medium">
+                    <span className="w-fit rounded-full bg-[#D6DCF2] px-3 py-1 text-[11px] font-medium text-[#000364]">
                       {step.year}
                     </span>
                     <h3 className="mt-3 font-display text-xl font-medium tracking-tight sm:mt-4 sm:text-2xl">
@@ -616,7 +616,7 @@ export default function FilmHome({
                     </span>
                   </h2>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-black/65 sm:mt-5 md:text-base">
-                    Performance-driven objectives aligned with scalable growth within the first 3 years. Clear, measurable growth targets guide our execution.
+                    Performance-driven objectives aligned with scalable growth in the short run. Clear, measurable growth targets guide our execution.
                   </p>
                 </div>
 
@@ -629,7 +629,7 @@ export default function FilmHome({
                         index % 2 === 0 ? "bg-white/80 text-[#000364]" : "bg-[#1C4B9A]/90 text-white"
                       }`}
                     >
-                      <span className="rounded-full bg-white px-3 py-2.5 text-xs font-medium shadow-sm sm:px-4 sm:py-3 sm:text-sm">
+                      <span className="rounded-full bg-white px-3 py-2.5 text-xs font-medium text-[#000364] shadow-sm sm:px-4 sm:py-3 sm:text-sm">
                         {metric.label}
                       </span>
                       <span className="pr-3 font-display text-2xl font-medium tracking-tight sm:pr-5 sm:text-3xl md:text-4xl">
