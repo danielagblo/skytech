@@ -52,8 +52,9 @@ function renderNode(node: LexicalNode | null, index: number): React.ReactNode {
           key={key}
           href={node.url}
           className="text-[#2f59c1] hover:underline"
-          target="_blank"
-          rel="noopener noreferrer"
+          {...(node.url?.startsWith("/")
+            ? {}
+            : { target: "_blank", rel: "noopener noreferrer" })}
         >
           {node.children?.map(renderNode)}
         </a>

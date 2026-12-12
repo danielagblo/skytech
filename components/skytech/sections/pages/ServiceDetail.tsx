@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import FilmNav from "@/components/skytech/layout/FilmNav";
 import ServiceOffers from "@/components/skytech/sections/ServiceOffers";
 import SeoStack from "@/components/skytech/sections/pages/SeoStack";
@@ -162,6 +163,15 @@ export default async function ServiceDetail({ detail }: { detail: ServiceDetailC
               {detail.title}
             </h1>
             <p className="mt-5 max-w-2xl text-base leading-relaxed text-black/65">{detail.lead}</p>
+            {detail.slug === "website" ? (
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-black/60">
+                Comparing companies? Read{" "}
+                <Link href="/insights/top-website-development-companies-in-ghana" className="underline">
+                  how to judge the top website development companies in Ghana
+                </Link>
+                .
+              </p>
+            ) : null}
             <div className="mt-8 flex flex-wrap gap-3 pb-4">
               <a href="#offers" className="rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
                 See the offer

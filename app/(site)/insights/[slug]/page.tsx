@@ -24,6 +24,8 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
       description: post.excerpt,
       type: "article",
       url: `/insights/${slug}`,
+      publishedTime: post.publishedAt,
+      images: post.coverImage ? [{ url: post.coverImage, alt: post.title }] : undefined,
     },
   };
 }
@@ -35,9 +37,21 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
   if (!post) notFound();
 
   const relatedPosts = await getRelatedBlogPosts(slug, 3);
+  const articleLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    author: { "@type": "Organization", name: post.author || "Skytech Ghana" },
+    publisher: { "@type": "Organization", name: "Skytech Ghana", url: "https://skytechghana.com" },
+    mainEntityOfPage: `https://skytechghana.com/insights/${post.slug}`,
+    image: post.coverImage ? `https://skytechghana.com${post.coverImage}` : undefined,
+  };
 
   return (
     <div className="px-5 pb-16 pt-6 md:px-8">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
       <section>
         <div className="max-w-3xl">
           <Link href="/insights" className="text-sm font-medium">

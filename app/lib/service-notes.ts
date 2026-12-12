@@ -1,4 +1,5 @@
 import type { BlogPost } from "@/app/lib/blog";
+import { WEBSITE_SEARCH_NOTES } from "./website-search-notes";
 
 function text(value: string) {
   return { type: "text", text: value };
@@ -16,7 +17,7 @@ function article(blocks: Array<{ type: string; tag?: string; children: Array<{ t
   return JSON.stringify({ root: { type: "root", children: blocks } });
 }
 
-export const SERVICE_NOTES: BlogPost[] = [
+const SERVICE_NOTE_ARTICLES: BlogPost[] = [
   {
     slug: "what-the-page-should-do",
     title: "What the page should do before the customer leaves",
@@ -283,3 +284,5 @@ export const SERVICE_NOTES: BlogPost[] = [
     ]),
   },
 ];
+
+export const SERVICE_NOTES: BlogPost[] = [...WEBSITE_SEARCH_NOTES, ...SERVICE_NOTE_ARTICLES];
