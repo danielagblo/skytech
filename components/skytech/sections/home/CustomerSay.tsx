@@ -17,11 +17,12 @@ export interface CustomerStory {
 }
 
 const photos = [
-  { image: "/images/images/DrivenByInnovationImage.png", position: "center 18%" },
-  { image: "/images/images/manSitting.png", position: "18% center" },
-  { image: "/images/images/manFixingCamera.png", position: "center" },
-  { image: "/images/images/corporateTableImage.png", position: "center" },
-  { image: "/images/icons/support-agent.jpg", position: "center 20%" },
+  { image: "/images/insights/gh-review-1.jpg", position: "center" },
+  { image: "/images/insights/gh-review-2.jpg", position: "center" },
+  { image: "/images/insights/gh-review-3.jpg", position: "center" },
+  { image: "/images/insights/gh-review-4.jpg", position: "center" },
+  { image: "/images/insights/gh-review-5.jpg", position: "center" },
+  { image: "/images/insights/gh-review-6.jpg", position: "center" },
 ];
 
 const fallback: CustomerStory[] = [

@@ -77,7 +77,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "A search for the top website development companies in Ghana returns a pile of names. The company worth calling is the one that can show a live site, name the invoice, and still answer after launch.",
     category: "Website",
-    coverImage: "/images/images/HowSkytechCameToImage.png",
+    coverImage: "/images/insights/companies-office.jpg",
     publishedAt: "2026-12-12T10:30:00.000Z",
     blocks: [
       paragraph(
@@ -150,7 +150,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Website design prices in Ghana depend on what the page must do: a clear first site, a fuller business site, or a shop that can take payment or a booking.",
     category: "Website",
-    coverImage: "/images/images/homePageBannerImage.png",
+    coverImage: "/images/insights/website-cost.jpg",
     publishedAt: "2026-12-12T09:00:00.000Z",
     blocks: [
       paragraph(
@@ -201,7 +201,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "There is no official top 10 of websites in Ghana. People do return to public services, news, banks, shops, and phone companies. Here is what those sites do well.",
     category: "Website",
-    coverImage: "/images/images/ghanaGovImage.png",
+    coverImage: "/images/insights/phone-browsing.jpg",
     publishedAt: "2026-12-12T08:40:00.000Z",
     blocks: [
       paragraph(
@@ -251,7 +251,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Wix, Squarespace, WordPress, Shopify, and Webflow are five widely used website builders. Each one fits a different kind of site.",
     category: "Website",
-    coverImage: "/images/images/landingPageBanner.png",
+    coverImage: "/images/insights/website-builder.jpg",
     publishedAt: "2026-12-12T08:20:00.000Z",
     blocks: [
       paragraph(
@@ -297,7 +297,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Web design is still in demand in 2026. Businesses still need a page that can be found, read on a phone, and used to ask, book, or pay.",
     category: "Website",
-    coverImage: "/images/images/DrivenByInnovationImage.png",
+    coverImage: "/images/insights/team-work.jpg",
     publishedAt: "2026-12-12T08:00:00.000Z",
     blocks: [
       paragraph(
@@ -340,7 +340,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Buying a website builder plan can cost less at the start. Building a site can cost less over the year if hosting, the domain, and care are already included.",
     category: "Website",
-    coverImage: "/images/images/process-planning.png",
+    coverImage: "/images/insights/laptop-desk.jpg",
     publishedAt: "2026-12-12T07:40:00.000Z",
     blocks: [
       paragraph(
@@ -386,7 +386,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "The 7 C's of a website are context, content, community, customization, communication, connection, and commerce. Each one is a check on whether the site is useful.",
     category: "Website",
-    coverImage: "/images/images/process-development.png",
+    coverImage: "/images/insights/design-layout.jpg",
     publishedAt: "2026-12-12T07:20:00.000Z",
     blocks: [
       paragraph(
@@ -437,7 +437,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "The best website developers in Ghana are the ones who can show the work, name what is included, and stay reachable after launch. Here is how to choose.",
     category: "Website",
-    coverImage: "/images/images/corporateTableImage.png",
+    coverImage: "/images/insights/developers.jpg",
     publishedAt: "2026-12-12T07:00:00.000Z",
     blocks: [
       paragraph(
@@ -482,7 +482,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "A website company in Ghana should build the site, put it on a domain, host it, and stay available after launch. Here is what a website in Ghana needs to do.",
     category: "Website",
-    coverImage: "/images/images/SkytechBanner0.png",
+    coverImage: "/images/insights/office-studio.jpg",
     publishedAt: "2026-12-12T06:40:00.000Z",
     blocks: [
       paragraph(
@@ -525,7 +525,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Website designers in Accra should be judged by live work, a clear quote, and who stays after launch. Here is how to choose a web designer.",
     category: "Website",
-    coverImage: "/images/images/AboutBanner.png",
+    coverImage: "/images/insights/designer.jpg",
     publishedAt: "2026-12-12T06:20:00.000Z",
     blocks: [
       paragraph(
@@ -566,7 +566,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Web development, website development, and web design and development are the work of planning, building, and launching a site that people can use.",
     category: "Website",
-    coverImage: "/images/images/process-testing.png",
+    coverImage: "/images/insights/code-screen.jpg",
     publishedAt: "2026-12-11T16:00:00.000Z",
     blocks: [
       paragraph(
@@ -607,7 +607,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Web design and website design are the planning of a page: what it says, how it looks, and where the visitor goes next.",
     category: "Website",
-    coverImage: "/images/images/landing-hero.jpg",
+    coverImage: "/images/insights/design-desk.jpg",
     publishedAt: "2026-12-11T15:40:00.000Z",
     blocks: [
       paragraph(
@@ -644,7 +644,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "A web design company, a web development company, and a website development company should say who designs, who builds, and who cares for the site.",
     category: "Website",
-    coverImage: "/images/images/workWithUs.png",
+    coverImage: "/images/insights/team-meeting.jpg",
     publishedAt: "2026-12-11T15:20:00.000Z",
     blocks: [
       paragraph(
@@ -683,7 +683,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Ecommerce website development builds a shop page that can show the product, take the payment, and confirm the order.",
     category: "Website",
-    coverImage: "/images/images/onlineEcommerceImage.png",
+    coverImage: "/images/insights/checkout.jpg",
     publishedAt: "2026-12-11T15:00:00.000Z",
     blocks: [
       paragraph(
@@ -722,7 +722,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Responsive web design means one website that can be read and used on a phone, a tablet, and a computer.",
     category: "Website",
-    coverImage: "/images/images/mobile_tracking_phone.png",
+    coverImage: "/images/insights/devices.jpg",
     publishedAt: "2026-12-11T14:40:00.000Z",
     blocks: [
       paragraph(
@@ -759,7 +759,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "To build a website, decide the step the visitor should take, then plan the pages, the domain, hosting, and the way the site will be kept current.",
     category: "Website",
-    coverImage: "/images/images/process-planning.png",
+    coverImage: "/images/insights/wireframe.jpg",
     publishedAt: "2026-12-11T14:20:00.000Z",
     blocks: [
       paragraph(
@@ -799,7 +799,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "A web developer builds the site so it works. Front end developers, backend developers, and UI developers each handle a different part of that work.",
     category: "Website",
-    coverImage: "/images/images/educationtechImage.png",
+    coverImage: "/images/insights/developer-focus.jpg",
     publishedAt: "2026-12-11T14:00:00.000Z",
     blocks: [
       paragraph(
@@ -840,7 +840,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Web application development builds a site that does a job: an account, a booking, a payment, or a list the business works from.",
     category: "Website",
-    coverImage: "/images/images/fintechAndPaymentsImage.png",
+    coverImage: "/images/insights/dashboard.jpg",
     publishedAt: "2026-12-11T13:40:00.000Z",
     blocks: [
       paragraph(
@@ -879,7 +879,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "A website builder lets you publish pages from templates. It fits a small site when someone will keep it current.",
     category: "Website",
-    coverImage: "/images/images/landingBG.png",
+    coverImage: "/images/insights/ui-blocks.jpg",
     publishedAt: "2026-12-11T13:20:00.000Z",
     blocks: [
       paragraph(
@@ -915,7 +915,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     excerpt:
       "Web design courses usually cover layout, pages, and how a site is built. A web developer salary depends on the role, the experience, and whether the work is employed or freelance.",
     category: "Website",
-    coverImage: "/images/images/internshipsAndAttachments.png",
+    coverImage: "/images/insights/learning.jpg",
     publishedAt: "2026-12-11T13:00:00.000Z",
     blocks: [
       paragraph(

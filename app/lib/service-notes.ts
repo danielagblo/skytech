@@ -24,7 +24,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "A customer who finds you should be able to ask, book, or pay on that same visit. Here is what that page includes.",
     category: "Website",
     author: "Skytech Ghana",
-    coverImage: "/images/images/homePageBannerImage.png",
+    coverImage: "/images/insights/mobile-app.jpg",
     publishedAt: "2026-09-12T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -43,7 +43,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "A website takes the first enquiry. An app is for the payment, the booking, or the status a customer checks again.",
     category: "Mobile app",
     author: "Skytech Ghana",
-    coverImage: "/images/images/onlineEcommerceImage.png",
+    coverImage: "/images/insights/phones-row.jpg",
     publishedAt: "2026-10-03T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -61,7 +61,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "Going live puts the site on the internet. Search is the work after that: the words customers type, the pages that answer, and a report each month.",
     category: "SEO",
     author: "Skytech Ghana",
-    coverImage: "/images/images/globeImage.png",
+    coverImage: "/images/insights/analytics.jpg",
     publishedAt: "2026-10-28T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -79,7 +79,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "A photo shows a room. A tour lets the guest move through it before they call. One space is where that starts.",
     category: "Virtual tour",
     author: "Skytech Ghana",
-    coverImage: "/images/images/propertytechImage.png",
+    coverImage: "/images/insights/hotel-room.jpg",
     publishedAt: "2026-11-02T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -97,7 +97,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "An enquiry is only useful if someone can see who called, what they asked, and whether they have paid.",
     category: "CRM",
     author: "Skytech Ghana",
-    coverImage: "/images/crm-board-crop.jpg",
+    coverImage: "/images/insights/notebook.jpg",
     publishedAt: "2026-08-18T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -115,7 +115,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "A page that takes an order has to hold the product, the payment, and the confirmation. That is a larger website than a visit that only asks a question.",
     category: "Website",
     author: "Skytech Ghana",
-    coverImage: "/images/images/eggSellerImage.png",
+    coverImage: "/images/insights/market.jpg",
     publishedAt: "2026-07-04T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -132,7 +132,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "Search is not only the site. It is also the business listing a customer checks before they tap through.",
     category: "SEO",
     author: "Skytech Ghana",
-    coverImage: "/images/images/ghanaGovImage.png",
+    coverImage: "/images/insights/map-phone.jpg",
     publishedAt: "2026-11-14T00:00:00.000Z",
     readTimeMinutes: 2,
     content: article([
@@ -150,7 +150,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "An app is worth building when the customer comes back to pay, book, or check a status, and the desk sees the same job.",
     category: "Mobile app",
     author: "Skytech Ghana",
-    coverImage: "/images/images/mobile_tracking_phone.png",
+    coverImage: "/images/insights/laptop-code.jpg",
     publishedAt: "2026-06-20T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -167,7 +167,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "Hosting, the domain, and the care of the site stay with Skytech Ghana. There is no second vendor to introduce.",
     category: "Website",
     author: "Skytech Ghana",
-    coverImage: "/images/images/process-planning.png",
+    coverImage: "/images/insights/handshake.jpg",
     publishedAt: "2026-05-09T00:00:00.000Z",
     readTimeMinutes: 2,
     content: article([
@@ -185,7 +185,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "The first screen has one job: put the next step where a customer can take it without hunting.",
     category: "Website",
     author: "Skytech Ghana",
-    coverImage: "/images/images/landingPageBanner.png",
+    coverImage: "/images/insights/website-builder.jpg",
     publishedAt: "2026-11-08T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -203,7 +203,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "Ranking for a phrase the business likes is not the same as ranking for the phrase a customer in Accra types.",
     category: "SEO",
     author: "Skytech Ghana",
-    coverImage: "/images/images/DrivenByInnovationImage.png",
+    coverImage: "/images/insights/search.jpg",
     publishedAt: "2026-10-15T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -221,7 +221,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "The first app does not need every idea on the whiteboard. It needs the screens the customer opens again.",
     category: "Mobile app",
     author: "Skytech Ghana",
-    coverImage: "/images/images/fintechAndPaymentsImage.png",
+    coverImage: "/images/insights/app-mockup.jpg",
     publishedAt: "2026-09-28T00:00:00.000Z",
     readTimeMinutes: 3,
     content: article([
@@ -238,7 +238,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "A full property tour is easier once one room already works on the page and ends in a booking or a call.",
     category: "Virtual tour",
     author: "Skytech Ghana",
-    coverImage: "/images/images/healthtechImage.png",
+    coverImage: "/images/insights/apartment.jpg",
     publishedAt: "2026-08-30T00:00:00.000Z",
     readTimeMinutes: 2,
     content: article([
@@ -255,7 +255,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "A name in a chat is not a follow-up. A follow-up is a name the desk can still see tomorrow.",
     category: "CRM",
     author: "Skytech Ghana",
-    coverImage: "/images/images/corporateTableImage.png",
+    coverImage: "/images/insights/calendar.jpg",
     publishedAt: "2026-07-22T00:00:00.000Z",
     readTimeMinutes: 2,
     content: article([
@@ -272,7 +272,7 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
     excerpt: "A site without hosting and a domain is not ready for customers. Those lines sit on the same invoice as the build.",
     category: "Website",
     author: "Skytech Ghana",
-    coverImage: "/images/images/process-development.png",
+    coverImage: "/images/insights/servers.jpg",
     publishedAt: "2026-06-05T00:00:00.000Z",
     readTimeMinutes: 2,
     content: article([
