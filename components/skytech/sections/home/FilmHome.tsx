@@ -1,8 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import Image from "next/image";
-import Link from "next/link";
 import FilmNav from "@/components/skytech/layout/FilmNav";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -20,33 +18,9 @@ import type { FilmServiceItem } from "@/app/lib/services-shared";
 import type { HomeStatement } from "@/app/lib/home-statements-shared";
 import { DEFAULT_HOME_STATEMENTS } from "@/app/lib/home-statements-shared";
 
-function moneyLabel(amount: number | null | undefined) {
-  if (amount == null) return null;
-  return `GH₵${amount.toLocaleString("en-GH")}`;
-}
-
-function menuOffer(menus: ServiceMenu[] | undefined, serviceId: string, offerId?: string) {
-  const menu = menus?.find((item) => item.id === serviceId);
-  if (!menu?.offers?.length) return null;
-  if (offerId) {
-    return (
-      menu.offers.find((offer) => offer.id === offerId) ||
-      menu.offers.find((offer) => offer.name.toLowerCase().includes(offerId)) ||
-      null
-    );
-  }
-  return menu.offers.find((offer) => offer.featured) || menu.offers[0] || null;
-}
-
-function serviceById(services: FilmServiceItem[] | undefined, id: string) {
-  return services?.find((item) => item.id === id) || null;
-}
-
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 const ribbon = ["Website", "Mobile app", "IT services", "Digital consulting", "Digital ads", "SEO", "Virtual tour", "CRM"];
-const tourIndustries = ["Hospitality", "Hotels", "Apartments", "Airbnb", "Event centres", "Real estate"];
-const crmPoints = ["Customer names", "What they asked for", "Who to follow up", "Paid or not"];
 
 const roadmapSteps = [
   {
@@ -119,25 +93,6 @@ export default function FilmHome({
 }) {
   const root = useRef<HTMLElement>(null);
   const statementLines = statements.length ? statements : DEFAULT_HOME_STATEMENTS.statements;
-  const websiteOffer = menuOffer(menus, "website", "standard") || menuOffer(menus, "website");
-  const websitePrice = moneyLabel(websiteOffer?.total) || "GH₵8,399";
-  const websitePricePlain = websitePrice.replace("GH₵", "GHS ");
-  const tourService = serviceById(services, "tour");
-  const crmService = serviceById(services, "crm");
-  const crmOffer = menuOffer(menus, "crm");
-  const tourPrice =
-    tourService?.price?.replace(/^For only\s+/i, "") ||
-    moneyLabel(menuOffer(menus, "tour", "space")?.total) ||
-    "GH₵8,799";
-  const crmMonthly =
-    moneyLabel(crmOffer?.total) ||
-    crmService?.price?.match(/GH₵[\d,]+/)?.[0] ||
-    "GH₵200";
-  const crmYearly =
-    crmOffer?.total != null ? moneyLabel(crmOffer.total * 12) : "GH₵2,400";
-  const tourTags = tourService?.note
-    ? tourService.note.split("·").map((part) => part.trim()).filter(Boolean)
-    : tourIndustries;
 
   const syncingScroll = useRef(false);
   useLenis(() => {
@@ -689,129 +644,7 @@ export default function FilmHome({
         </div>
       </section>
 
-      <section className="relative px-3 pb-4 md:px-5">
-        <a
-          href="#pricing"
-          data-rise
-          className="mx-auto block max-w-[1180px] overflow-hidden rounded-[28px] bg-[#000364] px-5 py-10 text-white md:px-10 md:py-14"
-        >
-          <p className="font-display text-[clamp(2.4rem,6.4vw,5.2rem)] font-medium leading-[0.92] tracking-tight">
-            <span className="flex flex-wrap items-baseline gap-x-[0.22em]">
-              Grab our
-              <span className="text-[0.68em]">website+SEO</span>
-              offer
-            </span>
-            <span className="mt-[0.08em] flex flex-wrap items-center gap-x-3 gap-y-2">
-              for
-              <span className="inline-flex items-center">
-                <span data-pill className="inline-flex items-center rounded-full bg-white px-[0.38em] py-[0.02em] text-[#000364]">
-                  only {websitePricePlain}
-                </span>
-                .
-              </span>
-            </span>
-          </p>
-        </a>
-      </section>
-
-      <section className="relative px-3 pb-3 pt-6 md:px-5 md:pb-4 md:pt-10">
-        <div className="mx-auto max-w-[1180px]">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">More offers</p>
-          <h2 className="mt-3 max-w-3xl font-display text-[clamp(1.85rem,3.6vw,2.75rem)] font-medium leading-[1.05] tracking-tight">
-            But that’s not all — we have other solutions to show you.
-          </h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-black/55 md:text-base">
-            Our customer management software and virtual tour experience.
-          </p>
-        </div>
-      </section>
-
-      <section className="relative px-3 pb-4 md:px-5">
-        <div data-rise className="mx-auto grid max-w-[1180px] items-center gap-8 overflow-hidden rounded-[28px] bg-[#1C4B9A] px-6 py-10 text-white md:grid-cols-[1.05fr_.95fr] md:px-10 md:py-12">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-white/70">
-              {tourService?.kicker || "Virtual tour"}
-            </p>
-            <h2 className="mt-3 font-display text-4xl font-medium leading-[1.02] tracking-tight md:text-6xl">
-              {tourService?.line || "Walk the room before you book."}
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-white/80 md:text-base">
-              {tourService?.body ||
-                "A guest, a buyer, or an organiser can move through the space before they arrive. Built for hospitality and property."}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {tourTags.map((industry) => (
-                <span key={industry} className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium text-[#000364]">
-                  {industry}
-                </span>
-              ))}
-            </div>
-            <p className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-[clamp(1.8rem,4vw,3.2rem)] font-medium leading-none tracking-tight">
-              For only
-              <span className="inline-flex rounded-full bg-white px-[0.42em] py-[0.06em] text-[#000364]">
-                {tourPrice}
-              </span>
-            </p>
-            <Link href="/virtual-tour" className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-medium text-[#000364]">
-              See the virtual tour
-            </Link>
-          </div>
-          <div className="relative h-72 overflow-hidden rounded-[24px] md:h-[420px]">
-            <video
-              src={tourService?.videoSrc || "/videos/virtual-tour.mp4"}
-              autoPlay
-              muted
-              loop
-              playsInline
-              className="absolute inset-0 h-full w-full object-cover"
-              aria-label={tourService?.imageAlt || tourService?.line || "A walk through a property before you book"}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="relative px-3 pb-4 md:px-5">
-        <div data-rise className="mx-auto grid max-w-[1180px] items-center gap-6 overflow-hidden rounded-[28px] bg-[#D6DCF2] px-6 py-8 md:grid-cols-[1.05fr_.95fr] md:gap-8 md:px-10 md:py-9">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/50">
-              {crmService?.kicker || "Customer management software"}
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-medium leading-[1.02] tracking-tight md:text-5xl">
-              {crmService?.line || "Keep every customer in one place."}
-            </h2>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-black/70">
-              {crmService?.body ||
-                "Names, what they asked for, and whether they have paid — so you always know who to follow up next."}
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {crmPoints.map((point) => (
-                <span key={point} className="rounded-full bg-white/80 px-3 py-1 text-xs font-medium">
-                  {point}
-                </span>
-              ))}
-            </div>
-            <p className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2 font-display text-[clamp(1.55rem,3.2vw,2.4rem)] font-medium leading-none tracking-tight">
-              <span className="inline-flex rounded-full bg-[#1C4B9A] px-[0.42em] py-[0.06em] text-white">
-                {crmMonthly}
-              </span>
-              / month
-              <span className="text-[0.55em] font-medium text-black/55">· {crmYearly} / year</span>
-            </p>
-            <Link href="/customer-management" className="mt-5 inline-flex rounded-full bg-[#1C4B9A] px-4 py-2 text-sm font-medium text-white">
-              See the CRM
-            </Link>
-          </div>
-          <div className="relative h-56 overflow-hidden rounded-[24px] md:h-[300px]">
-            <Image
-              src={crmService?.image || "/images/crm-board-crop.jpg"}
-              alt={crmService?.imageAlt || "Customer list showing names, requests, and payment status"}
-              fill
-              className="object-cover object-left"
-              sizes="(min-width: 768px) 420px, 100vw"
-            />
-          </div>
-        </div>
-      </section>
+      <PartnersTrust partners={partners} />
 
       <div className="relative overflow-hidden py-8">
         <div className="animate-marquee flex w-max gap-8 text-2xl font-medium tracking-tight md:text-4xl">
@@ -836,8 +669,6 @@ export default function FilmHome({
       </section>
 
       <CustomerSay stories={reviews} />
-
-      <PartnersTrust partners={partners} />
 
       <HowItWorks />
 
