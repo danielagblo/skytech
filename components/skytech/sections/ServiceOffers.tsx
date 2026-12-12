@@ -36,6 +36,7 @@ export default function ServiceOffers({
 
   return (
     <div>
+      {list.length > 1 ? (
       <div className="flex gap-2 overflow-x-auto pb-1">
         {list.map((item) => {
           const active = item.id === menu.id;
@@ -57,6 +58,7 @@ export default function ServiceOffers({
           );
         })}
       </div>
+      ) : null}
       {list.map((group) => {
         const active = group.id === menu.id;
         return (

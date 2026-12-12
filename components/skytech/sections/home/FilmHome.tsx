@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import FilmNav from "@/components/skytech/layout/FilmNav";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,8 +13,8 @@ import PartnersTrust from "@/components/skytech/sections/home/PartnersTrust";
 import HowItWorks from "@/components/skytech/sections/home/HowItWorks";
 import ServiceOffers from "@/components/skytech/sections/ServiceOffers";
 import CustomerSay, { type CustomerStory } from "@/components/skytech/sections/home/CustomerSay";
-import TeamHang, { type HangMember } from "@/components/skytech/sections/home/TeamHang";
 import ThankYouFooter from "@/components/skytech/layout/ThankYouFooter";
+import FilmServices from "@/components/skytech/sections/pages/FilmServices";
 import type { ServiceMenu } from "@/lib/crm/service-offers";
 import type { FilmServiceItem } from "@/app/lib/services-shared";
 import type { HomeStatement } from "@/app/lib/home-statements-shared";
@@ -106,14 +107,12 @@ export interface FilmPartner {
 export default function FilmHome({
   partners = [],
   reviews = [],
-  members = [],
   menus,
   services = [],
   statements = DEFAULT_HOME_STATEMENTS.statements,
 }: {
   partners: FilmPartner[];
   reviews?: CustomerStory[];
-  members?: HangMember[];
   menus?: ServiceMenu[];
   services?: FilmServiceItem[];
   statements?: HomeStatement[];
@@ -426,8 +425,8 @@ export default function FilmHome({
                   </span>
                 </span>
               </h1>
-              <p data-hero-item className="mt-6 max-w-xl text-base leading-relaxed text-black/60">
-                Skytech Ghana is a professional business digital development company in Accra. IT services experts for the sites, apps, and systems a business runs on. Digital consulting and digital ads strategists for the customers that should come next.
+              <p data-hero-item className="mt-6 max-w-xl text-base font-medium leading-relaxed text-[#000364] md:text-lg">
+                No. 1 website development and virtual reality company in Ghana.
               </p>
               <div data-hero-item className="mt-8 flex flex-wrap gap-3">
                 <BookMeetingButton className="inline-flex items-center gap-2 rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
@@ -458,35 +457,7 @@ export default function FilmHome({
         </div>
       </section>
 
-      <section className="relative px-3 pb-4 md:px-5">
-        <div data-rise className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-[#F5F6FB] px-5 py-12 md:px-10 md:py-16">
-          <h2 className="font-display text-[clamp(2rem,5.2vw,4.2rem)] font-medium leading-[0.92] tracking-tight">
-            <span className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              Customers
-              <span data-pill className="inline-flex items-center rounded-full bg-[#1C4B9A] px-[0.38em] py-[0.02em] text-white">
-                find you
-              </span>
-            </span>
-            <span className="mt-[0.08em] flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-              <span>when they search.</span>
-              <span className="max-w-[14rem] pb-1 text-[12px] font-normal leading-snug tracking-normal text-black/55 md:max-w-xs md:text-sm">
-                Your page takes the enquiry, the booking, or the order.
-              </span>
-            </span>
-            <span className="mt-[0.12em] flex flex-wrap items-center gap-3 md:gap-4">
-              <span className="grid h-[2.6rem] w-[2.6rem] shrink-0 place-items-center rounded-full border border-[#1C4B9A] text-center text-[7px] font-medium uppercase leading-tight tracking-[0.12em] md:h-[3.4rem] md:w-[3.4rem] md:text-[9px]">
-                Then
-                <br />
-                they
-              </span>
-              <span data-pill className="inline-flex items-center gap-[0.2em] rounded-full bg-[#1C4B9A] px-[0.42em] py-[0.02em] text-white">
-                pay you
-                <span aria-hidden>✦</span>
-              </span>
-            </span>
-          </h2>
-        </div>
-      </section>
+      <FilmServices services={services} />
 
       <section className="relative px-3 pb-4 md:px-5">
         <div
@@ -781,6 +752,9 @@ export default function FilmHome({
                 {tourPrice}
               </span>
             </p>
+            <Link href="/virtual-tour" className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-medium text-[#000364]">
+              See the virtual tour
+            </Link>
           </div>
           <div className="relative h-72 overflow-hidden rounded-[24px] md:h-[420px]">
             <video
@@ -823,6 +797,9 @@ export default function FilmHome({
               / month
               <span className="text-[0.55em] font-medium text-black/55">· {crmYearly} / year</span>
             </p>
+            <Link href="/customer-management" className="mt-5 inline-flex rounded-full bg-[#1C4B9A] px-4 py-2 text-sm font-medium text-white">
+              See the CRM
+            </Link>
           </div>
           <div className="relative h-56 overflow-hidden rounded-[24px] md:h-[300px]">
             <Image
@@ -847,25 +824,6 @@ export default function FilmHome({
         </div>
       </div>
 
-      <section className="relative px-3 pb-4 md:px-5">
-        <div className="mx-auto grid max-w-[1180px] gap-3 rounded-[28px] bg-[#F5F6FB] px-6 py-12 md:grid-cols-[1.1fr_.9fr] md:px-10">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">What we do</p>
-            <h2 className="mt-3 font-display text-4xl font-medium leading-[1.05] tracking-tight md:text-5xl">
-              Digital development, IT services, and the ads around them.
-            </h2>
-          </div>
-          <div className="space-y-4 text-sm leading-relaxed text-black/65 md:pt-8">
-            <p>
-              Skytech Ghana is a professional business digital development company. The build is the website, the mobile app, the search, the virtual tour, and the CRM. The IT services keep that work running after it is live.
-            </p>
-            <p>
-              Digital consulting comes first: what the business should build, and what can wait. Digital ads strategy follows, so the spend points at the offer that is already clear.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section id="pricing" className="relative scroll-mt-24 px-3 pb-4 md:px-5">
         <div data-rise className="mx-auto max-w-[1180px] rounded-[28px] bg-[#F5F6FB] px-6 py-12 md:px-10">
           <h2 className="max-w-xl font-display text-4xl font-medium leading-[1.05] tracking-tight md:text-5xl">
@@ -878,8 +836,6 @@ export default function FilmHome({
       </section>
 
       <CustomerSay stories={reviews} />
-
-      <TeamHang members={members} />
 
       <PartnersTrust partners={partners} />
 

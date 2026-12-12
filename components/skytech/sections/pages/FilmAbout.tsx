@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import BookMeetingButton from "@/components/skytech/ui/BookMeetingButton";
 import TeamHang, { type HangMember } from "@/components/skytech/sections/home/TeamHang";
 import { useRise } from "@/components/skytech/motion/useRise";
@@ -30,9 +29,9 @@ export default function FilmAbout({ members = [] }: { members?: HangMember[] }) 
             <BookMeetingButton className="rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
               Book a meeting
             </BookMeetingButton>
-            <Link href="/services" className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium">
+            <a href="/#services" className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium">
               See the work
-            </Link>
+            </a>
           </div>
         </div>
         <div className="relative h-72 overflow-hidden rounded-[28px] md:h-80">

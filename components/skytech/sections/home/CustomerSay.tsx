@@ -76,32 +76,37 @@ function withPhotos(stories: CustomerStory[]) {
   }));
 }
 
-function slot(index: number, active: number, count: number) {
-  let delta = index - active;
-  if (delta > count / 2) delta -= count;
-  if (delta < -count / 2) delta += count;
-  return delta;
+function Stars() {
+  return (
+    <div className="mt-4 flex items-center justify-center gap-1" aria-hidden="true">
+      {Array.from({ length: 5 }, (_, star) => (
+        <svg key={star} viewBox="0 0 20 20" className="size-[18px] fill-[#F5B301]">
+          <path d="M10 1.5l2.2 4.7 5.1.7-3.7 3.6.9 5.1L10 13.2 5.5 15.6l.9-5.1L2.7 6.9l5.1-.7L10 1.5z" />
+        </svg>
+      ))}
+    </div>
+  );
 }
 
-function cardSize(distance: number) {
-  if (distance === 0) return { width: 600, height: 300 };
-  if (distance === 1) return { width: 78, height: 168 };
-  return { width: 64, height: 128 };
-}
-
-function leftEdge(delta: number) {
-  const gap = 18;
-  const widthAt = (distance: number) => cardSize(distance).width;
-  if (delta === 0) return -widthAt(0) / 2;
-  if (delta > 0) {
-    let x = widthAt(0) / 2 + gap;
-    for (let step = 1; step < delta; step += 1) x += widthAt(step) + gap;
-    return x;
-  }
-  const distance = Math.abs(delta);
-  let x = -widthAt(0) / 2 - gap - widthAt(1);
-  for (let step = 2; step <= distance; step += 1) x -= gap + widthAt(step);
-  return x;
+function ReviewFace({ story }: { story: CustomerStory }) {
+  return (
+    <article className="flex h-full min-h-[360px] flex-col rounded-[28px] bg-white px-6 py-8 text-center shadow-[0_18px_44px_rgba(15,23,42,.1)]">
+      <div className="relative mx-auto size-16 overflow-hidden rounded-full bg-[#E4E7F4] ring-4 ring-white">
+        <Image
+          src={story.image || photos[0].image}
+          alt=""
+          fill
+          className="object-cover"
+          style={{ objectPosition: story.position || "center" }}
+          sizes="64px"
+        />
+      </div>
+      <p className="mt-5 font-display text-lg font-semibold tracking-tight text-[#111827]">— {story.name}</p>
+      <p className="mt-1 text-sm leading-snug text-black/45">{story.company}</p>
+      <Stars />
+      <p className="mt-4 text-sm leading-relaxed text-[#1f2937]">“{story.quote}”</p>
+    </article>
+  );
 }
 
 export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[] }) {
@@ -110,127 +115,110 @@ export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[
   const timer = useRef<gsap.core.Tween | null>(null);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const previous = useRef(0);
+  const count = list.length;
 
   useGSAP(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced || paused) return;
+    if (reduced || paused || count < 2) return;
     const play = () => {
       timer.current?.kill();
       timer.current = gsap.delayedCall(4.6, () => {
-        setIndex((value) => (value + 1) % list.length);
+        setIndex((value) => (value + 1) % count);
         play();
       });
     };
     play();
     return () => timer.current?.kill();
-  }, { scope: root, dependencies: [index, paused, list.length] });
+  }, { scope: root, dependencies: [index, paused, count] });
 
-  useGSAP(() => {
-    previous.current = index;
-  }, { dependencies: [index] });
+  const at = (offset: number) => list[(index + offset + count) % count];
+  const previous = at(-1);
+  const current = at(0);
+  const upcoming = at(1);
+
+  const step = (direction: number) => {
+    setIndex((value) => (value + direction + count) % count);
+  };
 
   return (
-    <section id="reviews" ref={root} className="relative px-3 pb-4 md:px-5">
-      <div className="mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-gradient-to-br from-[#1C4B9A] via-[#2458A8] to-[#000364] px-4 py-12 md:px-8 md:py-16">
-        <p className="text-center text-[11px] font-medium uppercase tracking-[0.18em] text-white/70">
-          Customer stories
-        </p>
-        <h2 className="mt-3 text-center font-display text-4xl font-medium tracking-tight text-white md:text-5xl">
+    <section
+      id="reviews"
+      ref={root}
+      className="relative px-3 pb-4 md:px-5"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      <div className="relative mx-auto max-w-[1180px] overflow-hidden rounded-[28px] bg-white px-4 py-12 md:px-10 md:py-16">
+        <svg viewBox="0 0 24 24" aria-hidden className="absolute left-[12%] top-10 hidden size-6 text-[#111827] md:block">
+          <path fill="currentColor" d="M12 0l1.5 8.2L22 12l-8.5 1.8L12 22l-1.5-8.2L2 12l8.5-1.8L12 0z" />
+        </svg>
+        <svg viewBox="0 0 24 24" aria-hidden className="absolute right-[14%] top-16 hidden size-4 text-[#111827] md:block">
+          <path fill="currentColor" d="M12 0l1.5 8.2L22 12l-8.5 1.8L12 22l-1.5-8.2L2 12l8.5-1.8L12 0z" />
+        </svg>
+
+        <h2 className="mx-auto max-w-xl text-center font-display text-4xl font-medium leading-[1.05] tracking-tight text-[#111827] md:text-5xl">
           What customers say.
         </h2>
 
-        <div
-          className="relative mt-10 hidden h-[340px] overflow-hidden md:block"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-        >
-          {list.map((story, storyIndex) => {
-            const delta = slot(storyIndex, index, list.length);
-            const distance = Math.abs(delta);
-            const active = delta === 0;
-            const size = cardSize(distance);
-            const jumped = Math.abs(delta - slot(storyIndex, previous.current, list.length)) > 2;
-            return (
-              <button
-                key={`${story.name}-${storyIndex}`}
-                type="button"
-                aria-label={story.name}
-                onClick={() => setIndex(storyIndex)}
-                className="absolute overflow-hidden rounded-[24px] bg-white text-left shadow-[0_16px_40px_rgba(20,20,20,.12)]"
-                style={{
-                  left: "50%",
-                  top: "50%",
-                  width: size.width,
-                  height: size.height,
-                  transform: `translate(${leftEdge(delta)}px, -50%)`,
-                  transition: jumped ? "none" : "transform 0.8s cubic-bezier(.45,0,.55,1), width 0.8s cubic-bezier(.45,0,.55,1), height 0.8s cubic-bezier(.45,0,.55,1)",
-                  zIndex: 10 - distance,
-                }}
-              >
-                <span className="flex h-full">
-                  <span
-                    className="flex h-full flex-col justify-center overflow-hidden"
-                    style={{
-                      width: active ? "48%" : 0,
-                      paddingLeft: active ? 28 : 0,
-                      paddingRight: active ? 8 : 0,
-                      transition: "width 0.8s cubic-bezier(.45,0,.55,1)",
-                      animation: active ? "story-in 0.55s ease 0.15s both" : "none",
-                    }}
-                  >
-                      <span className="font-display text-[1.65rem] font-medium leading-tight tracking-tight text-[#000364]">
-                        {story.result}
-                      </span>
-                      <span className="mt-3 text-sm leading-relaxed text-black/65">“{story.quote}”</span>
-                      <span className="mt-4 text-sm font-medium text-[#000364]">{story.name}</span>
-                      <span className="text-xs text-black/45">{story.company}</span>
-                    </span>
-                    <span className="relative h-full min-w-0 flex-1">
-                      <Image
-                        src={story.image || photos[0].image}
-                        alt=""
-                        fill
-                        className="object-cover"
-                        style={{ objectPosition: story.position }}
-                        sizes="320px"
-                      />
-                    </span>
-                  </span>
-              </button>
-            );
-          })}
+        <div className="relative mx-auto mt-12 hidden h-[400px] max-w-[980px] md:block">
+          <button
+            type="button"
+            className="absolute left-[2%] top-7 z-0 w-[32%] origin-bottom -rotate-[8deg] text-left transition-transform duration-500 hover:-rotate-[5deg]"
+            onClick={() => step(-1)}
+            aria-label={`Show ${previous.name}`}
+          >
+            <ReviewFace story={previous} />
+          </button>
+          <div className="absolute left-1/2 top-0 z-10 w-[34%] -translate-x-1/2">
+            <ReviewFace story={current} />
+          </div>
+          <button
+            type="button"
+            className="absolute right-[2%] top-7 z-0 w-[32%] origin-bottom rotate-[8deg] text-left transition-transform duration-500 hover:rotate-[5deg]"
+            onClick={() => step(1)}
+            aria-label={`Show ${upcoming.name}`}
+          >
+            <ReviewFace story={upcoming} />
+          </button>
         </div>
 
-        <article className="mx-auto mt-8 max-w-md overflow-hidden rounded-[24px] bg-white shadow-[0_16px_40px_rgba(20,20,20,.12)] md:hidden">
-          <div className="relative h-52">
-            <Image
-              src={list[index].image || photos[0].image}
-              alt=""
-              fill
-              className="object-cover"
-              style={{ objectPosition: list[index].position }}
-              sizes="100vw"
-            />
-          </div>
-          <div className="p-6">
-            <p className="font-display text-2xl font-medium leading-tight tracking-tight">{list[index].result}</p>
-            <p className="mt-3 text-sm leading-relaxed text-black/65">“{list[index].quote}”</p>
-            <p className="mt-4 text-sm font-medium">{list[index].name}</p>
-            <p className="text-xs text-black/45">{list[index].company}</p>
-          </div>
-        </article>
+        <div className="mt-8 md:hidden">
+          <ReviewFace story={current} />
+        </div>
 
-        <div className="mt-6 flex justify-center gap-2">
+        <div className="mt-8 flex justify-center gap-1.5">
           {list.map((story, storyIndex) => (
-              <button
+            <button
               key={`${story.name}-${storyIndex}`}
               type="button"
               aria-label={`Show ${story.name}`}
               onClick={() => setIndex(storyIndex)}
-              className={`h-1.5 rounded-full transition-all ${storyIndex === index ? "w-6 bg-white" : "w-1.5 bg-white/40"}`}
+              className={`h-1.5 rounded-full transition-all ${storyIndex === index ? "w-7 bg-[#1C4B9A]" : "w-1.5 bg-[#1C4B9A]/25"}`}
             />
           ))}
+        </div>
+
+        <div className="mt-5 flex justify-center gap-3">
+          <button
+            type="button"
+            aria-label="Previous review"
+            onClick={() => step(-1)}
+            className="grid size-11 place-items-center rounded-full border border-black/15 text-[#111827] transition-colors hover:bg-[#F5F6FB]"
+          >
+            <svg viewBox="0 0 20 20" className="size-4" aria-hidden>
+              <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M12.5 4.5L7 10l5.5 5.5" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            aria-label="Next review"
+            onClick={() => step(1)}
+            className="grid size-11 place-items-center rounded-full bg-[#111827] text-white transition-colors hover:bg-[#000364]"
+          >
+            <svg viewBox="0 0 20 20" className="size-4" aria-hidden>
+              <path fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" d="M7.5 4.5L13 10l-5.5 5.5" />
+            </svg>
+          </button>
         </div>
       </div>
     </section>

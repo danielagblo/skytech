@@ -18,6 +18,8 @@ const sections = [
       { name: "Web Solutions", path: "/services" },
       { name: "Security Systems", path: "/services/security-systems" },
       { name: "SEO & Growth", path: "/seo" },
+      { name: "Virtual tour", path: "/virtual-tour" },
+      { name: "Customer management", path: "/customer-management" },
     ],
   },
   {

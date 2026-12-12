@@ -142,9 +142,9 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
               ))}
             </div>
             <div className="flex flex-wrap gap-2">
-              <Link href="/services" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#000364]">
+              <a href="/#services" className="rounded-full bg-white px-4 py-2 text-sm font-medium text-[#000364]">
                 See the services
-              </Link>
+              </a>
               <Link href="/#pricing" className="rounded-full bg-black/20 px-4 py-2 text-sm text-white">
                 See the offers
               </Link>

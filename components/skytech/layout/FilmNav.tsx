@@ -14,7 +14,7 @@ gsap.registerPlugin(useGSAP);
 
 const links = [
   { href: "/about", label: "About" },
-  { href: "/services", label: "Services" },
+  { href: "/#services", label: "Services", hash: "services" },
   { href: "/#pricing", label: "Pricing", hash: "pricing" },
   { href: "/insights", label: "Insights" },
   { href: "/contact", label: "Contact" },
@@ -117,25 +117,25 @@ export default function FilmNav({ className = "" }: { className?: string }) {
     { dependencies: [open] },
   );
 
-  const scrollToPricing = () => {
-    const target = document.getElementById("pricing");
+  const scrollToHash = (id: string) => {
+    const target = document.getElementById(id);
     if (!target) return false;
     if (lenis) lenis.scrollTo(target, { offset: -24 });
     else target.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.history.replaceState(null, "", "/#pricing");
-    setHash("pricing");
+    window.history.replaceState(null, "", `/#${id}`);
+    setHash(id);
     return true;
   };
 
-  const onPricingClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+  const onHashClick = (id: string) => (event: React.MouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
     setOpen(false);
     if (pathname === "/") {
-      scrollToPricing();
+      scrollToHash(id);
       return;
     }
     // Full navigation keeps the hash; App Router often drops it on soft navigations.
-    window.location.assign("/#pricing");
+    window.location.assign(`/#${id}`);
   };
 
   const chrome = (
@@ -154,15 +154,15 @@ export default function FilmNav({ className = "" }: { className?: string }) {
         <div className="flex items-center gap-2">
           <nav className={`hidden items-center gap-1 rounded-full bg-white/80 text-[#000364] md:flex ${stuck ? "px-1.5 py-1 text-[13px]" : "px-2 py-1 text-sm"}`}>
             {links.map((item) => {
-              const isPricing = "hash" in item && item.hash === "pricing";
-              const active = isPricing
-                ? pathname === "/" && hash === "pricing"
+              const itemHash = "hash" in item ? item.hash : "";
+              const active = itemHash
+                ? pathname === "/" && hash === itemHash
                 : pathname === item.href || pathname.startsWith(`${item.href}/`);
-              return isPricing ? (
+              return itemHash ? (
                 <a
                   key={item.href}
-                  href="/#pricing"
-                  onClick={onPricingClick}
+                  href={item.href}
+                  onClick={onHashClick(itemHash)}
                   className={`rounded-full px-3 py-1.5 ${active ? "bg-[#1C4B9A] text-white" : "hover:bg-black/5"}`}
                 >
                   {item.label}
@@ -227,16 +227,16 @@ export default function FilmNav({ className = "" }: { className?: string }) {
           >
             <div className="flex flex-col gap-0.5">
               {links.map((item) => {
-                const isPricing = "hash" in item && item.hash === "pricing";
-                const active = isPricing
-                  ? pathname === "/" && hash === "pricing"
+                const itemHash = "hash" in item ? item.hash : "";
+                const active = itemHash
+                  ? pathname === "/" && hash === itemHash
                   : pathname === item.href || pathname.startsWith(`${item.href}/`);
-                return isPricing ? (
+                return itemHash ? (
                   <a
                     key={item.href}
                     data-mobile-link
-                    href="/#pricing"
-                    onClick={onPricingClick}
+                    href={item.href}
+                    onClick={onHashClick(itemHash)}
                     className={`rounded-2xl px-4 py-3.5 text-[15px] font-medium transition ${
                       active
                         ? "bg-[#1C4B9A] text-white"

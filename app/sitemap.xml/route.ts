@@ -24,6 +24,8 @@ export async function GET() {
     "/about",
     "/services",
     "/services/security-systems",
+    "/virtual-tour",
+    "/customer-management",
     "/seo",
     "/pricing",
     "/insights",
