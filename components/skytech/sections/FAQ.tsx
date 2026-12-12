@@ -6,10 +6,10 @@ import type { GroupedFAQs } from "./faqGroup";
 
 const DEFAULT_FAQS: GroupedFAQs = {
   Hosting: [
-    { question: "How Long does my hosting last", answer: "Your hosting package lasts for 1 year and renews at GH₵1,000/yr." },
+    { question: "How Long does my hosting last", answer: "Your hosting package lasts for 1 year, then it renews." },
     { question: "Does hosting include pass", answer: "Yes, hosting includes SSL and domain management." },
     { question: "Frequently Asked Questions", answer: "You can find all FAQs in this section categorised by topic." },
-    { question: "How Long does my hosting last", answer: "Your hosting package lasts for 1 year and renews at GH₵1,000/yr." },
+    { question: "How Long does my hosting last", answer: "Your hosting package lasts for 1 year, then it renews." },
     { question: "Does hosting include pass", answer: "Yes, hosting includes SSL and domain management." },
     { question: "Frequently Asked Questions", answer: "You can find all FAQs in this section categorised by topic." },
   ],

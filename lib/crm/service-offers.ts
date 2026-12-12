@@ -144,7 +144,7 @@ export const SERVICE_MENUS: ServiceMenu[] = [
   {
     id: "tour",
     label: "Virtual tour",
-    note: "For hospitality, hotels, apartments, Airbnb, event centres, and real estate. One space starts at GH₵8,799. A larger property is priced with the brief.",
+    note: "For hospitality, hotels, apartments, Airbnb, event centres, and real estate. A larger property is priced with the brief.",
     offers: [
       {
         id: "space",
@@ -182,7 +182,7 @@ export const SERVICE_MENUS: ServiceMenu[] = [
   {
     id: "crm",
     label: "CRM",
-    note: "Customer management software. GH₵200 each month, or GH₵2,400 for the year.",
+    note: "Customer management software. Pay each month, or for the year.",
     offers: [
       {
         id: "list",
@@ -191,7 +191,7 @@ export const SERVICE_MENUS: ServiceMenu[] = [
         period: "/ month",
         renewal: 200,
         eyebrow: "CRM",
-        items: lines(["Contacts in one place", "The enquiry that started the job", "GH₵2,400 / year"]),
+        items: lines(["Contacts in one place", "The enquiry that started the job", "Pay for the year"]),
       },
       {
         id: "follow",
@@ -204,7 +204,7 @@ export const SERVICE_MENUS: ServiceMenu[] = [
         items: lines([
           "A path for the next step",
           "A reminder after the first call",
-          "GH₵2,400 / year",
+          "Pay for the year",
         ]),
       },
       {
@@ -214,7 +214,7 @@ export const SERVICE_MENUS: ServiceMenu[] = [
         period: "/ month",
         renewal: 200,
         eyebrow: "CRM",
-        items: lines(["More than one person on the list", "Roles for the team", "GH₵2,400 / year"]),
+        items: lines(["More than one person on the list", "Roles for the team", "Pay for the year"]),
       },
     ],
   },

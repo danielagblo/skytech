@@ -56,15 +56,15 @@ export const serviceDetails: ServiceDetail[] = [
     expect: [
       {
         title: "Basic, when the page needs to exist",
-        body: "GH₵3,500. Software, hosting, domain, a first pass of search, and maintenance. Enough for a business that needs a clear page and a way to be contacted.",
+        body: "Software, hosting, domain, a first pass of search, and maintenance. Enough for a business that needs a clear page and a way to be contacted.",
       },
       {
         title: "Standard, where most businesses start",
-        body: "GH₵8,399. The same lines, with more room in the build, hosting, search, and care. This is the website and SEO offer most clients take.",
+        body: "The same lines, with more room in the build, hosting, search, and care. This is the website and SEO offer most clients take.",
       },
       {
         title: "Ecommerce or booking",
-        body: "GH₵14,755. For a shop or a page that takes the booking. The customer can choose and pay, or reserve, without a separate conversation.",
+        body: "For a shop or a page that takes the booking. The customer can choose and pay, or reserve, without a separate conversation.",
       },
     ],
     faqs: [
@@ -86,14 +86,14 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: "What if the website needs a shop or bookings later?",
         answer:
-          "Start with the page that matches the sale you have now. A shop or a booking page is GH₵14,755 when the customer needs to choose and pay on the site.",
+          "Start with the page that matches the sale you have now. Move to a shop or a booking page when the customer needs to choose and pay on the site.",
       },
     ],
     menuId: "website",
     offerHeading: "The website offers",
     metaTitle: "Website development | Skytech Ghana",
     metaDescription:
-      "Skytech Ghana builds websites in Accra that take the enquiry, the booking, or the payment. Offers at GH₵3,500, GH₵8,399, and GH₵14,755, with hosting, domain, search, and maintenance.",
+      "Skytech Ghana builds websites that take the enquiry, the booking, or the payment, with hosting, domain, search, and maintenance.",
     jsonLd: {
       name: "Website development",
       serviceType: "Website development",
@@ -172,14 +172,14 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: "How much does SEO cost?",
         answer:
-          "From GH₵1,500 a month. Most businesses pay GH₵3,500 a month. The lines are on the offers above.",
+          "The plans are on the offers above. Search is billed each month, after the site is live.",
       },
     ],
     menuId: "seo",
     offerHeading: "The SEO plans",
     metaTitle: "SEO | Skytech Ghana",
     metaDescription:
-      "SEO from Skytech Ghana. People already searching find your page, then ask, book, or pay. From GH₵1,500 a month.",
+      "SEO from Skytech Ghana. People already searching find your page, then ask, book, or pay.",
     jsonLd: {
       name: "SEO",
       serviceType: "Search engine optimization",
@@ -196,7 +196,7 @@ export const serviceDetails: ServiceDetail[] = [
     whyTitle: "A photo set still leaves the guest guessing.",
     why: [
       "Hotels, apartments, Airbnb stays, event centres, and property all lose bookings to the place a guest could understand before they travelled. A gallery shows corners. A tour lets them move.",
-      "The tour is embedded on the website, so the walk happens on your page, next to the price and the way to book. One space starts at GH₵8,799. A larger property is priced with the brief.",
+      "The tour is embedded on the website, so the walk happens on your page, next to the price and the way to book. A larger property is priced with the brief.",
     ],
     includes: [
       {
@@ -228,7 +228,7 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     faqs: [
       {
-        question: "What does GH₵8,799 cover on a tour?",
+        question: "What does one space include?",
         answer:
           "One space they can walk, placed on your website. A whole property, or tours across more than one property, is priced with the brief before the build.",
       },
@@ -257,7 +257,7 @@ export const serviceDetails: ServiceDetail[] = [
     },
     metaTitle: "Virtual tour | Skytech Ghana",
     metaDescription:
-      "Virtual tours from Skytech Ghana in Accra for hotels, apartments, Airbnb, event centres, and property. A guest walks the room before the deposit. One space is GH₵8,799.",
+      "Virtual tours from Skytech Ghana for hotels, apartments, event centres, and property. A guest walks the room before the deposit.",
     jsonLd: {
       name: "Virtual tour",
       serviceType: "Virtual tour",
@@ -274,7 +274,7 @@ export const serviceDetails: ServiceDetail[] = [
     whyTitle: "The sale should not depend on who remembers.",
     why: [
       "A CRM manages the customers you already have. Without it, the name, the request, and the payment sit in different chats, and the next call depends on memory.",
-      "Skytech CRM keeps those four things together: who they are, what they asked for, whether they have paid, and who should call next. GH₵200 a month, or GH₵2,400 for the year.",
+      "Skytech CRM keeps those four things together: who they are, what they asked for, whether they have paid, and who should call next.",
     ],
     includes: [
       {
@@ -296,8 +296,8 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     expect: [
       {
-        title: "One price, paid monthly or for the year",
-        body: "GH₵200 a month, or GH₵2,400 for the year. That is the list, the request, the payment, and the reminder. The offers differ by how the team uses the software.",
+        title: "Pay monthly, or for the year",
+        body: "That is the list, the request, the payment, and the reminder. The offers differ by how the team uses the software. The amounts are on the offers below.",
       },
       {
         title: "You still talk to the customer",
@@ -313,7 +313,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: "How does Skytech CRM solve that?",
         answer:
-          "It puts the name, the request, and the payment on one list, with a reminder for the next call. The team can share that list. It is GH₵200 a month, or GH₵2,400 for the year. The lines are on the offers above.",
+          "It puts the name, the request, and the payment on one list, with a reminder for the next call. The team can share that list. The amounts are on the offers above.",
       },
       {
         question: "Is this the same as WhatsApp?",
@@ -323,7 +323,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: "Can more than one person use it?",
         answer:
-          "Yes. The team shares one list, so the follow-up does not live on one phone. The price stays GH₵200 a month.",
+          "Yes. The team shares one list, so the follow-up does not live on one phone.",
       },
     ],
     menuId: "crm",
@@ -336,13 +336,13 @@ export const serviceDetails: ServiceDetail[] = [
     },
     metaTitle: "CRM | Skytech Ghana",
     metaDescription:
-      "Skytech CRM keeps who the customer is, what they asked for, whether they have paid, and who should call next. GH₵200 a month, or GH₵2,400 for the year.",
+      "Skytech CRM keeps who the customer is, what they asked for, whether they have paid, and who should call next.",
     jsonLd: {
       name: "Customer management software",
       serviceType: "CRM",
       description:
         "Customer management software: the name, the request, whether they have paid, and who should call next.",
-      offer: { price: "200", description: "CRM per month, or GH₵2,400 for the year" },
+      offer: { price: "200", description: "CRM, paid monthly or for the year" },
     },
   },
   {

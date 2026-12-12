@@ -30,7 +30,6 @@ const serviceCards: ServiceCard[] = [
     kicker: "Website",
     idea: "A website that cannot take the booking is just a brochure.",
     offer: "Ours is where they ask, book, or pay, without chasing you on WhatsApp.",
-    price: "GH₵3,500 · GH₵8,399 · GH₵14,755",
     href: "/services/website",
   },
   {
@@ -38,7 +37,6 @@ const serviceCards: ServiceCard[] = [
     kicker: "SEO",
     idea: "If you are not in the first results, they buy from the business that is.",
     offer: "Our SEO puts you in front of people already searching for what you sell, or the service you offer.",
-    price: "From GH₵1,500/month · most plans GH₵3,500",
     href: "/services/seo",
   },
   {
@@ -46,7 +44,6 @@ const serviceCards: ServiceCard[] = [
     kicker: "Virtual tour",
     idea: "A guest who cannot walk the room books the place that lets them.",
     offer: "Our virtual tour lets them move through the space before they pay the deposit.",
-    price: "GH₵8,799",
     href: "/services/virtual-tour",
   },
   {
@@ -54,7 +51,6 @@ const serviceCards: ServiceCard[] = [
     kicker: "CRM",
     idea: "Your customers are stuck in chats. Nobody knows who to call next.",
     offer: "Skytech CRM keeps the name, the request, and whether they have paid, so the team knows the next step.",
-    price: "GH₵200/month · or GH₵2,400/year",
     href: "/services/crm",
   },
   {
@@ -153,7 +149,6 @@ export default function FilmServices({ services = [] }: { services?: FilmService
                     {service.idea}
                   </h2>
                   <p className="mt-5 max-w-xl text-base leading-snug text-white/90 md:text-lg">{service.offer}</p>
-                  {service.price ? <p className="mt-4 text-sm font-semibold tracking-tight">{service.price}</p> : null}
                 </div>
               </article>
             </div>
