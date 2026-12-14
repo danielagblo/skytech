@@ -136,7 +136,6 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
                   </span>
                   <span className="mt-1 block truncate text-xs text-muted-foreground">
                     {item.recipientName || "Client"} · {formatCurrency(item.amount)}
-                    {item.invoiceNumber ? ` · Invoice ID ${item.invoiceNumber}` : ""}
                   </span>
                 </button>
               ))}

@@ -134,11 +134,6 @@ export default function ReceiptPreview({ data }: { data: ReceiptPreviewData }) {
           <p className="bg-neutral-100 px-4 py-2 text-neutral-600">
             Transaction Date: {data.transactionDate}
           </p>
-          {data.invoiceNo ? (
-            <p className="px-4 py-1 text-sm font-semibold text-[#04095B]">
-              Invoice ID {data.invoiceNo}
-            </p>
-          ) : null}
         </div>
       </div>
 

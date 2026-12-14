@@ -28,7 +28,6 @@ import { NegotiationLog } from "./logs/NegotiationLog";
 
 import { markLeadSeen } from "@/lib/seenLeads";
 import { SettlementLog } from "./logs/SettlementLog";
-import { DealInvoiceId } from "./DealInvoiceId";
 import { PaymentLog } from "./logs/PaymentLog";
 import { ClientRetentionLog } from "./logs/ClientRetentionLog";
 const order: DealStage[] = [
@@ -127,10 +126,7 @@ export const DealDetail = ({
               )}
             </div>
             <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
-              <div className="min-w-0">
-                <SheetTitle className="min-w-0 text-xl">{deal.title}</SheetTitle>
-                <DealInvoiceId dealId={deal.id} />
-              </div>
+              <SheetTitle className="min-w-0 text-xl">{deal.title}</SheetTitle>
               <div className="flex flex-wrap items-center gap-2">
                 {can("delete:deals") && (
                   <CardRemoveButton

@@ -692,7 +692,8 @@ export const InvoiceWorkspace = ({
                       <div>
                         <Label>Invoice number</Label>
                         <Input
-                          placeholder="Enter the invoice number"
+                          placeholder="Invoice number"
+                          readOnly
                           {...form.register("invoiceNumber")}
                         />
                         {form.formState.errors.invoiceNumber && (

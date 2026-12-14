@@ -313,7 +313,6 @@ function PaymentReceipt({
           lead,
           amount: log.amountPaid ?? 0,
           receiptNo: log.receiptNumber || "—",
-          invoiceNo: log.invoiceNumber,
           paidAt: log.createdAt,
           paymentLabel: label,
         })}

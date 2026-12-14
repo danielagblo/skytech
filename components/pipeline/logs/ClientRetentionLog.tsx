@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@/lib/zodResolver";
@@ -9,6 +10,7 @@ import type { ServiceType } from "@/types/api.types";
 import { Calendar, Globe, Server, Settings2 } from "lucide-react";
 import { formatCurrency, formatDate } from "@/lib/utils";
 import { useAddDealLog } from "@/hooks/useDeals";
+import { useInvoices } from "@/hooks/useInvoices";
 import { LogFeed } from "../LogFeed";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -23,7 +25,7 @@ import {
 
 const icon = { DOMAIN: Globe, HOSTING: Server, MAINTENANCE: Settings2 };
 const schema = z.object({
-  invoice: z.string().min(1, "Enter an invoice number."),
+  invoice: z.string().optional(),
   receipt: z.string().min(1, "Enter a receipt number."),
   amount: z
     .union([z.number(), z.string()])
@@ -95,6 +97,12 @@ export const ClientRetentionLog = ({
     defaultValues: { service: "DOMAIN" },
   });
   const values = useWatch({ control });
+  const dealInvoices = useInvoices({ dealId: deal.id, size: 5 });
+  const carriedInvoice =
+    dealInvoices.data?.content?.find((item) => item.invoiceNumber)?.invoiceNumber ?? "";
+  useEffect(() => {
+    setValue("invoice", carriedInvoice);
+  }, [carriedInvoice, setValue]);
 
   const submit = handleSubmit((data) =>
     mutation.mutate(
@@ -102,7 +110,7 @@ export const ClientRetentionLog = ({
         dealId: deal.id,
         data: {
           logType: "CLIENT_RETENTION",
-          retentionInvoice: data.invoice,
+          retentionInvoice: carriedInvoice || data.invoice,
           retentionReceipt: data.receipt,
           retentionAmount: data.amount,
           expiryDate: data.expiry,
@@ -183,8 +191,8 @@ export const ClientRetentionLog = ({
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Invoice</Label>
-            <Input {...register("invoice")} />
+            <Label>Invoice number</Label>
+            <Input readOnly {...register("invoice")} />
           </div>
           <div>
             <Label>Receipt</Label>
