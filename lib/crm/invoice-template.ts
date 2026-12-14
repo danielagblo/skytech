@@ -1,5 +1,5 @@
 import fontkit from "@pdf-lib/fontkit";
-import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
+import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFImage, type PDFPage } from "pdf-lib";
 
 export interface InvoiceTemplateLine {
   description: string;
@@ -34,8 +34,8 @@ export const INVOICE_PAGE = {
 const BLACK = rgb(0.08, 0.08, 0.08);
 const MUTED = rgb(0.28, 0.28, 0.28);
 const HAIRLINE = rgb(0.82, 0.82, 0.82);
-const BODY = 11.5;
-const LABEL = 11;
+const BODY = 9.5;
+const LABEL = 9;
 
 function pdfText(value: string) {
   return value
@@ -78,10 +78,27 @@ function wrap(text: string, font: PDFFont, size: number, maxWidth: number) {
   return lines.slice(0, 8);
 }
 
+function drawBrandLockup(page: PDFPage, logo: PDFImage | null) {
+  const pageHeight = page.getHeight();
+  page.drawRectangle({ x: 340, y: pageHeight - 77.5, width: 230, height: 73, color: rgb(1, 1, 1) });
+  page.drawRectangle({ x: 32, y: pageHeight - 62, width: 170, height: 40, color: rgb(1, 1, 1) });
+  if (logo) {
+    const targetHeight = 58;
+    const scaled = logo.scale(targetHeight / logo.height);
+    page.drawImage(logo, {
+      x: page.getWidth() - 28 - scaled.width,
+      y: pageHeight - 16 - scaled.height,
+      width: scaled.width,
+      height: scaled.height,
+    });
+  }
+}
+
 export async function stampInvoiceTemplate(
   template: Uint8Array,
   data: InvoiceTemplateInput,
   thanksFontBytes?: Uint8Array,
+  logoPng?: Uint8Array,
 ) {
   const source = await PDFDocument.load(template);
   const document = await PDFDocument.create();
@@ -97,8 +114,11 @@ export async function stampInvoiceTemplate(
     }
   }
 
+  const logo = logoPng ? await document.embedPng(logoPng) : null;
+
   let page = (await document.copyPages(source, [0]))[0];
   document.addPage(page);
+  drawBrandLockup(page, logo);
   let y = page.getHeight() - INVOICE_PAGE.contentTop;
   let repeatingHeader = false;
 
@@ -108,6 +128,7 @@ export async function stampInvoiceTemplate(
   const newPage = async () => {
     page = (await document.copyPages(source, [0]))[0];
     document.addPage(page);
+    drawBrandLockup(page, logo);
     y = page.getHeight() - INVOICE_PAGE.contentTop;
     if (repeatingHeader) drawTableHeader();
   };
@@ -170,7 +191,7 @@ export async function stampInvoiceTemplate(
   const thanks = "Thank you for doing business with us";
   const fade = rgb(0.45, 0.45, 0.45);
   const maxThanksWidth = right() - left;
-  let thanksSize = 26;
+  let thanksSize = 18;
   const thanksWords = thanks.split(" ");
   const wordGap = () => thanksSize * 0.14;
   const measureThanks = () => {

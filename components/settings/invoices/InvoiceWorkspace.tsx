@@ -90,6 +90,7 @@ const itemSchema = z.object({
 });
 const draftSchema = z.object({
   dealId: z.string().min(1, "Select the related deal."),
+  invoiceNumber: z.string().trim().min(1, "Enter the invoice number.").max(50),
   recipientName: z.string().max(255),
   recipientCompany: z.string().max(255),
   recipientEmail: z.union([
@@ -129,6 +130,7 @@ type PaymentValues = z.infer<typeof paymentSchema>;
 
 const defaultDraft = (): DraftValues => ({
   dealId: "",
+  invoiceNumber: "",
   recipientName: "",
   recipientCompany: "",
   recipientEmail: "",
@@ -143,6 +145,7 @@ const defaultDraft = (): DraftValues => ({
 
 const toDraftValues = (invoice: Invoice): DraftValues => ({
   dealId: invoice.dealId,
+  invoiceNumber: invoice.invoiceNumber ?? "",
   recipientName: invoice.recipientName ?? "",
   recipientCompany: invoice.recipientCompany ?? "",
   recipientEmail: invoice.recipientEmail ?? "",
@@ -164,6 +167,7 @@ const toDraftValues = (invoice: Invoice): DraftValues => ({
 
 const requestFrom = (values: DraftValues): InvoiceDraftRequest => ({
   dealId: values.dealId,
+  invoiceNumber: values.invoiceNumber.trim(),
   recipientName: values.recipientName || undefined,
   recipientCompany: values.recipientCompany || undefined,
   recipientEmail: values.recipientEmail || undefined,
@@ -529,9 +533,7 @@ export const InvoiceWorkspace = ({
     clientName: previewRecipientName,
     clientCompany: previewCompany,
     clientAddress: [previewEmail, previewAddress].filter(Boolean).join("\n"),
-    invoiceNo:
-      invoice?.invoiceNumber ??
-      (invoice ? `Draft ${invoice.id.slice(0, 8)}` : "New draft"),
+    invoiceNo: draftValues.invoiceNumber?.trim() || "Invoice number",
     date: previewDate,
     dueDate: previewDue,
     items: (draftValues.items ?? []).map((item) => ({
@@ -678,6 +680,18 @@ export const InvoiceWorkspace = ({
                       </div>
                     </dl>
                     <div className="space-y-3">
+                      <div>
+                        <Label>Invoice number</Label>
+                        <Input
+                          placeholder="Enter the invoice number"
+                          {...form.register("invoiceNumber")}
+                        />
+                        {form.formState.errors.invoiceNumber && (
+                          <p className="text-xs text-danger">
+                            {form.formState.errors.invoiceNumber.message}
+                          </p>
+                        )}
+                      </div>
                       <div>
                         <Label>Issue date</Label>
                         <Input type="date" {...form.register("issueDate")} />

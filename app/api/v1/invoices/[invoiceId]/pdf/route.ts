@@ -33,6 +33,9 @@ export async function GET(
     const thanksFont = await readFile(
       path.join(process.cwd(), "public", "fonts", "GreatVibes-Regular.ttf"),
     );
+    const logoPng = await readFile(
+      path.join(process.cwd(), "public", "skytech-lockup-clear.png"),
+    );
     const issued = invoice.issue_date || invoice.issued_at || invoice.created_at;
     const invalidAfter = invoice.due_date
       ? new Date(invoice.due_date)
@@ -60,7 +63,7 @@ export async function GET(
       currencySymbol: "GH\u00A2",
       amountPaid: Number(invoice.amount_paid || 0),
       notes: invoice.notes ? String(invoice.notes) : undefined,
-    }, new Uint8Array(thanksFont));
+    }, new Uint8Array(thanksFont), new Uint8Array(logoPng));
     const pdfBuffer = Buffer.from(pdfBytes);
     const invNumber = invoice.invoice_number || `INV-${String(invoice.id).slice(0, 8)}`;
 

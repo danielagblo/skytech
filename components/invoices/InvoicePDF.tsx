@@ -10,6 +10,7 @@ export type { InvoiceData, InvoiceLineItem } from "./InvoicePreview";
 
 const TEMPLATE_URL = "/assets/skytech-invoice-template.pdf";
 const THANKS_FONT_URL = "/fonts/GreatVibes-Regular.ttf";
+const LOGO_URL = "/skytech-lockup-clear.png";
 
 function toTemplate(data: InvoiceData): InvoiceTemplateInput {
   return {
@@ -41,10 +42,13 @@ async function thanksFontBytes() {
 }
 
 export async function invoiceToPdfBlob(invoice: InvoiceData) {
+  const logoResponse = await fetch(LOGO_URL);
+  const logoPng = logoResponse.ok ? new Uint8Array(await logoResponse.arrayBuffer()) : undefined;
   const bytes = await stampInvoiceTemplate(
     await templateBytes(),
     toTemplate(invoice),
     await thanksFontBytes(),
+    logoPng,
   );
   const copy = new Uint8Array(bytes.byteLength);
   copy.set(bytes);

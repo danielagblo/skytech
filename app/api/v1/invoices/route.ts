@@ -56,7 +56,8 @@ export async function POST(request: NextRequest) {
     const rawBody = await request.json().catch(() => ({}));
     const body = (camelize(rawBody) || {}) as any;
     const invoiceId = newId();
-    const invoiceNumber = `INV-${Date.now().toString().slice(-6)}`;
+    const invoiceNumber = String(body.invoiceNumber ?? rawBody.invoice_number ?? "").trim();
+    if (!invoiceNumber) return apiError("Enter the invoice number.", 400);
 
     const items = Array.isArray(body.items) ? body.items : [];
     let subtotal = 0;

@@ -72,6 +72,7 @@ export interface InvoiceFilters extends PageParams {
 
 export interface InvoiceDraftRequest {
   dealId: string;
+  invoiceNumber?: string;
   recipientName?: string;
   recipientCompany?: string;
   recipientEmail?: string;
