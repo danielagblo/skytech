@@ -52,7 +52,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
       <script
         dangerouslySetInnerHTML={{
           __html:
-            "if(location.pathname==='/'||location.pathname==='')document.documentElement.classList.add('home-scroll-hold')",
+            "(function(){if(location.pathname!=='/'&&location.pathname!=='')return;var root=document.documentElement;root.classList.add('home-scroll-hold');if(document.getElementById('home-load'))return;var el=document.createElement('div');el.id='home-load';el.setAttribute('role','status');el.setAttribute('aria-live','polite');el.innerHTML='<span class=\"home-load-spin\" aria-hidden=\"true\"></span><p class=\"home-load-label\">Loading</p>';root.appendChild(el);})();",
         }}
       />
       <DiscountClaimProvider>
