@@ -1,5 +1,4 @@
 "use client";
-import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@/lib/zodResolver";
@@ -41,18 +40,9 @@ const schema = z
       })
       .refine((v) => v > 0, "Enter an amount greater than zero."),
     invoiceIssued: z.boolean(),
-    invoice: z.string().optional(),
     receipt: z.string().trim().min(1, "Enter the transaction ID."),
     paymentType: z.enum(["DEPOSIT", "INSTALLMENT", "FINAL_PAYMENT"]),
     mode: z.enum(["MOMO", "BANK_TRANSFER", "CASH", "CHEQUE"]),
-  })
-  .superRefine((values, context) => {
-    if (values.invoiceIssued && !values.invoice?.trim())
-      context.addIssue({
-        code: z.ZodIssueCode.custom,
-        path: ["invoice"],
-        message: "Enter the issued invoice number.",
-      });
   });
 
 type Values = z.infer<typeof schema>;
@@ -97,9 +87,6 @@ export const PaymentLog = ({
   });
   const values = useWatch({ control });
   const carriedInvoice = dealInvoices.data?.content?.find((item) => item.invoiceNumber)?.invoiceNumber;
-  useEffect(() => {
-    if (carriedInvoice && !values.invoice) setValue("invoice", carriedInvoice);
-  }, [carriedInvoice, setValue, values.invoice]);
   const followUpForm = useForm<FollowUpValues>({
     resolver: zodResolver(followUpSchema),
     mode: "onBlur",
@@ -142,7 +129,7 @@ export const PaymentLog = ({
           logType: "PAYMENT",
           amountPaid: data.amount,
           invoiceIssued: data.invoiceIssued,
-          invoiceNumber: data.invoice || undefined,
+          invoiceNumber: carriedInvoice || undefined,
           receiptNumber: data.receipt,
           paymentMode: data.mode as PaymentMode,
           body: `${data.paymentType.replaceAll("_", " ")} payment recorded.`,
@@ -156,7 +143,6 @@ export const PaymentLog = ({
             paymentType: "INSTALLMENT",
             mode: "MOMO",
             receipt: "",
-            invoice: "",
           });
         },
       },
@@ -212,19 +198,6 @@ export const PaymentLog = ({
             Issuing an invoice does not prove delivery. Open the invoice and check
             “Invoice reception confirmed” only after the client definitely receives it.
           </p>
-        )}
-        {values.invoiceIssued && (
-          <div>
-            <Label>Invoice number</Label>
-            <Input
-              placeholder="INV-0001"
-              disabled={!values.invoiceIssued}
-              {...register("invoice")}
-            />
-            {errors.invoice && (
-              <p className="text-xs text-danger">{errors.invoice.message}</p>
-            )}
-          </div>
         )}
         <div>
           <Label>Transaction ID</Label>

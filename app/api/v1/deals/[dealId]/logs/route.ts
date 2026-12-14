@@ -69,6 +69,16 @@ export async function POST(
       : null;
     const retentionAmt = rawRetention !== null ? parseCurrencyAmount(rawRetention) : null;
 
+    let invoiceNumber = String(body.invoiceNumber || rawBody.invoice_number || "").trim();
+    if (amountPaid !== null && amountPaid > 0) {
+      const existingInvoice = await crmQuery<MysqlRow>(
+        "SELECT invoice_number FROM invoices WHERE deal_id = ? AND invoice_number IS NOT NULL AND invoice_number <> '' ORDER BY created_at ASC LIMIT 1",
+        [dealId],
+      );
+      const storedInvoice = String(existingInvoice[0]?.invoice_number || "").trim();
+      if (storedInvoice) invoiceNumber = storedInvoice;
+    }
+
     const logId = newId();
     await crmExecute(
       `INSERT INTO deal_logs (
@@ -93,7 +103,7 @@ export async function POST(
         body.specialConditions || rawBody.special_conditions || null,
         amountPaid,
         body.paymentMode || rawBody.payment_mode || null,
-        body.invoiceNumber || rawBody.invoice_number || null,
+        invoiceNumber || null,
         body.receiptNumber || rawBody.receipt_number || null,
         (body.invoiceIssued ?? rawBody.invoice_issued) ? 1 : 0,
         body.serviceType || rawBody.service_type || null,
