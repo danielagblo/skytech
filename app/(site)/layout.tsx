@@ -49,6 +49,12 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
 
   return (
     <SmoothScroll>
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            "if(location.pathname==='/'||location.pathname==='')document.documentElement.classList.add('home-scroll-hold')",
+        }}
+      />
       <DiscountClaimProvider>
         <WhatsAppModalProvider whatsapp={settings.whatsapp}>
           <HashScroll />

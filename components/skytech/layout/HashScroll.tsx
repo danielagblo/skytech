@@ -21,15 +21,27 @@ export default function HashScroll() {
     const go = () => {
       const target = document.getElementById(id);
       if (!target) {
-        if (tries++ < 20) timer = window.setTimeout(go, 100);
+        if (tries++ < 30) timer = window.setTimeout(go, 100);
         return;
       }
       if (lenis) lenis.scrollTo(target, { offset: -24, immediate: false });
       else target.scrollIntoView({ behavior: "smooth", block: "start" });
     };
 
-    timer = window.setTimeout(go, 60);
-    return () => window.clearTimeout(timer);
+    const start = () => {
+      timer = window.setTimeout(go, 40);
+    };
+
+    if (document.documentElement.classList.contains("home-scroll-hold")) {
+      window.addEventListener("skytech:home-ready", start, { once: true });
+    } else {
+      start();
+    }
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("skytech:home-ready", start);
+    };
   }, [pathname, lenis]);
 
   useEffect(() => {

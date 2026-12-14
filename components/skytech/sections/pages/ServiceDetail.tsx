@@ -125,6 +125,18 @@ export default async function ServiceDetail({ detail }: { detail: ServiceDetailC
       "You don't have a website. Nobody can buy from you, or pay for your service.",
       "If they cannot ask, book, or pay, you are not making that money.",
     ],
+    ecommerce: [
+      "The product is on the page. The payment is still in a chat.",
+      "If they cannot pay on the store, you are not getting that sale.",
+    ],
+    "mobile-app": [
+      "The customer is on their phone. The job is still on paper.",
+      "If they cannot pay, book, or check the status in the app, you lose the repeat.",
+    ],
+    software: [
+      "The work is split across chats, sheets, and memory.",
+      "If the team cannot see the same record, the job stalls.",
+    ],
     "virtual-tour": [
       "A guest cannot see the room. They book the place they can.",
       "If they cannot walk it before they pay, you are not getting that booking.",

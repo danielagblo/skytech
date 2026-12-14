@@ -189,6 +189,13 @@ a {
   pointer-events: auto;
 }
 
+/* Homepage scroll stays locked until pinned sections have their final size. */
+html.home-scroll-hold,
+html.home-scroll-hold body {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
 /* ===== ANIMATIONS ===== */
 
 @keyframes marquee {

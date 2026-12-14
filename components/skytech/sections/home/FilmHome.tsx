@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import FilmNav from "@/components/skytech/layout/FilmNav";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -95,12 +95,82 @@ export default function FilmHome({
   const statementLines = statements.length ? statements : DEFAULT_HOME_STATEMENTS.statements;
 
   const syncingScroll = useRef(false);
+  const lenis = useLenis();
   useLenis(() => {
     if (syncingScroll.current) return;
     syncingScroll.current = true;
     ScrollTrigger.update();
     syncingScroll.current = false;
   });
+
+  useLayoutEffect(() => {
+    const rootEl = document.documentElement;
+    rootEl.classList.add("home-scroll-hold");
+    lenis?.stop();
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+      lenis?.scrollTo(0, { immediate: true, force: true });
+    }
+
+    let released = false;
+    let safety = 0;
+
+    const blockKey = (event: KeyboardEvent) => {
+      if (event.key === " " || event.key === "PageDown" || event.key === "PageUp" || event.key === "ArrowDown" || event.key === "ArrowUp" || event.key === "Home" || event.key === "End") {
+        event.preventDefault();
+      }
+    };
+    const blockMove = (event: Event) => {
+      event.preventDefault();
+    };
+    window.addEventListener("keydown", blockKey);
+    window.addEventListener("wheel", blockMove, { passive: false });
+    window.addEventListener("touchmove", blockMove, { passive: false });
+
+    const release = () => {
+      if (released) return;
+      released = true;
+      window.clearTimeout(safety);
+      window.removeEventListener("load", whenLoaded);
+      window.removeEventListener("keydown", blockKey);
+      window.removeEventListener("wheel", blockMove);
+      window.removeEventListener("touchmove", blockMove);
+      if (!window.location.hash) {
+        window.scrollTo(0, 0);
+        lenis?.scrollTo(0, { immediate: true, force: true });
+      }
+      ScrollTrigger.refresh();
+      rootEl.classList.remove("home-scroll-hold");
+      lenis?.start();
+      requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        window.dispatchEvent(new Event("skytech:home-ready"));
+      });
+    };
+
+    const whenLoaded = () => {
+      const fonts = document.fonts?.ready ?? Promise.resolve();
+      fonts.then(() => {
+        requestAnimationFrame(() => requestAnimationFrame(release));
+      });
+    };
+
+    if (document.readyState === "complete") whenLoaded();
+    else window.addEventListener("load", whenLoaded);
+
+    safety = window.setTimeout(release, 8000);
+
+    return () => {
+      released = true;
+      window.clearTimeout(safety);
+      window.removeEventListener("load", whenLoaded);
+      window.removeEventListener("keydown", blockKey);
+      window.removeEventListener("wheel", blockMove);
+      window.removeEventListener("touchmove", blockMove);
+      rootEl.classList.remove("home-scroll-hold");
+      lenis?.start();
+    };
+  }, [lenis]);
 
   useGSAP((_, contextSafe) => {
     const motion = gsap.matchMedia();
@@ -412,6 +482,8 @@ export default function FilmHome({
         </div>
       </section>
 
+      <PartnersTrust partners={partners} />
+
       <FilmServices services={services} />
 
       <section className="relative px-3 pb-4 md:px-5">
@@ -643,8 +715,6 @@ export default function FilmHome({
           </div>
         </div>
       </section>
-
-      <PartnersTrust partners={partners} />
 
       <div className="relative overflow-hidden py-8">
         <div className="animate-marquee flex w-max gap-8 text-2xl font-medium tracking-tight md:text-4xl">

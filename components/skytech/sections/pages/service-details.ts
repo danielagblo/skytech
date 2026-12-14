@@ -11,7 +11,7 @@ export type ServiceDetail = {
   includes: ServiceBlock[];
   expect: ServiceBlock[];
   faqs: ServiceFaq[];
-  menuId?: "website" | "seo" | "tour" | "crm";
+  menuId?: "website" | "app" | "seo" | "tour" | "crm";
   offerHeading: string;
   media?: { kind: "video" | "image"; src: string; alt: string; fit?: "cover" | "contain" };
   metaTitle: string;
@@ -28,8 +28,8 @@ export const serviceDetails: ServiceDetail[] = [
   {
     slug: "website",
     kicker: "Website",
-    title: "A website that can take the next step.",
-    lead: "A customer is ready to ask, book, or pay. If your page cannot take that step, they wait in a chat, or they buy from the business that can. Your website has to be the place they finish.",
+    title: "Web design in Ghana that can take the next step.",
+    lead: "Skytech Ghana in Accra builds custom business websites. A customer is ready to ask, book, or pay. If the page cannot take that step, they wait in a chat, or they buy from the business that can.",
     whyTitle: "The site is the place the sale happens.",
     why: [
       "People already look you up before they call. If the page only shows a logo and a phone number, they leave and try the business that lets them finish the step.",
@@ -91,22 +91,22 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     menuId: "website",
     offerHeading: "The website offers",
-    metaTitle: "Website development | Skytech Ghana",
+    metaTitle: "Web Design in Ghana | Custom Business Websites – Skytech Ghana",
     metaDescription:
-      "Skytech Ghana builds websites that take the enquiry, the booking, or the payment, with hosting, domain, search, and maintenance.",
+      "Skytech Ghana provides professional web design in Ghana. Our Accra web developers build fast, mobile-responsive websites tailored to grow your brand. Request a quote.",
     jsonLd: {
-      name: "Website development",
-      serviceType: "Website development",
+      name: "Web design in Ghana",
+      serviceType: "Web design and website development",
       description:
-        "Websites in Accra where a customer can ask, book, or pay. Hosting, domain, search, and maintenance stay with Skytech Ghana.",
+        "Skytech Ghana provides professional web design in Ghana. Our Accra web developers build fast, mobile-responsive websites tailored to grow your brand. Request a quote.",
       offer: { price: "8399", description: "Standard website offer" },
     },
   },
   {
     slug: "seo",
     kicker: "SEO",
-    title: "Be the business they find when they search.",
-    lead: "Someone searches for what you sell, or the service you offer. They open one of the first businesses they see. If that is not you, they buy from the business they did open. Your page has to be that result, and it has to let them enquire, book, or pay.",
+    title: "SEO services in Ghana, so they find you when they search.",
+    lead: "Skytech Ghana in Accra works the searches people already type. Someone looks up what you sell, or the service you offer, and opens one of the first businesses they see. If that is not you, they buy from the business they did open. Your page has to be that result, and it has to let them enquire, book, or pay.",
     whyTitle: "The step, in order.",
     why: [
       "A real estate agency is a clear example. A buyer types “3 bedroom house for sale in East Legon”. If that agency’s listing is the page they open, they can ask for the viewing there. If that listing is not one of the first results, the buyer books someone else. A clinic, a shop, or a hotel is the same step: the search, then your page, then the ask, the booking, or the payment.",
@@ -177,14 +177,14 @@ export const serviceDetails: ServiceDetail[] = [
     ],
     menuId: "seo",
     offerHeading: "The SEO plans",
-    metaTitle: "SEO | Skytech Ghana",
+    metaTitle: "SEO Services in Ghana | Rank Higher on Google – Skytech Ghana",
     metaDescription:
-      "SEO from Skytech Ghana. People already searching find your page, then ask, book, or pay.",
+      "Get more organic traffic and leads with proven SEO services in Ghana. Skytech Ghana helps businesses in Accra rank #1 on Google with local and technical SEO.",
     jsonLd: {
-      name: "SEO",
+      name: "SEO services in Ghana",
       serviceType: "Search engine optimization",
       description:
-        "Monthly SEO: the words customers type, the page that answers, and the step to ask, book, or pay.",
+        "Get more organic traffic and leads with proven SEO services in Ghana. Skytech Ghana helps businesses in Accra rank #1 on Google with local and technical SEO.",
       offer: { price: "3500", description: "Most SEO plans, per month" },
     },
   },
@@ -485,6 +485,221 @@ export const serviceDetails: ServiceDetail[] = [
       serviceType: "Digital advertising",
       description:
         "Digital advertising for businesses in Ghana, pointed at a page that can take the enquiry, the booking, or the payment.",
+    },
+  },
+  {
+    slug: "ecommerce",
+    kicker: "E-commerce",
+    title: "E-commerce website development in Ghana.",
+    lead: "Skytech Ghana in Accra builds the online store so a customer can choose and pay on the page. Mobile Money, Paystack, and card payment sit in that step, with the product, the price, and a confirmation the business can see.",
+    whyTitle: "A shop page has to finish the sale.",
+    why: [
+      "A page that only shows the product still sends the customer into a chat to pay. The store has to take the choice and the payment in the same visit.",
+      "The ecommerce or booking offer includes the software, hosting, the domain, search on the page, and maintenance. The amount is on the offers below.",
+    ],
+    includes: [
+      {
+        title: "We put the product and the price on the page",
+        body: "The customer can see what they are buying, and the price, before they pay. They do not have to ask for both in a chat.",
+      },
+      {
+        title: "We take the payment on the store",
+        body: "Mobile Money, Paystack, and card payment are part of the checkout, so the order is not waiting on a separate transfer.",
+      },
+      {
+        title: "We keep a record of the order",
+        body: "The business can see what was bought and whether it was paid. The sale does not live only in a message.",
+      },
+      {
+        title: "We build it for a phone",
+        body: "Many orders start on a phone. The store has to be usable there, not only on a desk screen.",
+      },
+    ],
+    expect: [
+      {
+        title: "Shop, or booking",
+        body: "Use the ecommerce offer when the customer must choose and pay, or reserve, on the page. A simpler site is enough when they only need to ask.",
+      },
+      {
+        title: "The same invoice lines",
+        body: "Software, hosting, the domain, search, and maintenance stay together. The shop line is larger because the page has to finish a sale.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do I need a full shop on day one?",
+        answer:
+          "Only if the customer needs to choose and pay, or reserve, on the page. If they only need to ask, a simpler website is enough.",
+      },
+      {
+        question: "Which payments can the store take?",
+        answer:
+          "Mobile Money, Paystack, and card payment. The customer finishes on the page instead of sending a separate transfer.",
+      },
+      {
+        question: "Where is the price?",
+        answer:
+          "On the website offers below. The ecommerce or booking offer is the one for a store. The lines on the offer are the lines on the invoice.",
+      },
+      {
+        question: "Who looks after the store after launch?",
+        answer:
+          "Skytech Ghana. Hosting, the domain, and maintenance stay in the same offer.",
+      },
+    ],
+    menuId: "website",
+    offerHeading: "The website offers",
+    metaTitle: "E-Commerce Website Development in Ghana | Skytech Ghana",
+    metaDescription:
+      "Launch a secure online store with Skytech Ghana. We build custom e-commerce websites in Accra with Mobile Money, Paystack, and card payment integration.",
+    jsonLd: {
+      name: "E-commerce website development in Ghana",
+      serviceType: "E-commerce website development",
+      description:
+        "Launch a secure online store with Skytech Ghana. We build custom e-commerce websites in Accra with Mobile Money, Paystack, and card payment integration.",
+    },
+  },
+  {
+    slug: "mobile-app",
+    kicker: "Mobile app",
+    title: "Mobile app developers in Ghana.",
+    lead: "Skytech Ghana in Accra builds Android and iOS apps for the step a customer repeats on their phone: a payment, a booking, or a status they check again. The desk sees the same job.",
+    whyTitle: "Use an app when the phone is where the job finishes.",
+    why: [
+      "A website is enough when the visit is one enquiry. An app is for the customer who comes back: to pay, to book again, or to see where the job stands.",
+      "The starting build is Android and iOS, 8 to 12 screens, a payment step, a note when the job changes, the admin side, and the store listing. A larger app is priced with the brief. The amounts are on the offers below.",
+    ],
+    includes: [
+      {
+        title: "We ship Android and iOS",
+        body: "The same job is on both. A customer does not need a different business because of the phone they use.",
+      },
+      {
+        title: "We put the payment on the app",
+        body: "The starting build includes a payment step, so the sale is not pushed into a separate chat.",
+      },
+      {
+        title: "We include the desk",
+        body: "An admin side comes with the app. The team can see the job the customer just took on the phone.",
+      },
+      {
+        title: "We list it in the stores",
+        body: "The starting build includes the store listing, so the app is somewhere a customer can install it.",
+      },
+    ],
+    expect: [
+      {
+        title: "A starting build, then a larger one",
+        body: "8 to 12 screens is the start. Up to 25 screens, or a marketplace, is a different offer. Both are on the page below.",
+      },
+      {
+        title: "Care after launch",
+        body: "The offers name what continues after the app is in the store. A larger build is priced with the brief before the work starts.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Do you build for Android and iOS?",
+        answer:
+          "Yes. The app ships on both, with the admin side included.",
+      },
+      {
+        question: "When is a website enough?",
+        answer:
+          "When the customer only needs to ask once. Use an app when they pay, book, or check a status again from the phone.",
+      },
+      {
+        question: "How many screens are in the starting app?",
+        answer:
+          "8 to 12 screens, a payment step, a note when the job changes, the admin side, and the store listing. A larger app is priced with the brief.",
+      },
+      {
+        question: "Where are the prices?",
+        answer:
+          "On the offers below. Those totals are the rate card.",
+      },
+    ],
+    menuId: "app",
+    offerHeading: "The mobile app offers",
+    metaTitle: "Mobile App Developers in Ghana | iOS & Android – Skytech",
+    metaDescription:
+      "Turn your idea into a high-performing app. Skytech Ghana offers expert Android and iOS mobile app development in Accra for startups and growing enterprises.",
+    jsonLd: {
+      name: "Mobile app development in Ghana",
+      serviceType: "Android and iOS app development",
+      description:
+        "Turn your idea into a high-performing app. Skytech Ghana offers expert Android and iOS mobile app development in Accra for startups and growing enterprises.",
+    },
+  },
+  {
+    slug: "software",
+    kicker: "Custom software",
+    title: "Custom software development in Ghana.",
+    lead: "Skytech Ghana in Accra builds the software a business actually runs on: a web app, a booking portal, or a CRM. The point is one place for the job, instead of a pile of chats.",
+    whyTitle: "Buy the system that matches the work.",
+    why: [
+      "A brochure website cannot hold a booking calendar, a customer list, and a payment status. That is software. It is built around the step your team repeats.",
+      "Skytech CRM is the customer list, ready to use. A booking portal or a web app is built to the brief when the ready product does not fit. We do not publish one price for custom software, because the brief sets the size.",
+    ],
+    includes: [
+      {
+        title: "We build the web app the team uses",
+        body: "Sign-in, the record, and the next step live in the browser. The desk and the phone can share that record.",
+      },
+      {
+        title: "We build the booking portal",
+        body: "A customer reserves the time, the room, or the service on the page. The business sees the booking without collecting it from chats.",
+      },
+      {
+        title: "We put customers in a CRM",
+        body: "Skytech CRM keeps who they are, what they asked for, whether they have paid, and who should call next.",
+      },
+      {
+        title: "We start from the brief",
+        body: "If a published offer already fits, we use it. If the work is larger, the meeting sets the size before the build.",
+      },
+    ],
+    expect: [
+      {
+        title: "A published offer, when it fits",
+        body: "The CRM and the website offers already have prices. Custom software uses those when they cover the job.",
+      },
+      {
+        title: "A brief, when they do not",
+        body: "A larger web app or portal is priced after we know the steps. You leave the meeting knowing what is being built.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Is this the same as a website?",
+        answer:
+          "A website can take an enquiry, a booking, or a payment. Custom software is the system behind a job the team repeats: the portal, the web app, or the customer list.",
+      },
+      {
+        question: "Do you already have a CRM?",
+        answer:
+          "Yes. Skytech CRM keeps the name, the request, the payment, and the next call. A custom build is for when that list is not enough.",
+      },
+      {
+        question: "How much does custom software cost?",
+        answer:
+          "There is no single price. The CRM and the website offers are published. Anything larger is priced from the brief.",
+      },
+      {
+        question: "Where do we start?",
+        answer:
+          "Book a meeting. Say the job the software has to hold. We will say whether a published offer fits, or whether it needs its own build.",
+      },
+    ],
+    offerHeading: "Start with the brief",
+    metaTitle: "Custom Software Development Company in Ghana | Skytech Ghana",
+    metaDescription:
+      "Streamline your operations with tailored software. Skytech Ghana builds custom web apps, booking portals, and CRM systems for businesses across Accra.",
+    jsonLd: {
+      name: "Custom software development in Ghana",
+      serviceType: "Custom software development",
+      description:
+        "Streamline your operations with tailored software. Skytech Ghana builds custom web apps, booking portals, and CRM systems for businesses across Accra.",
     },
   },
 ];

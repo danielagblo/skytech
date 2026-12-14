@@ -23,13 +23,12 @@ type TrustPartner = {
 export default function PartnersTrust({ partners = [] }: { partners?: TrustPartner[] }) {
   const rootRef = useRef<HTMLElement>(null);
 
-  const logos = useMemo(
-    () =>
-      partners
-        .filter((partner) => partner.visible !== false && Boolean(partner.logoUrl))
-        .slice(0, MAX_LOGOS),
+  const visibleLogos = useMemo(
+    () => partners.filter((partner) => partner.visible !== false && Boolean(partner.logoUrl)),
     [partners],
   );
+
+  const logos = useMemo(() => visibleLogos.slice(0, MAX_LOGOS), [visibleLogos]);
 
   useGSAP(
     () => {
@@ -44,7 +43,7 @@ export default function PartnersTrust({ partners = [] }: { partners?: TrustPartn
 
         tl.from("[data-pt='title']", { opacity: 0, y: 12, duration: 0.4 }, 0)
           .from("[data-pt='stat']", { opacity: 0, y: 20, scale: 0.98, duration: 0.55 }, 0.08)
-          .from("[data-pt='logo']", { opacity: 0, y: 12, duration: 0.35, stagger: 0.04 }, 0.22);
+          .from("[data-pt='ticker']", { opacity: 0, y: 12, duration: 0.4 }, 0.22);
 
         ScrollTrigger.create({
           trigger: rootRef.current,
@@ -74,7 +73,7 @@ export default function PartnersTrust({ partners = [] }: { partners?: TrustPartn
 
       return () => mm.revert();
     },
-    { scope: rootRef, dependencies: [logos.length] },
+    { scope: rootRef, dependencies: [logos.length, visibleLogos.length] },
   );
 
   if (logos.length === 0) return null;
@@ -102,10 +101,10 @@ export default function PartnersTrust({ partners = [] }: { partners?: TrustPartn
           </h2>
           <div data-pt="stat" className="min-w-0">
             <Image
-              src="/images/trust-95-green.png"
+              src="/images/trust-95-long-term.jpg"
               alt="95% of our clients stay with us long-term"
-              width={1024}
-              height={604}
+              width={973}
+              height={598}
               unoptimized
               className="h-auto w-full max-w-[min(100%,22rem)] object-contain object-left sm:max-w-[34rem]"
             />
@@ -118,7 +117,41 @@ export default function PartnersTrust({ partners = [] }: { partners?: TrustPartn
             aria-hidden
             className="pointer-events-none absolute left-0 top-0 hidden h-full w-px origin-top bg-black/10 lg:block"
           />
-          <div className="grid grid-cols-2 sm:grid-cols-4">
+          <div
+            data-pt="ticker"
+            className="relative -mx-4 overflow-hidden sm:hidden"
+            role="region"
+            aria-label="Client logos"
+          >
+            <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-[#E4E7F4] to-transparent" />
+            <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-[#E4E7F4] to-transparent" />
+            <div className="animate-marquee flex w-max items-center motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-8 motion-reduce:gap-y-4 motion-reduce:px-4">
+              {[0, 1].map((copy) => (
+                <div
+                  key={copy}
+                  className={`flex w-max items-center gap-10 pr-10 motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:px-4 ${copy === 1 ? "motion-reduce:hidden" : ""}`}
+                  aria-hidden={copy === 1}
+                >
+                  {visibleLogos.map((partner, index) => {
+                    const scale = Math.min(getPartnerLogoScale(partner.logoScale), 1.15);
+                    return (
+                      <img
+                        key={`${copy}-${partner.name}-${partner.logoUrl}-${index}`}
+                        src={partner.logoUrl}
+                        alt={copy === 0 ? partner.name || "Partner" : ""}
+                        className="h-9 w-auto max-w-[7.5rem] shrink-0 object-contain"
+                        style={{
+                          transform: `scale(${scale})`,
+                          transformOrigin: "center center",
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="hidden grid-cols-2 sm:grid sm:grid-cols-4">
             {logos.map((partner, index) => {
               const scale = Math.min(getPartnerLogoScale(partner.logoScale), 1.15);
               return (

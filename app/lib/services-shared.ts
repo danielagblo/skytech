@@ -45,7 +45,7 @@ export const DEFAULT_FILM_SERVICES: FilmServicesContent = {
       body: "Use an app when the next step is a payment, a booking, or a status they check again. Android and iOS, and your desk sees the same job.",
       price: "",
       note: "8 to 12 screens, the admin side, and the store listing. A larger build is priced with the brief.",
-      href: "/pricing?service=app",
+      href: "/services/mobile-app",
       media: "image",
       image: "/images/images/onlineEcommerceImage.png",
       imageAlt: "A customer completing an order",

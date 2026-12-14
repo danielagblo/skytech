@@ -8,11 +8,25 @@ import { getHomeStatements } from "../lib/home-statements";
 
 import FilmHome from "../../components/skytech/sections/home/FilmHome";
 
+const homeTitle = "Skytech Ghana | Web Design & Website Development in Accra";
+const homeDescription =
+  "Looking for expert web design in Ghana? Skytech Ghana is a top website development company in Accra building fast, SEO-ready websites, mobile apps, and online stores.";
+
 export const metadata = {
-  title: "Skytech Ghana | Digital Development, IT Services, and Digital Ads",
-  description:
-    "Skytech Ghana is a professional business digital development company in Accra. IT services experts for websites, mobile apps, and CRM. Digital consulting and digital ads strategists.",
+  title: { absolute: homeTitle },
+  description: homeDescription,
   alternates: { canonical: "/" },
+  openGraph: {
+    title: homeTitle,
+    description: homeDescription,
+    url: "/",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: homeTitle,
+    description: homeDescription,
+  },
 };
 
 export default async function Home() {

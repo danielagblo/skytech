@@ -17,9 +17,20 @@ export async function generateMetadata({ params }: ServicePageProps) {
   const detail = serviceDetail(service);
   if (!detail) return {};
   return {
-    title: detail.metaTitle,
+    title: { absolute: detail.metaTitle },
     description: detail.metaDescription,
     alternates: { canonical: `/services/${detail.slug}` },
+    openGraph: {
+      title: detail.metaTitle,
+      description: detail.metaDescription,
+      url: `/services/${detail.slug}`,
+      type: "website",
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: detail.metaTitle,
+      description: detail.metaDescription,
+    },
   };
 }
 

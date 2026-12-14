@@ -8,6 +8,7 @@ const bare = new Set([
   "/forms",
   "/landing",
   "/insights",
+  "/about",
   "/services",
   "/services/seo",
   "/services/website",
@@ -15,6 +16,9 @@ const bare = new Set([
   "/services/crm",
   "/services/digital-consulting",
   "/services/digital-ads",
+  "/services/ecommerce",
+  "/services/mobile-app",
+  "/services/software",
 ]);
 
 export default function FilmFrame({ children }: { children: React.ReactNode }) {
