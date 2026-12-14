@@ -23,7 +23,7 @@ const cards: Array<{
   {
     href: "/settings/receipts",
     title: "Receipts",
-    description: "Open a payment receipt from a customer invoice.",
+    description: "Open a payment receipt recorded when a payment is made.",
     icon: Receipt,
     permission: "manage:invoices",
   },

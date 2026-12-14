@@ -3,6 +3,8 @@ import { getAuthUser, apiSuccess, apiError } from "@/lib/crm/auth";
 import { crmExecute, crmQuery, initCrmSchema, MysqlRow, newId } from "@/lib/crm/db";
 import { formatDealLog, parseCurrencyAmount } from "@/lib/crm/formatters";
 import { camelize } from "@/lib/case-conversion";
+import { ensureSettlementInvoice } from "@/lib/crm/deal-invoice";
+import { recordPaymentReceipt } from "@/lib/crm/payment-receipt";
 
 export async function GET(
   request: NextRequest,
@@ -114,6 +116,19 @@ export async function POST(
         WHERE id = ?`,
         [settlementVal, dealId]
       );
+      const invoiceNumber = await ensureSettlementInvoice({
+        dealId,
+        companyId: user.companyId,
+        userId: user.id,
+        agreedAmount: settlementVal,
+        requireSettlementStage: false,
+      });
+      if (invoiceNumber) {
+        await crmExecute(
+          "UPDATE deal_logs SET invoice_number = ? WHERE id = ?",
+          [invoiceNumber, logId],
+        );
+      }
     }
 
     // If payment amount is logged, update deal total_paid and arrears
@@ -127,6 +142,11 @@ export async function POST(
         WHERE id = ?`,
         [amountPaid, dealId]
       );
+      try {
+        await recordPaymentReceipt(logId);
+      } catch (error) {
+        console.error("Payment receipt could not be recorded", error);
+      }
     }
 
     // If retention service renewed, update renewal costs and expiry on deal

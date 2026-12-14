@@ -71,6 +71,26 @@ export async function POST(request: NextRequest) {
     const total = Math.max(0, subtotal + taxAmount - discountAmount);
     const balanceDue = total;
     const dealId = body.dealId ?? rawBody.deal_id ?? rawBody.dealId ?? null;
+    if (dealId) {
+      const existing = await crmQuery<MysqlRow>(
+        "SELECT * FROM invoices WHERE deal_id = ? ORDER BY created_at ASC LIMIT 1",
+        [dealId],
+      );
+      if (existing.length) {
+        const existingItems = await crmQuery<MysqlRow>(
+          "SELECT * FROM invoice_items WHERE invoice_id = ?",
+          [existing[0].id],
+        );
+        const existingPayments = await crmQuery<MysqlRow>(
+          "SELECT * FROM invoice_payments WHERE invoice_id = ?",
+          [existing[0].id],
+        );
+        return apiSuccess(
+          formatInvoice(existing[0], existingItems, existingPayments),
+          "Invoice already exists for this deal",
+        );
+      }
+    }
 
     await crmExecute(
       `INSERT INTO invoices (

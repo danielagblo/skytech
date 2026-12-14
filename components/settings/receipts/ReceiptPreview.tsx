@@ -25,6 +25,7 @@ export interface ReceiptPreviewData {
   recipientName: string;
   recipientAddress?: string;
   receiptNo: string;
+  invoiceNo?: string | null;
   transactionDate: string;
   items: ReceiptLine[];
   taxRatePercent: number;
@@ -54,6 +55,7 @@ export function buildPaymentReceipt(input: {
   lead?: Lead | null;
   amount: number;
   receiptNo: string;
+  invoiceNo?: string | null;
   paidAt: Date | string;
   paymentLabel: string;
 }): ReceiptPreviewData {
@@ -87,6 +89,7 @@ export function buildPaymentReceipt(input: {
       .filter(Boolean)
       .join("\n"),
     receiptNo: input.receiptNo,
+    invoiceNo: input.invoiceNo || null,
     transactionDate: Number.isNaN(when.getTime()) ? "—" : format(when, "MMMM d, yyyy"),
     items,
     taxRatePercent: 0,
@@ -131,6 +134,11 @@ export default function ReceiptPreview({ data }: { data: ReceiptPreviewData }) {
           <p className="bg-neutral-100 px-4 py-2 text-neutral-600">
             Transaction Date: {data.transactionDate}
           </p>
+          {data.invoiceNo ? (
+            <p className="px-4 py-1 text-sm font-semibold text-[#04095B]">
+              Invoice ID {data.invoiceNo}
+            </p>
+          ) : null}
         </div>
       </div>
 

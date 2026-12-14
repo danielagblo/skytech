@@ -534,5 +534,24 @@ export async function initCrmSchema() {
     );
   `);
 
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS payment_receipts (
+      id VARCHAR(36) PRIMARY KEY,
+      company_id VARCHAR(36),
+      deal_id VARCHAR(36),
+      deal_log_id VARCHAR(36) NOT NULL,
+      invoice_number VARCHAR(100),
+      transaction_id VARCHAR(100),
+      amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+      recipient_name VARCHAR(255),
+      recipient_address TEXT,
+      payment_label VARCHAR(255),
+      items_json TEXT,
+      paid_at DATETIME,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+      UNIQUE KEY uniq_payment_receipt_log (deal_log_id)
+    );
+  `);
+
   schemaInitialized = true;
 }

@@ -318,6 +318,7 @@ export const InvoiceWorkspace = ({
     },
   });
   const dealId = useWatch({ control: form.control, name: "dealId" });
+  const linkedInvoices = useInvoices({ dealId: dealId || undefined, size: 20 });
   const draftValues = useWatch({ control: form.control });
   const paymentMode = useWatch({
     control: paymentForm.control,
@@ -340,6 +341,14 @@ export const InvoiceWorkspace = ({
     form.reset(toDraftValues(invoice));
     setOfferId(detectWebsiteOffer(invoice.items)?.id ?? "");
   }, [form, invoice]);
+
+  useEffect(() => {
+    if (!dealId || selectedId) return;
+    const match = [...(linkedInvoices.data?.content ?? [])]
+      .filter((item) => item.dealId === dealId)
+      .sort((a, b) => a.createdAt.localeCompare(b.createdAt))[0];
+    if (match) setSelectedId(match.id);
+  }, [dealId, linkedInvoices.data, selectedId]);
 
   useEffect(() => {
     const relatedLead = selectedLead.data;

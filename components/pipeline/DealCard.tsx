@@ -51,6 +51,7 @@ export const DealCard = ({
   removing?: boolean;
 }) => {
   const followUp = displayedFollowUp(logs, deal.stage);
+  const invoiceId = logs.find((log) => log.invoiceNumber)?.invoiceNumber;
   const services = [
     ["DOMAIN", deal.domainExpiry, deal.domainCost],
     ["HOSTING", deal.hostingExpiry, deal.hostingCost],
@@ -78,6 +79,9 @@ export const DealCard = ({
         <h4 className="line-clamp-2 text-sm font-semibold">{deal.title}</h4>
         {deal.priority && <PriorityBadge priority={deal.priority} />}
       </div>
+      {invoiceId && (
+        <p className="mt-2 text-[11px] font-semibold text-[#04095B]">Invoice ID {invoiceId}</p>
+      )}
       {deal.stage !== "PROSPECTING" && deal.stage !== "NEGOTIATION" && (
         <div className="mt-2 flex items-center justify-between rounded-md bg-muted/40 px-2 py-1 text-xs">
           <span className="text-[11px] font-medium text-muted-foreground">Contract Deal:</span>

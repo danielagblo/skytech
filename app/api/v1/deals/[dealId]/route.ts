@@ -3,6 +3,7 @@ import { getAuthUser, apiSuccess, apiError } from "@/lib/crm/auth";
 import { crmExecute, crmQuery, initCrmSchema, MysqlRow } from "@/lib/crm/db";
 import { formatDeal, parseAssigneeIds, parseCurrencyAmount } from "@/lib/crm/formatters";
 import { camelize } from "@/lib/case-conversion";
+import { ensureSettlementInvoice } from "@/lib/crm/deal-invoice";
 
 export async function GET(
   request: NextRequest,
@@ -109,6 +110,13 @@ export async function PUT(
         dealId,
       ]
     );
+
+    await ensureSettlementInvoice({
+      dealId,
+      companyId: user.companyId,
+      userId: user.id,
+      agreedAmount: contractValue,
+    });
 
     const updated = await crmQuery<MysqlRow>("SELECT * FROM deals WHERE id = ?", [dealId]);
     return apiSuccess(formatDeal(updated[0]), "Deal updated successfully");

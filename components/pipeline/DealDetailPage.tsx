@@ -10,6 +10,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { formatCurrency } from "@/lib/utils";
 import { NegotiationLog } from "./logs/NegotiationLog";
 import { SettlementLog } from "./logs/SettlementLog";
+import { DealInvoiceId } from "./DealInvoiceId";
 import { PaymentLog } from "./logs/PaymentLog";
 import { ClientRetentionLog } from "./logs/ClientRetentionLog";
 import type { DealStage } from "@/types/api.types";
@@ -47,6 +48,7 @@ export const DealDetailPage = ({ dealId }: { dealId: string }) => {
         title={item.title}
         description={`${lead.data?.companyName || "No linked company"} · ${lead.data?.firstName || "No linked contact"}`}
       />
+      <DealInvoiceId dealId={item.id} />
       {item.stage !== "PROSPECTING" && item.stage !== "NEGOTIATION" && (
       <div className="grid grid-cols-3 gap-3 rounded-2xl bg-card border p-4 text-center">
         <div>

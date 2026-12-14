@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { getAuthUser, apiSuccess, apiError } from "@/lib/crm/auth";
 import { crmExecute, crmQuery, initCrmSchema, MysqlRow, newId } from "@/lib/crm/db";
 import { formatInvoice } from "@/lib/crm/formatters";
+import { recordPaymentReceipt } from "@/lib/crm/payment-receipt";
 
 export async function POST(
   request: NextRequest,
@@ -45,6 +46,36 @@ export async function POST(
       "UPDATE invoices SET amount_paid = ?, balance_due = ?, status = ?, paid_at = IF(? = 'PAID', NOW(), paid_at), updated_at = NOW() WHERE id = ?",
       [newAmountPaid, newBalanceDue, newStatus, newStatus, invoiceId]
     );
+
+    if (inv.deal_id) {
+      const logId = newId();
+      await crmExecute(
+        `INSERT INTO deal_logs (
+          id, company_id, deal_id, created_by, log_type,
+          amount_paid, payment_mode, invoice_number, receipt_number, invoice_issued, body
+        ) VALUES (?, ?, ?, ?, 'PAYMENT', ?, ?, ?, ?, 1, ?)`,
+        [
+          logId,
+          user.companyId || null,
+          inv.deal_id,
+          user.id,
+          amount,
+          body.paymentMode || "MOMO",
+          inv.invoice_number || null,
+          body.reference || null,
+          "Payment recorded.",
+        ],
+      );
+      await crmExecute(
+        "UPDATE invoice_payments SET deal_log_id = ? WHERE id = ?",
+        [logId, paymentId],
+      );
+      try {
+        await recordPaymentReceipt(logId, body.paidAt || null);
+      } catch (error) {
+        console.error("Payment receipt could not be recorded", error);
+      }
+    }
 
     // Also update deal total paid if linked
     if (inv.deal_id) {

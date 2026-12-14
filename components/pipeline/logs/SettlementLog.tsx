@@ -6,6 +6,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import type { Deal, DealLog } from "@/types/deal.types";
 import type { User } from "@/types/user.types";
 import { useAddDealLog } from "@/hooks/useDeals";
+import { DealInvoiceId } from "../DealInvoiceId";
 import { LogFeed } from "../LogFeed";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -64,6 +65,7 @@ export const SettlementLog = ({
             queryClient.invalidateQueries({ queryKey: ["deals"] }),
             queryClient.invalidateQueries({ queryKey: ["pipeline"] }),
             queryClient.invalidateQueries({ queryKey: ["deal-logs", deal.id] }),
+            queryClient.invalidateQueries({ queryKey: ["invoices"] }),
           ]);
           reset({ value: data.value, conditions: "" });
         },
@@ -75,6 +77,7 @@ export const SettlementLog = ({
     <div className="space-y-5">
       <form onSubmit={submit} className="space-y-3 border-b pb-4">
         <h4 className="font-semibold">Settlement details</h4>
+        <DealInvoiceId dealId={deal.id} />
         <div>
           <Label>Special conditions</Label>
           <Textarea

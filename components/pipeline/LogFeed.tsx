@@ -90,6 +90,9 @@ export const LogFeed = ({
               {log.amountPaid != null && (
                 <span>• {formatCurrency(log.amountPaid)}</span>
               )}
+              {log.invoiceNumber && (
+                <span>• Invoice ID {log.invoiceNumber}</span>
+              )}
               {clientRating != null && clientRatingCount > 0 ? (
                 <span
                   className="flex items-center gap-1"

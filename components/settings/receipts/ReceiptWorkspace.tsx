@@ -2,13 +2,14 @@
 
 import { useState } from "react";
 import { format } from "date-fns";
+import { useQuery } from "@tanstack/react-query";
 import { AlertCircle, Receipt } from "lucide-react";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { PageHeader } from "@/components/shared/PageHeader";
 import { Skeleton } from "@/components/ui/skeleton";
-import { useInvoices } from "@/hooks/useInvoices";
 import { formatCurrency } from "@/lib/utils";
-import type { Invoice } from "@/types/invoice.types";
+import api from "@/lib/axios";
+import type { ApiResponse } from "@/types/api.types";
 import ReceiptPreview, { type ReceiptPreviewData } from "./ReceiptPreview";
 
 export interface ReceiptIssuerSettings {
@@ -18,10 +19,19 @@ export interface ReceiptIssuerSettings {
   address?: string;
 }
 
-function receiptDate(invoice: Invoice) {
-  const paidAt = invoice.payments?.[0]?.paidAt;
-  const source = paidAt || invoice.issueDate || invoice.issuedAt || invoice.createdAt;
-  const date = new Date(source);
+interface PaymentReceiptRecord {
+  id: string;
+  invoiceNumber: string | null;
+  transactionId: string;
+  amount: number;
+  recipientName: string;
+  recipientAddress: string | null;
+  items: Array<{ service: string; description?: string; qty: number; cost: number }>;
+  paidAt: string;
+}
+
+function receiptDate(value: string) {
+  const date = new Date(value);
   if (Number.isNaN(date.getTime())) return "—";
   return format(date, "MMMM d, yyyy");
 }
@@ -45,38 +55,42 @@ function blankReceipt(issuer: ReceiptIssuerSettings): ReceiptPreviewData {
   };
 }
 
-function toReceipt(invoice: Invoice, issuer: ReceiptIssuerSettings): ReceiptPreviewData {
-  const items = invoice.items.length
-    ? invoice.items.map((item) => ({
-        service: item.description || "Service",
-        description: item.subLines?.filter((line) => line.trim()).join(" "),
-        qty: Number(item.quantity || 0),
-        cost: Number(item.unitPrice || 0),
-      }))
-    : [{ service: "Service", qty: 1, cost: invoice.total }];
+function toReceipt(
+  receipt: PaymentReceiptRecord,
+  issuer: ReceiptIssuerSettings,
+): ReceiptPreviewData {
+  const items = receipt.items.length
+    ? receipt.items
+    : [{ service: "Payment", qty: 1, cost: receipt.amount }];
+  const subtotal = items.reduce((sum, item) => sum + item.cost * item.qty, 0);
   return {
     companyName: issuer.name || "Skytech Ghana",
     tagline: "Software's & Technology Systems",
     phone: issuer.phone,
     email: issuer.email,
     address: issuer.address,
-    recipientName: invoice.recipientName || invoice.recipientCompany || "Client",
-    recipientAddress: [invoice.recipientCompany, invoice.recipientAddress, invoice.recipientEmail]
-      .filter(Boolean)
-      .join("\n"),
-    receiptNo: invoice.invoiceNumber || invoice.id.slice(0, 8),
-    transactionDate: receiptDate(invoice),
+    recipientName: receipt.recipientName || "Client",
+    recipientAddress: receipt.recipientAddress || "",
+    receiptNo: receipt.transactionId || "—",
+    invoiceNo: receipt.invoiceNumber,
+    transactionDate: receiptDate(receipt.paidAt),
     items,
-    taxRatePercent: Number(invoice.taxRate || 0),
-    taxAmount: Number(invoice.taxAmount || 0),
-    subtotal: Number(invoice.subtotal || 0),
-    total: Number(invoice.total || 0),
+    taxRatePercent: 0,
+    taxAmount: 0,
+    subtotal,
+    total: subtotal,
   };
 }
 
 export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) {
-  const invoices = useInvoices({ size: 50 });
-  const rows = invoices.data?.content ?? [];
+  const receipts = useQuery({
+    queryKey: ["receipts"],
+    queryFn: async () => {
+      const response = await api.get<ApiResponse<{ content: PaymentReceiptRecord[] }>>("/receipts");
+      return response.data.data.content ?? [];
+    },
+  });
+  const rows = receipts.data ?? [];
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = rows.find((item) => item.id === selectedId) ?? rows[0];
 
@@ -84,17 +98,17 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
     <div className="space-y-5">
       <PageHeader
         title="Receipts"
-        description="Open a receipt from an invoice. The layout follows the payment receipt."
+        description="A payment receipt is recorded when a payment is made."
       />
       <div className="grid gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
         <section className="surface overflow-hidden">
-          {invoices.isLoading ? (
+          {receipts.isLoading ? (
             <div className="space-y-2 p-4">
               <Skeleton className="h-14" />
               <Skeleton className="h-14" />
               <Skeleton className="h-14" />
             </div>
-          ) : invoices.isError ? (
+          ) : receipts.isError ? (
             <EmptyState
               icon={AlertCircle}
               title="Receipts could not be loaded"
@@ -103,8 +117,8 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
           ) : rows.length === 0 ? (
             <EmptyState
               icon={Receipt}
-              title="No invoices yet"
-              message="Create an invoice first. A receipt is issued from that invoice."
+              title="No payment receipts yet"
+              message="Record a payment on the pipeline. The receipt is saved once that payment is made."
             />
           ) : (
             <div className="divide-y">
@@ -118,10 +132,11 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
                   }`}
                 >
                   <span className="block truncate font-semibold">
-                    {item.invoiceNumber || `Draft ${item.id.slice(0, 8)}`}
+                    Transaction ID {item.transactionId || "—"}
                   </span>
                   <span className="mt-1 block truncate text-xs text-muted-foreground">
-                    {item.recipientName || "Client"} · {formatCurrency(item.total)}
+                    {item.recipientName || "Client"} · {formatCurrency(item.amount)}
+                    {item.invoiceNumber ? ` · Invoice ID ${item.invoiceNumber}` : ""}
                   </span>
                 </button>
               ))}

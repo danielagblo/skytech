@@ -1,4 +1,5 @@
 "use client";
+import { useEffect } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@/lib/zodResolver";
@@ -7,6 +8,8 @@ import type { Deal, DealLog } from "@/types/deal.types";
 import type { User } from "@/types/user.types";
 import type { PaymentMode } from "@/types/api.types";
 import { useAddDealLog } from "@/hooks/useDeals";
+import { useInvoices } from "@/hooks/useInvoices";
+import { DealInvoiceId } from "../DealInvoiceId";
 import { useLead } from "@/hooks/useLeads";
 import { LogFeed } from "../LogFeed";
 import ReceiptPreview, {
@@ -74,6 +77,7 @@ export const PaymentLog = ({
   const followUpMutation = useAddDealLog();
   const queryClient = useQueryClient();
   const lead = useLead(deal.leadId ?? "");
+  const dealInvoices = useInvoices({ dealId: deal.id, size: 5 });
   const {
     register,
     control,
@@ -92,6 +96,10 @@ export const PaymentLog = ({
     },
   });
   const values = useWatch({ control });
+  const carriedInvoice = dealInvoices.data?.content?.find((item) => item.invoiceNumber)?.invoiceNumber;
+  useEffect(() => {
+    if (carriedInvoice && !values.invoice) setValue("invoice", carriedInvoice);
+  }, [carriedInvoice, setValue, values.invoice]);
   const followUpForm = useForm<FollowUpValues>({
     resolver: zodResolver(followUpSchema),
     mode: "onBlur",
@@ -103,6 +111,7 @@ export const PaymentLog = ({
       queryClient.invalidateQueries({ queryKey: ["deals"] }),
       queryClient.invalidateQueries({ queryKey: ["pipeline"] }),
       queryClient.invalidateQueries({ queryKey: ["deal-logs", deal.id] }),
+      queryClient.invalidateQueries({ queryKey: ["receipts"] }),
     ]);
 
   const saveFollowUp = followUpForm.handleSubmit((data) => {
@@ -172,6 +181,7 @@ export const PaymentLog = ({
       </div>
       <form onSubmit={submit} className="space-y-3 border-b pb-4">
         <h4 className="font-semibold">Record payment</h4>
+        <DealInvoiceId dealId={deal.id} />
         <div>
           <Label>Amount (GH¢)</Label>
           <div className="relative mt-1">
@@ -330,6 +340,7 @@ function PaymentReceipt({
           lead,
           amount: log.amountPaid ?? 0,
           receiptNo: log.receiptNumber || "—",
+          invoiceNo: log.invoiceNumber,
           paidAt: log.createdAt,
           paymentLabel: label,
         })}
