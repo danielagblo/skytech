@@ -90,7 +90,7 @@ const itemSchema = z.object({
 });
 const draftSchema = z.object({
   dealId: z.string().min(1, "Select the related deal."),
-  invoiceNumber: z.string().trim().min(1, "Enter the invoice number.").max(50),
+  invoiceNumber: z.string().trim().max(50),
   recipientName: z.string().max(255),
   recipientCompany: z.string().max(255),
   recipientEmail: z.union([
@@ -694,6 +694,10 @@ export const InvoiceWorkspace = ({
                         <Input
                           placeholder="Invoice number"
                           readOnly
+                          disabled
+                          tabIndex={-1}
+                          aria-readonly="true"
+                          className="disabled:opacity-100"
                           {...form.register("invoiceNumber")}
                         />
                         {form.formState.errors.invoiceNumber && (

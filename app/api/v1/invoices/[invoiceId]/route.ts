@@ -75,11 +75,10 @@ export async function PUT(
     }
 
     const balanceDue = Math.max(0, total - amountPaid);
-    const invoiceNumber = String(body.invoiceNumber ?? body.invoice_number ?? "").trim();
 
     await crmExecute(
       `UPDATE invoices SET
-        invoice_number = COALESCE(NULLIF(?, ''), invoice_number),
+        invoice_number = invoice_number,
         recipient_name = COALESCE(?, recipient_name),
         recipient_company = COALESCE(?, recipient_company),
         recipient_email = COALESCE(?, recipient_email),
@@ -98,7 +97,6 @@ export async function PUT(
         updated_at = NOW()
       WHERE id = ?`,
       [
-        invoiceNumber,
         body.recipientName ?? null,
         body.recipientCompany ?? null,
         body.recipientEmail ?? null,

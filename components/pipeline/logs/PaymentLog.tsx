@@ -167,7 +167,6 @@ export const PaymentLog = ({
       </div>
       <form onSubmit={submit} className="space-y-3 border-b pb-4">
         <h4 className="font-semibold">Record payment</h4>
-        <DealInvoiceId dealId={deal.id} />
         <div>
           <Label>Amount (GH¢)</Label>
           <div className="relative mt-1">
@@ -199,6 +198,7 @@ export const PaymentLog = ({
             “Invoice reception confirmed” only after the client definitely receives it.
           </p>
         )}
+        <DealInvoiceId dealId={deal.id} />
         <div>
           <Label>Transaction ID</Label>
           <Input placeholder="Enter the transaction ID" {...register("receipt")} />

@@ -125,7 +125,7 @@ export const ClientRetentionLog = ({
             queryClient.invalidateQueries({ queryKey: ["pipeline"] }),
             queryClient.invalidateQueries({ queryKey: ["deal-logs", deal.id] }),
           ]);
-          reset();
+          reset({ service: "DOMAIN", invoice: carriedInvoice });
         },
       },
     ),
@@ -192,7 +192,14 @@ export const ClientRetentionLog = ({
         <div className="grid grid-cols-2 gap-3">
           <div>
             <Label>Invoice number</Label>
-            <Input readOnly {...register("invoice")} />
+            <Input
+              readOnly
+              disabled
+              tabIndex={-1}
+              aria-readonly="true"
+              className="disabled:opacity-100"
+              {...register("invoice")}
+            />
           </div>
           <div>
             <Label>Receipt</Label>

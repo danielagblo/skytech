@@ -10,7 +10,14 @@ export function DealInvoiceId({ dealId }: { dealId: string }) {
   return (
     <div>
       <Label>Invoice number</Label>
-      <Input value={number} readOnly tabIndex={-1} aria-readonly="true" />
+      <Input
+        value={number}
+        readOnly
+        disabled
+        tabIndex={-1}
+        aria-readonly="true"
+        className="disabled:opacity-100"
+      />
     </div>
   );
 }

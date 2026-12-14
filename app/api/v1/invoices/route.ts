@@ -56,8 +56,16 @@ export async function POST(request: NextRequest) {
     const rawBody = await request.json().catch(() => ({}));
     const body = (camelize(rawBody) || {}) as any;
     const invoiceId = newId();
-    const invoiceNumber = String(body.invoiceNumber ?? rawBody.invoice_number ?? "").trim();
-    if (!invoiceNumber) return apiError("Enter the invoice number.", 400);
+    const dealIdForNumber = body.dealId ?? rawBody.deal_id ?? rawBody.dealId ?? null;
+    const compact = String(dealIdForNumber || invoiceId).replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase();
+    let invoiceNumber = `INV-${compact || Date.now().toString().slice(-6)}`;
+    const taken = await crmQuery<MysqlRow>(
+      "SELECT id FROM invoices WHERE invoice_number = ? LIMIT 1",
+      [invoiceNumber],
+    );
+    if (taken.length) {
+      invoiceNumber = `${invoiceNumber}-${String(dealIdForNumber || invoiceId).replace(/[^a-z0-9]/gi, "").slice(0, 4).toUpperCase()}`;
+    }
 
     const items = Array.isArray(body.items) ? body.items : [];
     let subtotal = 0;
