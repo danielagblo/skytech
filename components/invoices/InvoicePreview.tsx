@@ -5,8 +5,7 @@
  */
 
 import { formatCurrency } from "@/lib/utils";
-import { INVOICE_PAGE } from "@/lib/crm/invoice-template";
-import { FittedPage } from "@/components/documents/fitted-page";
+import { FittedPage, PREVIEW_PAGE_HEIGHT, PREVIEW_PAGE_WIDTH } from "@/components/documents/fitted-page";
 
 export interface InvoiceLineItem {
   description: string;
@@ -94,10 +93,10 @@ export default function InvoicePreview({
   return (
     <FittedPage>
       <article
-        className="flex flex-col bg-white text-neutral-900 shadow-sm"
+        className="flex flex-col overflow-hidden bg-white text-neutral-900 shadow-sm"
         style={{
-          width: 720,
-          minHeight: Math.round((720 * INVOICE_PAGE.height) / INVOICE_PAGE.width),
+          width: PREVIEW_PAGE_WIDTH,
+          height: PREVIEW_PAGE_HEIGHT,
           containerType: "inline-size",
           fontFamily: "Arial, Helvetica, sans-serif",
           fontSize: "1.35cqi",

@@ -3,6 +3,7 @@
 import { PDFDocument } from "pdf-lib";
 import { createRoot } from "react-dom/client";
 import type { ReactElement } from "react";
+import { PREVIEW_PAGE_HEIGHT, PREVIEW_PAGE_WIDTH } from "@/components/documents/fitted-page";
 
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
@@ -30,8 +31,8 @@ async function articleToPng(article: HTMLElement) {
     cacheBust: true,
     pixelRatio: 2,
     backgroundColor: "#ffffff",
-    width: article.offsetWidth,
-    height: article.offsetHeight,
+    width: PREVIEW_PAGE_WIDTH,
+    height: PREVIEW_PAGE_HEIGHT,
   });
 }
 
@@ -45,16 +46,7 @@ export async function pngDataUrlToPdfBlob(dataUrl: string) {
     bytes[index] = binary.charCodeAt(index);
   }
   const image = await pdf.embedPng(bytes);
-  const pageRatio = PAGE_W / PAGE_H;
-  const imageRatio = image.width / image.height;
-  const width = imageRatio > pageRatio ? PAGE_W : PAGE_H * imageRatio;
-  const height = imageRatio > pageRatio ? PAGE_W / imageRatio : PAGE_H;
-  page.drawImage(image, {
-    x: (PAGE_W - width) / 2,
-    y: (PAGE_H - height) / 2,
-    width,
-    height,
-  });
+  page.drawImage(image, { x: 0, y: 0, width: PAGE_W, height: PAGE_H });
   const saved = await pdf.save();
   const copy = new Uint8Array(saved.byteLength);
   copy.set(saved);
@@ -66,7 +58,7 @@ export async function captureReactPreview(element: ReactElement) {
   const host = document.createElement("div");
   host.setAttribute("aria-hidden", "true");
   host.style.cssText =
-    "position:fixed;left:0;top:0;width:794px;z-index:-1;pointer-events:none;opacity:0;background:#ffffff;";
+    `position:fixed;left:0;top:0;width:${PREVIEW_PAGE_WIDTH}px;height:${PREVIEW_PAGE_HEIGHT}px;z-index:-1;pointer-events:none;opacity:0;background:#ffffff;overflow:hidden;`;
   document.body.appendChild(host);
   const root = createRoot(host);
   try {

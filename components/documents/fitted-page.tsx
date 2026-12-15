@@ -1,6 +1,13 @@
 "use client";
 
 import { useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { INVOICE_PAGE } from "@/lib/crm/invoice-template";
+
+/** One shared page size for the on-screen preview and the PDF capture. */
+export const PREVIEW_PAGE_WIDTH = 720;
+export const PREVIEW_PAGE_HEIGHT = Math.round(
+  (PREVIEW_PAGE_WIDTH * INVOICE_PAGE.height) / INVOICE_PAGE.width,
+);
 
 /**
  * Shows a fixed-width page at its real size, then scales it down so the
@@ -18,12 +25,12 @@ export function FittedPage({ children }: { children: ReactNode }) {
     if (!frame || !page) return;
 
     const measure = () => {
-      const naturalWidth = page.offsetWidth || 720;
-      const naturalHeight = page.offsetHeight;
+      const naturalWidth = PREVIEW_PAGE_WIDTH;
+      const naturalHeight = PREVIEW_PAGE_HEIGHT;
       const availableWidth = frame.clientWidth;
-      const availableHeight = frame.clientHeight;
-      if (!naturalWidth || !naturalHeight || !availableWidth || !availableHeight) return;
-      const scale = Math.min(1, availableWidth / naturalWidth, availableHeight / naturalHeight);
+      const availableHeight = Math.min(frame.clientHeight || window.innerHeight, window.innerHeight * 0.78);
+      if (!availableWidth || !availableHeight) return;
+      const scale = Math.min(availableWidth / naturalWidth, availableHeight / naturalHeight, 1);
       setFit({
         scale,
         width: Math.round(naturalWidth * scale),
