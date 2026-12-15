@@ -205,11 +205,16 @@ export async function initCrmSchema() {
       retention_invoice VARCHAR(100),
       retention_receipt VARCHAR(100),
       auto_review_score INT,
+      offer_id VARCHAR(40),
       body TEXT,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
       updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
     );
   `);
+
+  try {
+    await pool.query("ALTER TABLE deal_logs ADD COLUMN offer_id VARCHAR(40)");
+  } catch {}
 
   await pool.query(`
     CREATE TABLE IF NOT EXISTS deal_log_comments (

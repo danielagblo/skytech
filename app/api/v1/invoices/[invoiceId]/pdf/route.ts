@@ -60,7 +60,7 @@ export async function GET(
       })),
       totals: [
         { label: "Sub Total:", value: pdfMoney(subtotal) },
-        ...(discount > 0 ? [{ label: "Discount:", value: `- ${pdfMoney(discount)}` }] : []),
+        ...(discount > 0 ? [{ label: "Discounted by:", value: `- ${pdfMoney(discount)}` }] : []),
         { label: "Tax:", value: `${taxRate.toFixed(2)}%` },
         ...(paid > 0
           ? [

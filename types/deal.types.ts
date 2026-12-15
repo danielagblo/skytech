@@ -104,7 +104,7 @@ export type CreateDealLogRequest = Partial<
     DealLog,
     "id" | "dealId" | "createdById" | "createdAt" | "autoReviewScore"
   >
-> & { logType: LogType };
+> & { logType: LogType; offerId?: string };
 
 export interface Comment {
   id: string;

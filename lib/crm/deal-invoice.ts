@@ -1,9 +1,33 @@
 import { createdOn, formatCalendarDay, validFor14Days } from "@/lib/crm/invoice-dates";
-import { websiteOfferFromText, websiteOfferFromValue } from "@/lib/crm/website-offers";
+import {
+  websiteOfferById,
+  websiteOfferFromText,
+  websiteOfferFromValue,
+  type WebsiteOffer,
+} from "@/lib/crm/website-offers";
 import { invoiceWasDeleted } from "@/lib/crm/document-deletions";
 import { crmExecute, crmQuery, newId, type MysqlRow } from "@/lib/crm/db";
 
 const SETTLEMENT_STAGES = new Set(["SETTLEMENT", "PAYMENT", "CLIENT_RETENTION"]);
+
+function money(value: number) {
+  return Math.round(value * 100) / 100;
+}
+
+function pricedFromOffer(offer: WebsiteOffer, agreed: number) {
+  const subtotal = money(offer.total);
+  const discount = agreed + 0.009 < subtotal ? money(subtotal - agreed) : 0;
+  return {
+    lines: offer.items.map((item) => ({
+      description: item.description,
+      quantity: 1,
+      unitPrice: item.unitPrice,
+    })),
+    subtotal,
+    discount,
+    total: money(subtotal - discount),
+  };
+}
 
 function invoiceCode(dealId: string) {
   const compact = dealId.replace(/[^a-z0-9]/gi, "").slice(-6).toUpperCase();
@@ -50,6 +74,7 @@ export async function ensureSettlementInvoice(input: {
   companyId?: string | null;
   userId: string;
   agreedAmount?: number;
+  offerId?: string;
   requireSettlementStage?: boolean;
 }) {
   const deals = await crmQuery<MysqlRow>(
@@ -69,7 +94,8 @@ export async function ensureSettlementInvoice(input: {
     "SELECT * FROM invoices WHERE deal_id = ? ORDER BY created_at ASC LIMIT 1",
     [input.dealId],
   );
-  if (existing[0]?.invoice_number) {
+  const selectedOffer = input.offerId ? websiteOfferById(input.offerId) : null;
+  if (existing[0]?.invoice_number && !selectedOffer) {
     const current = String(existing[0].invoice_number);
     await carryInvoiceNumber(input.dealId, current);
     return current;
@@ -83,18 +109,23 @@ export async function ensureSettlementInvoice(input: {
     [lead?.first_name, lead?.last_name].filter(Boolean).join(" ").trim() ||
     String(lead?.company_name || deal.title || "Client");
   const offer =
+    selectedOffer ??
     websiteOfferFromText(
       `${deal.title || ""} ${lead?.service || ""} ${lead?.description || ""}`,
-    ) ?? websiteOfferFromValue(amount);
-  const lines =
-    offer && Math.abs(offer.total - amount) < 1
-      ? offer.items.map((item) => ({
-          description: item.description,
-          quantity: 1,
-          unitPrice: item.unitPrice,
-        }))
-      : [{ description: String(deal.title || "Service"), quantity: 1, unitPrice: amount }];
-  const subtotal = lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0);
+    ) ??
+    websiteOfferFromValue(amount);
+  const priced = offer
+    ? pricedFromOffer(offer, amount)
+    : {
+        lines: [{ description: String(deal.title || "Service"), quantity: 1, unitPrice: amount }],
+        subtotal: money(amount),
+        discount: 0,
+        total: money(amount),
+      };
+  const lines = priced.lines;
+  const subtotal = priced.subtotal;
+  const discount = priced.discount;
+  const total = priced.total;
   const invoiceId = existing[0]?.id ? String(existing[0].id) : newId();
   let invoiceNumber = invoiceCode(input.dealId);
   const taken = await crmQuery<MysqlRow>(
@@ -114,7 +145,7 @@ export async function ensureSettlementInvoice(input: {
         recipient_name, recipient_company, recipient_email, recipient_address,
         issue_date, due_date, currency, subtotal, tax_rate, tax_amount, discount_amount,
         total, amount_paid, balance_due, terms
-      ) VALUES (?, ?, ?, ?, ?, 'DRAFT', ?, ?, ?, ?, ?, ?, 'GHS', ?, 0, 0, 0, ?, 0, ?, ?)`,
+      ) VALUES (?, ?, ?, ?, ?, 'DRAFT', ?, ?, ?, ?, ?, ?, 'GHS', ?, 0, 0, ?, ?, 0, ?, ?)`,
       [
         invoiceId,
         input.companyId || deal.company_id || null,
@@ -128,8 +159,9 @@ export async function ensureSettlementInvoice(input: {
         issueDate,
         dueDate,
         subtotal,
-        subtotal,
-        subtotal,
+        discount,
+        total,
+        total,
         "Payment is due within 14 days. 50% is to be paid upfront.",
       ],
     );
@@ -147,9 +179,39 @@ export async function ensureSettlementInvoice(input: {
   } else {
     const created = createdOn(existing[0].created_at);
     await crmExecute(
-      "UPDATE invoices SET invoice_number = ?, issue_date = ?, due_date = ?, updated_at = NOW() WHERE id = ?",
-      [invoiceNumber, formatCalendarDay(created), formatCalendarDay(validFor14Days(created)), invoiceId],
+      `UPDATE invoices SET
+        invoice_number = COALESCE(NULLIF(invoice_number, ''), ?),
+        issue_date = COALESCE(issue_date, ?),
+        due_date = COALESCE(due_date, ?),
+        subtotal = ?,
+        discount_amount = ?,
+        total = ?,
+        balance_due = GREATEST(0, ? - amount_paid),
+        updated_at = NOW()
+      WHERE id = ?`,
+      [
+        invoiceNumber,
+        formatCalendarDay(created),
+        formatCalendarDay(validFor14Days(created)),
+        subtotal,
+        discount,
+        total,
+        total,
+        invoiceId,
+      ],
     );
+    await crmExecute("DELETE FROM invoice_items WHERE invoice_id = ?", [invoiceId]);
+    for (let index = 0; index < lines.length; index += 1) {
+      const line = lines[index];
+      await insertInvoiceItem(
+        input.companyId || deal.company_id || null,
+        invoiceId,
+        line.description,
+        line.quantity,
+        line.unitPrice,
+        index,
+      );
+    }
   }
 
   await carryInvoiceNumber(input.dealId, invoiceNumber);

@@ -4,6 +4,7 @@ import { crmExecute, crmQuery, initCrmSchema, MysqlRow, newId } from "@/lib/crm/
 import { formatDealLog, parseCurrencyAmount } from "@/lib/crm/formatters";
 import { camelize } from "@/lib/case-conversion";
 import { ensureSettlementInvoice } from "@/lib/crm/deal-invoice";
+import { websiteOfferById } from "@/lib/crm/website-offers";
 import { recordPaymentReceipt } from "@/lib/crm/payment-receipt";
 
 export async function GET(
@@ -87,8 +88,8 @@ export async function POST(
         settlement_value, settlement_follow_up, special_conditions,
         amount_paid, payment_mode, invoice_number, receipt_number,
         invoice_issued, service_type, expiry_date,
-        retention_amount, retention_invoice, retention_receipt, body
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        retention_amount, retention_invoice, retention_receipt, offer_id, body
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [
         logId,
         user.companyId || null,
@@ -111,6 +112,7 @@ export async function POST(
         retentionAmt,
         body.retentionInvoice || rawBody.retention_invoice || null,
         body.retentionReceipt || rawBody.retention_receipt || null,
+        websiteOfferById(String(body.offerId || rawBody.offer_id || ""))?.id || null,
         body.body || rawBody.body || null,
       ]
     );
@@ -131,6 +133,7 @@ export async function POST(
         companyId: user.companyId,
         userId: user.id,
         agreedAmount: settlementVal,
+        offerId: websiteOfferById(String(body.offerId || rawBody.offer_id || ""))?.id,
       });
       if (invoiceNumber) {
         await crmExecute(

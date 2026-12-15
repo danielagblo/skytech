@@ -188,7 +188,7 @@ export default function InvoicePreview({
             </div>
             {discount > 0 ? (
               <div className="flex justify-between py-[0.25cqi]">
-                <span>Discount:</span>
+                <span>Discounted by:</span>
                 <span>- {formatCurrency(discount)}</span>
               </div>
             ) : null}
