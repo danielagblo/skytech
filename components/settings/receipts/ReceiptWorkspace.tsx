@@ -228,7 +228,7 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
         </section>
       </div>
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <DialogContent className="flex max-h-[90dvh] w-full max-w-[95vw] flex-col overflow-hidden overflow-y-hidden lg:max-w-[70vw]">
+        <DialogContent className="w-full max-w-[95vw] overflow-hidden overflow-y-hidden sm:max-w-[34rem]">
           <DialogHeader>
             <DialogTitle>Receipt preview</DialogTitle>
             <DialogDescription>
@@ -237,7 +237,7 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
                 : "Select a receipt to preview it."}
             </DialogDescription>
           </DialogHeader>
-          <div className="min-h-0 flex-1 overflow-hidden rounded-xl border">
+          <div className="overflow-hidden rounded-xl border">
             <ReceiptPreview data={preview} />
           </div>
           <DialogFooter>

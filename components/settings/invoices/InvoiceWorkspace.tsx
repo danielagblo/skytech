@@ -1106,7 +1106,7 @@ export const InvoiceWorkspace = ({
       </section>
 
       <Dialog open={receiptPreviewOpen} onOpenChange={setReceiptPreviewOpen}>
-        <DialogContent className="flex max-h-[90dvh] w-full max-w-[95vw] flex-col overflow-hidden overflow-y-hidden lg:max-w-[70vw]">
+        <DialogContent className="w-full max-w-[95vw] overflow-hidden overflow-y-hidden sm:max-w-[34rem]">
           <DialogHeader>
             <DialogTitle>Receipt preview</DialogTitle>
             <DialogDescription>
@@ -1115,7 +1115,7 @@ export const InvoiceWorkspace = ({
                 : "Select a receipt under an invoice."}
             </DialogDescription>
           </DialogHeader>
-          <div className="min-h-0 flex-1 overflow-hidden rounded-xl border">
+          <div className="overflow-hidden rounded-xl border">
             {receiptPreviewData ? <ReceiptPreview data={receiptPreviewData} /> : null}
           </div>
           <DialogFooter>
@@ -1127,14 +1127,14 @@ export const InvoiceWorkspace = ({
       </Dialog>
 
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <DialogContent className="flex max-h-[90dvh] w-full max-w-[95vw] flex-col overflow-hidden overflow-y-hidden lg:max-w-[70vw]">
+        <DialogContent className="w-full max-w-[95vw] overflow-hidden overflow-y-hidden sm:max-w-[34rem]">
           <DialogHeader>
             <DialogTitle>Invoice preview</DialogTitle>
             <DialogDescription>
               Live preview of the current draft following the invoice template.
             </DialogDescription>
           </DialogHeader>
-          <div className="min-h-0 flex-1 overflow-hidden rounded-xl border">
+          <div className="overflow-hidden rounded-xl border">
             <InvoicePreview data={previewData} />
           </div>
           <DialogFooter>
