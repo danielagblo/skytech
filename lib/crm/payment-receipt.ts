@@ -1,8 +1,5 @@
 import { format } from "date-fns";
-import {
-  websiteOfferFromText,
-  websiteOfferFromValue,
-} from "@/lib/crm/website-offers";
+import { invoiceOfferFromContext } from "@/lib/crm/invoice-offers";
 import {
   ensureDocumentDeletions,
   receiptWasDeleted,
@@ -156,15 +153,17 @@ function receiptItems(
   amount: number,
   paymentLabel: string,
 ): StoredReceiptItem[] {
-  const offer =
-    websiteOfferFromText(
-      `${deal?.title || ""} ${lead?.service || ""} ${lead?.description || ""}`,
-    ) ?? websiteOfferFromValue(Number(deal?.contract_value || 0));
+  const offer = invoiceOfferFromContext(
+    `${deal?.title || ""} ${lead?.service || ""} ${lead?.description || ""}`,
+    Number(deal?.contract_value || 0),
+  );
   const paid = Number(amount) || 0;
   if (offer && Math.abs(offer.total - paid) < 1) {
     return offer.items.map((item) => ({
       service: item.description,
-      description: offer.name,
+      description: [offer.name, "subLines" in item ? item.subLines?.join(" · ") : ""]
+        .filter(Boolean)
+        .join(" · "),
       qty: 1,
       cost: item.unitPrice,
     }));

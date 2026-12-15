@@ -7,7 +7,7 @@ import type { Deal, DealLog } from "@/types/deal.types";
 import type { User } from "@/types/user.types";
 import { useAddDealLog } from "@/hooks/useDeals";
 import { formatCurrency } from "@/lib/utils";
-import { WEBSITE_OFFERS, websiteOfferById } from "@/lib/crm/website-offers";
+import { INVOICE_OFFERS, invoiceOfferById } from "@/lib/crm/invoice-offers";
 import { LogFeed } from "../LogFeed";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -60,7 +60,7 @@ export const SettlementLog = ({
   });
   const offerId = useWatch({ control, name: "offerId" });
   const agreedValue = useWatch({ control, name: "value" });
-  const selectedOffer = websiteOfferById(offerId || "");
+  const selectedOffer = invoiceOfferById(offerId || "");
   const agreedAmount = (() => {
     if (typeof agreedValue === "number") return agreedValue;
     const parsed = parseFloat(String(agreedValue ?? "").replace(/[^0-9.-]/g, ""));
@@ -121,7 +121,7 @@ export const SettlementLog = ({
               <SelectValue placeholder="Select an offer" />
             </SelectTrigger>
             <SelectContent>
-              {WEBSITE_OFFERS.map((offer) => (
+              {INVOICE_OFFERS.map((offer) => (
                 <SelectItem key={offer.id} value={offer.id}>
                   {offer.name} · {formatCurrency(offer.total)}
                 </SelectItem>

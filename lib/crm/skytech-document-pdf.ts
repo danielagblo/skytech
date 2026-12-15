@@ -12,6 +12,7 @@ const PAGE_H = 841.89;
 export interface SkytechPdfLine {
   description: string;
   detail?: string;
+  details?: string[];
   price: number;
   qty: number;
 }
@@ -172,7 +173,12 @@ export async function buildSkytechDocumentPdf(data: SkytechPdfDocument) {
   const rows = data.items.length ? data.items : [{ description: "Service", price: 0, qty: 1 }];
   rows.slice(0, 6).forEach((item, index) => {
     const main = wrap(item.description || "Service", font, tableFont, cols[1] - 12);
-    const extra = item.detail ? wrap(item.detail, font, tableFont - 1, cols[1] - 18) : [];
+    const listed = (item.details ?? []).map((line) => line.trim()).filter(Boolean);
+    const extra = listed.length
+      ? listed.flatMap((line) => wrap(`- ${line}`, font, tableFont - 1, cols[1] - 18))
+      : item.detail
+        ? wrap(item.detail, font, tableFont - 1, cols[1] - 18)
+        : [];
     const rowH = Math.max(headerH, (main.length + extra.length) * (tableFont + 3) + 12);
     page.drawRectangle({
       x: tableX,

@@ -3,6 +3,7 @@ import path from "path";
 import { NextRequest } from "next/server";
 import { getAuthUser, apiError } from "@/lib/crm/auth";
 import { crmQuery, initCrmSchema, MysqlRow } from "@/lib/crm/db";
+import { readSubLines } from "@/lib/crm/formatters";
 import { buildSkytechDocumentPdf, pdfMoney } from "@/lib/crm/skytech-document-pdf";
 import { format } from "date-fns";
 import { createdOn, validFor14Days } from "@/lib/crm/invoice-dates";
@@ -55,6 +56,7 @@ export async function GET(
       ],
       items: items.map((item) => ({
         description: String(item.description || "Item"),
+        details: readSubLines(item.sub_lines),
         price: Number(item.unit_price || 0),
         qty: Number(item.quantity || 0),
       })),

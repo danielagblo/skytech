@@ -101,6 +101,16 @@ function isVirtualTourPackage(pkg: PricingPackage): boolean {
   return /virtual[\s_-]*tour/.test(hay);
 }
 
+const SEO_PERIODS = ["/ 1 month", "/ 2 months", "/ 4 months"];
+
+function seoPeriod(pkg: PricingPackage, index: number) {
+  const key = `${pkg.id || ""} ${pkg.name || ""}`.toLowerCase();
+  if (key.includes("platinum")) return SEO_PERIODS[2];
+  if (key.includes("gold")) return SEO_PERIODS[1];
+  if (key.includes("silver")) return SEO_PERIODS[0];
+  return SEO_PERIODS[index];
+}
+
 function packageToOffer(
   pkg: PricingPackage,
   index: number,
@@ -112,7 +122,7 @@ function packageToOffer(
     id: pkg.id || fallback?.id || slugify(pkg.name || pkg.tier || `offer-${index}`, `offer-${index}`),
     name: pkg.name || fallback?.name || `Offer ${index + 1}`,
     total: parseMoney(pkg.price),
-    period: formatInterval(pkg.interval),
+    period: menuId === "seo" ? seoPeriod(pkg, index) : formatInterval(pkg.interval),
     renewal: parseMoney(pkg.renewal) ?? undefined,
     featured: Boolean(pkg.featured),
     eyebrow: pkg.tier || menuLabel,

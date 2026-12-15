@@ -1,5 +1,6 @@
 export const LEAD_SERVICES = [
   "Website + SEO",
+  "SEO",
   "Virtual tour website",
   "Customers management software (CRM)",
   "Mobile App",

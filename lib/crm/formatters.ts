@@ -175,6 +175,17 @@ export function formatComment(row: MysqlRow): Comment {
   };
 }
 
+export function readSubLines(value: unknown): string[] {
+  if (Array.isArray(value)) return value.map((line) => String(line).trim()).filter(Boolean);
+  if (typeof value !== "string" || !value.trim()) return [];
+  try {
+    const parsed = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.map((line) => String(line).trim()).filter(Boolean) : [];
+  } catch {
+    return [];
+  }
+}
+
 export function formatInvoice(row: MysqlRow, items: MysqlRow[] = [], payments: MysqlRow[] = []): Invoice {
   return {
     id: String(row.id),
@@ -207,7 +218,8 @@ export function formatInvoice(row: MysqlRow, items: MysqlRow[] = [], payments: M
       description: it.description || "",
       quantity: Number(it.quantity || 1),
       unitPrice: Number(it.unit_price || 0),
-      lineTotal: Number(it.amount || 0),
+      lineTotal: Number(it.amount || it.total || 0),
+      subLines: readSubLines(it.sub_lines),
     })),
     payments: payments.map((p) => ({
       id: String(p.id),

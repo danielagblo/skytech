@@ -65,11 +65,24 @@ export async function PUT(
         const itemId = newId();
         const qty = Number(it.quantity) || 1;
         const price = Number(it.unitPrice) || 0;
-        await crmExecute(
-          `INSERT INTO invoice_items (id, company_id, invoice_id, description, quantity, unit_price, amount, position)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-          [itemId, user.companyId || null, invoiceId, it.description || "", qty, price, qty * price, i]
+        const details = JSON.stringify(
+          (Array.isArray(it.subLines) ? it.subLines : [])
+            .map((line: unknown) => String(line).trim())
+            .filter(Boolean),
         );
+        try {
+          await crmExecute(
+            `INSERT INTO invoice_items (id, company_id, invoice_id, description, quantity, unit_price, amount, position, sub_lines)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            [itemId, user.companyId || null, invoiceId, it.description || "", qty, price, qty * price, i, details],
+          );
+        } catch {
+          await crmExecute(
+            `INSERT INTO invoice_items (id, company_id, invoice_id, description, quantity, unit_price, amount, position)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+            [itemId, user.companyId || null, invoiceId, it.description || "", qty, price, qty * price, i],
+          );
+        }
       }
     } else if (body.taxRate !== undefined || body.discountAmount !== undefined) {
       taxAmount = (subtotal * taxRate) / 100;

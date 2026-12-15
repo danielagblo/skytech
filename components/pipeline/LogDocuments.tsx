@@ -13,11 +13,7 @@ import { useDeal } from "@/hooks/useDeals";
 import { useInvoices } from "@/hooks/useInvoices";
 import { useLead } from "@/hooks/useLeads";
 import { formatDate } from "@/lib/utils";
-import {
-  websiteOfferById,
-  websiteOfferFromText,
-  websiteOfferFromValue,
-} from "@/lib/crm/website-offers";
+import { invoiceOfferById, invoiceOfferFromContext } from "@/lib/crm/invoice-offers";
 import api from "@/lib/axios";
 import InvoicePreview, { type InvoiceData } from "@/components/invoices/InvoicePreview";
 import { downloadInvoicePDF, openInvoicePdf } from "@/components/invoices/InvoicePDF";
@@ -163,9 +159,11 @@ function clientName(deal: Deal | undefined, lead: Lead | undefined) {
 function invoiceFromLog(deal: Deal | undefined, lead: Lead | undefined, log: DealLog): InvoiceData {
   const agreed = Number(log.settlementValue || deal?.contractValue || 0);
   const offer =
-    websiteOfferById(String(log.offerId || "")) ??
-    websiteOfferFromText(`${deal?.title || ""} ${lead?.service || ""} ${lead?.description || ""}`) ??
-    websiteOfferFromValue(agreed);
+    invoiceOfferById(String(log.offerId || "")) ??
+    invoiceOfferFromContext(
+      `${deal?.title || ""} ${lead?.service || ""} ${lead?.description || ""}`,
+      agreed,
+    );
   const subtotal = offer ? offer.total : agreed;
   const discount = offer && agreed > 0 && agreed + 0.009 < offer.total ? money(offer.total - agreed) : 0;
   const created = log.createdAt || new Date().toISOString();
@@ -182,7 +180,12 @@ function invoiceFromLog(deal: Deal | undefined, lead: Lead | undefined, log: Dea
     date: prettyDay(created),
     dueDate: prettyDay(addDays(new Date(created), 14).toISOString()),
     items: offer
-      ? offer.items.map((item) => ({ description: item.description, rate: item.unitPrice, qty: 1 }))
+      ? offer.items.map((item) => ({
+          description: item.description,
+          rate: item.unitPrice,
+          qty: 1,
+          subLines: "subLines" in item ? item.subLines : undefined,
+        }))
       : [{ description: deal?.title || "Service", rate: agreed, qty: 1 }],
     taxRatePercent: 0,
     discountAmount: discount,

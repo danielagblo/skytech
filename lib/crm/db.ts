@@ -361,6 +361,10 @@ export async function initCrmSchema() {
     );
   `);
 
+  try {
+    await pool.query("ALTER TABLE invoice_items ADD COLUMN sub_lines TEXT");
+  } catch {}
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS invoice_payments (
       id VARCHAR(36) PRIMARY KEY,

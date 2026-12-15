@@ -136,11 +136,24 @@ export async function POST(request: NextRequest) {
       const unitPrice = Number(it.unitPrice ?? it.unit_price) || 0;
       const quantity = Number(it.quantity) || 1;
       const itemTotal = unitPrice * quantity;
-      await crmExecute(
-        `INSERT INTO invoice_items (id, invoice_id, description, quantity, unit_price, total)
-         VALUES (?, ?, ?, ?, ?, ?)`,
-        [newId(), invoiceId, it.description || "Service", quantity, unitPrice, itemTotal]
+      const details = JSON.stringify(
+        (Array.isArray(it.subLines) ? it.subLines : [])
+          .map((line: unknown) => String(line).trim())
+          .filter(Boolean),
       );
+      try {
+        await crmExecute(
+          `INSERT INTO invoice_items (id, invoice_id, description, quantity, unit_price, total, sub_lines)
+           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          [newId(), invoiceId, it.description || "Service", quantity, unitPrice, itemTotal, details],
+        );
+      } catch {
+        await crmExecute(
+          `INSERT INTO invoice_items (id, invoice_id, description, quantity, unit_price, total)
+           VALUES (?, ?, ?, ?, ?, ?)`,
+          [newId(), invoiceId, it.description || "Service", quantity, unitPrice, itemTotal],
+        );
+      }
     }
 
     const created = await crmQuery<MysqlRow>("SELECT * FROM invoices WHERE id = ?", [invoiceId]);

@@ -82,12 +82,11 @@ import {
   openInvoicePdf,
 } from "@/components/invoices/InvoicePDF";
 import {
-  detectWebsiteOffer,
-  websiteOfferById,
-  websiteOfferFromText,
-  websiteOfferFromValue,
-  WEBSITE_OFFERS,
-} from "@/lib/crm/website-offers";
+  detectInvoiceOffer,
+  INVOICE_OFFERS,
+  invoiceOfferById,
+  invoiceOfferFromContext,
+} from "@/lib/crm/invoice-offers";
 
 const itemSchema = z.object({
   description: z.string().trim().min(2, "Describe this line item.").max(500),
@@ -419,7 +418,7 @@ export const InvoiceWorkspace = ({
       return;
     }
     form.reset(toDraftValues(invoice));
-    setOfferId(detectWebsiteOffer(invoice.items)?.id ?? "");
+    setOfferId(detectInvoiceOffer(invoice.items)?.id ?? "");
   }, [form, invoice]);
 
   useEffect(() => {
@@ -458,10 +457,10 @@ export const InvoiceWorkspace = ({
     const descriptionTouched =
       Boolean(first?.description) && first?.description !== "Service";
     if (contractTouched || descriptionTouched) return;
-    const matched =
-      websiteOfferFromText(
-        `${selectedDeal.data?.title ?? ""} ${relatedLead.service ?? ""}`,
-      ) ?? websiteOfferFromValue(selectedDeal.data?.contractValue ?? 0);
+    const matched = invoiceOfferFromContext(
+      `${selectedDeal.data?.title ?? ""} ${relatedLead.service ?? ""}`,
+      selectedDeal.data?.contractValue ?? 0,
+    );
     if (matched) {
       setOfferId(matched.id);
       items.replace(
@@ -469,7 +468,7 @@ export const InvoiceWorkspace = ({
           description: item.description,
           quantity: 1,
           unitPrice: item.unitPrice,
-          subLines: [] as string[],
+          subLines: "subLines" in item ? item.subLines ?? [] : [],
         })),
       );
       return;
@@ -504,7 +503,7 @@ export const InvoiceWorkspace = ({
   };
 
   const applyOffer = (id: string) => {
-    const offer = websiteOfferById(id);
+    const offer = invoiceOfferById(id);
     if (!offer) return;
     setOfferId(offer.id);
     items.replace(
@@ -512,7 +511,7 @@ export const InvoiceWorkspace = ({
         description: item.description,
         quantity: 1,
         unitPrice: item.unitPrice,
-        subLines: [] as string[],
+        subLines: "subLines" in item ? item.subLines ?? [] : [],
       })),
     );
   };
@@ -802,7 +801,7 @@ export const InvoiceWorkspace = ({
               </div>
 
               <div className="max-w-md">
-                <Label>Website offer</Label>
+                <Label>Offer</Label>
                 <Select
                   value={offerId || undefined}
                   onValueChange={applyOffer}
@@ -811,7 +810,7 @@ export const InvoiceWorkspace = ({
                     <SelectValue placeholder="Select an offer" />
                   </SelectTrigger>
                   <SelectContent>
-                    {WEBSITE_OFFERS.map((offer) => (
+                    {INVOICE_OFFERS.map((offer) => (
                       <SelectItem key={offer.id} value={offer.id}>
                         {offer.name} · {offer.total.toLocaleString("en-GH")}
                       </SelectItem>
@@ -819,8 +818,8 @@ export const InvoiceWorkspace = ({
                   </SelectContent>
                 </Select>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Choosing an offer fills Software, Hosting, Domain, SEO/Blog,
-                  and Maintenance on the invoice.
+                  A website offer fills Software, Hosting, Domain, SEO/Blog, and
+                  Maintenance. An SEO offer fills the optimisation line.
                 </p>
               </div>
 

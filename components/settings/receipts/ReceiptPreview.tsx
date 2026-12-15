@@ -3,10 +3,7 @@
 import { format } from "date-fns";
 import { formatCurrency } from "@/lib/utils";
 import { FittedPage, PREVIEW_PAGE_HEIGHT, PREVIEW_PAGE_WIDTH } from "@/components/documents/fitted-page";
-import {
-  websiteOfferFromText,
-  websiteOfferFromValue,
-} from "@/lib/crm/website-offers";
+import { invoiceOfferFromContext } from "@/lib/crm/invoice-offers";
 import type { Deal } from "@/types/deal.types";
 import type { Lead } from "@/types/lead.types";
 
@@ -47,10 +44,9 @@ const ISSUER = {
 };
 
 export function offerForDeal(deal: Deal, lead?: Lead | null) {
-  return (
-    websiteOfferFromText(
-      `${deal.title} ${lead?.service ?? ""} ${lead?.description ?? ""}`,
-    ) ?? websiteOfferFromValue(deal.contractValue)
+  return invoiceOfferFromContext(
+    `${deal.title} ${lead?.service ?? ""} ${lead?.description ?? ""}`,
+    deal.contractValue,
   );
 }
 
@@ -70,7 +66,9 @@ export function buildPaymentReceipt(input: {
   const items = fullOffer
     ? offer.items.map((item) => ({
         service: item.description,
-        description: offer.name,
+        description: [offer.name, "subLines" in item ? item.subLines?.join(" · ") : ""]
+          .filter(Boolean)
+          .join(" · "),
         qty: 1,
         cost: item.unitPrice,
       }))

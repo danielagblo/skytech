@@ -140,7 +140,7 @@ export const serviceDetails: ServiceDetail[] = [
       },
       {
         title: "It keeps going after launch",
-        body: "What people search for keeps moving. A single setup week does not keep you found. The work is billed each month. The prices are on the offers below.",
+        body: "What people search for keeps moving. A single setup week does not keep you found. Silver runs for 1 month, Gold for 2 months, and Platinum for 4 months. The prices are on the offers below.",
       },
     ],
     faqs: [
@@ -172,7 +172,7 @@ export const serviceDetails: ServiceDetail[] = [
       {
         question: "How much does SEO cost?",
         answer:
-          "The plans are on the offers above. Search is billed each month, after the site is live.",
+          "The plans are on the offers above. Silver is 1 month, Gold is 2 months, and Platinum is 4 months, after the site is live.",
       },
     ],
     menuId: "seo",
@@ -185,7 +185,7 @@ export const serviceDetails: ServiceDetail[] = [
       serviceType: "Search engine optimization",
       description:
         "Get more organic traffic and leads with proven SEO services in Ghana. Skytech Ghana helps businesses in Accra rank #1 on Google with local and technical SEO.",
-      offer: { price: "3500", description: "Most SEO plans, per month" },
+      offer: { price: "3500", description: "Most SEO plans, for 2 months" },
     },
   },
   {

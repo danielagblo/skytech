@@ -1,10 +1,5 @@
 import { createdOn, formatCalendarDay, validFor14Days } from "@/lib/crm/invoice-dates";
-import {
-  websiteOfferById,
-  websiteOfferFromText,
-  websiteOfferFromValue,
-  type WebsiteOffer,
-} from "@/lib/crm/website-offers";
+import { invoiceOfferById, invoiceOfferFromContext, type InvoiceOffer } from "@/lib/crm/invoice-offers";
 import { invoiceWasDeleted } from "@/lib/crm/document-deletions";
 import { crmExecute, crmQuery, newId, type MysqlRow } from "@/lib/crm/db";
 
@@ -14,7 +9,11 @@ function money(value: number) {
   return Math.round(value * 100) / 100;
 }
 
-function pricedFromOffer(offer: WebsiteOffer, agreed: number) {
+function lineDetails(item: InvoiceOffer["items"][number]) {
+  return "subLines" in item && Array.isArray(item.subLines) ? item.subLines.filter(Boolean) : [];
+}
+
+function pricedFromOffer(offer: InvoiceOffer, agreed: number) {
   const subtotal = money(offer.total);
   const discount = agreed + 0.009 < subtotal ? money(subtotal - agreed) : 0;
   return {
@@ -22,6 +21,7 @@ function pricedFromOffer(offer: WebsiteOffer, agreed: number) {
       description: item.description,
       quantity: 1,
       unitPrice: item.unitPrice,
+      subLines: lineDetails(item),
     })),
     subtotal,
     discount,
@@ -41,21 +41,31 @@ async function insertInvoiceItem(
   quantity: number,
   unitPrice: number,
   position: number,
+  subLines: string[] = [],
 ) {
   const itemId = newId();
   const amount = unitPrice * quantity;
+  const details = JSON.stringify(subLines.filter(Boolean));
   try {
     await crmExecute(
-      `INSERT INTO invoice_items (id, company_id, invoice_id, description, quantity, unit_price, amount, position)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [itemId, companyId, invoiceId, description, quantity, unitPrice, amount, position],
+      `INSERT INTO invoice_items (id, company_id, invoice_id, description, quantity, unit_price, amount, position, sub_lines)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [itemId, companyId, invoiceId, description, quantity, unitPrice, amount, position, details],
     );
   } catch {
-    await crmExecute(
-      `INSERT INTO invoice_items (id, invoice_id, description, quantity, unit_price, total)
-       VALUES (?, ?, ?, ?, ?, ?)`,
-      [itemId, invoiceId, description, quantity, unitPrice, amount],
-    );
+    try {
+      await crmExecute(
+        `INSERT INTO invoice_items (id, company_id, invoice_id, description, quantity, unit_price, amount, position)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+        [itemId, companyId, invoiceId, description, quantity, unitPrice, amount, position],
+      );
+    } catch {
+      await crmExecute(
+        `INSERT INTO invoice_items (id, invoice_id, description, quantity, unit_price, total)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+        [itemId, invoiceId, description, quantity, unitPrice, amount],
+      );
+    }
   }
 }
 
@@ -94,7 +104,7 @@ export async function ensureSettlementInvoice(input: {
     "SELECT * FROM invoices WHERE deal_id = ? ORDER BY created_at ASC LIMIT 1",
     [input.dealId],
   );
-  const selectedOffer = input.offerId ? websiteOfferById(input.offerId) : null;
+  const selectedOffer = input.offerId ? invoiceOfferById(input.offerId) : null;
   if (existing[0]?.invoice_number && !selectedOffer) {
     const current = String(existing[0].invoice_number);
     await carryInvoiceNumber(input.dealId, current);
@@ -110,14 +120,14 @@ export async function ensureSettlementInvoice(input: {
     String(lead?.company_name || deal.title || "Client");
   const offer =
     selectedOffer ??
-    websiteOfferFromText(
+    invoiceOfferFromContext(
       `${deal.title || ""} ${lead?.service || ""} ${lead?.description || ""}`,
-    ) ??
-    websiteOfferFromValue(amount);
+      amount,
+    );
   const priced = offer
     ? pricedFromOffer(offer, amount)
     : {
-        lines: [{ description: String(deal.title || "Service"), quantity: 1, unitPrice: amount }],
+        lines: [{ description: String(deal.title || "Service"), quantity: 1, unitPrice: amount, subLines: [] as string[] }],
         subtotal: money(amount),
         discount: 0,
         total: money(amount),
@@ -174,6 +184,7 @@ export async function ensureSettlementInvoice(input: {
         line.quantity,
         line.unitPrice,
         index,
+        line.subLines,
       );
     }
   } else {
@@ -210,6 +221,7 @@ export async function ensureSettlementInvoice(input: {
         line.quantity,
         line.unitPrice,
         index,
+        line.subLines,
       );
     }
   }
