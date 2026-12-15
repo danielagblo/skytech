@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import type { UseFormReturn } from "react-hook-form";
@@ -60,13 +61,14 @@ import {
 } from "@/hooks/useInvoices";
 import { useDeal } from "@/hooks/useDeals";
 import { useLead } from "@/hooks/useLeads";
-import type { PaymentMode } from "@/types/api.types";
+import type { ApiResponse, PaymentMode } from "@/types/api.types";
 import type {
   Invoice,
   InvoiceDraftRequest,
   InvoiceStatus,
 } from "@/types/invoice.types";
 import { formatCurrency, formatDate } from "@/lib/utils";
+import api from "@/lib/axios";
 import InvoicePreview, {
   type InvoiceData,
 } from "@/components/invoices/InvoicePreview";
@@ -284,6 +286,22 @@ export const InvoiceWorkspace = ({
     status,
     page: page - 1,
     size: 15,
+  });
+  const clientReceipts = useQuery({
+    queryKey: ["receipts"],
+    queryFn: async () => {
+      const response = await api.get<
+        ApiResponse<{
+          content: Array<{
+            id: string;
+            invoiceNumber: string | null;
+            transactionId: string;
+            amount: number;
+          }>;
+        }>
+      >("/receipts");
+      return response.data.data.content ?? [];
+    },
   });
   const selected = useInvoice(selectedId);
   const deals = useDeals({ page: 0, size: 100 });
@@ -1134,7 +1152,13 @@ export const InvoiceWorkspace = ({
               <span>Invoice and customer</span>
               <span className="text-right">Updated</span>
             </div>
-            {invoices.data?.content.map((item) => (
+            {invoices.data?.content.map((item) => {
+              const clientReceiptsForInvoice = (clientReceipts.data ?? []).filter(
+                (receipt) =>
+                  item.invoiceNumber &&
+                  receipt.invoiceNumber === item.invoiceNumber,
+              );
+              return (
               <button
                 type="button"
                 key={item.id}
@@ -1151,6 +1175,13 @@ export const InvoiceWorkspace = ({
                       "Recipient from deal"}{" "}
                     · {formatCurrency(item.total)}
                   </span>
+                  <span className="mt-1 block truncate text-xs text-[#04095B]">
+                    {clientReceiptsForInvoice.length
+                      ? `Receipts: ${clientReceiptsForInvoice
+                          .map((receipt) => receipt.transactionId || "—")
+                          .join(", ")}`
+                      : "Receipts: none yet"}
+                  </span>
                 </span>
                 <span className="text-right">
                   <StatusBadge status={item.status} />
@@ -1159,7 +1190,8 @@ export const InvoiceWorkspace = ({
                   </span>
                 </span>
               </button>
-            ))}
+              );
+            })}
           </div>
         )}
         <Pagination

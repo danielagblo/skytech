@@ -84,6 +84,30 @@ function toReceipt(
   };
 }
 
+function groupByClient(rows: PaymentReceiptRecord[]) {
+  const clients = new Map<
+    string,
+    { client: string; invoices: Map<string, PaymentReceiptRecord[]> }
+  >();
+  for (const row of rows) {
+    const client = row.recipientName?.trim() || "Client";
+    const key = client.toLowerCase();
+    const invoiceNumber = row.invoiceNumber?.trim() || "—";
+    const bucket = clients.get(key) ?? { client, invoices: new Map() };
+    const receipts = bucket.invoices.get(invoiceNumber) ?? [];
+    receipts.push(row);
+    bucket.invoices.set(invoiceNumber, receipts);
+    clients.set(key, bucket);
+  }
+  return [...clients.values()].map((bucket) => ({
+    client: bucket.client,
+    invoices: [...bucket.invoices.entries()].map(([invoiceNumber, receipts]) => ({
+      invoiceNumber,
+      receipts,
+    })),
+  }));
+}
+
 export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) {
   const receipts = useQuery({
     queryKey: ["receipts"],
@@ -100,7 +124,7 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
     <div className="space-y-5">
       <PageHeader
         title="Receipts"
-        description="A payment receipt is recorded when a payment is made."
+        description="Each client’s invoice and receipts are kept together."
       />
       <div className="grid gap-4 xl:grid-cols-[320px_minmax(0,1fr)]">
         <section className="surface overflow-hidden">
@@ -123,23 +147,35 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
               message="Record a payment on the pipeline. The receipt is saved once that payment is made."
             />
           ) : (
-            <div className="divide-y">
-              {rows.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setSelectedId(item.id)}
-                  className={`w-full px-4 py-3 text-left transition hover:bg-muted/60 ${
-                    selected?.id === item.id ? "bg-primary/10" : ""
-                  }`}
-                >
-                  <span className="block truncate font-semibold">
-                    Receipt ID {item.invoiceNumber || "—"}
-                  </span>
-                  <span className="mt-1 block truncate text-xs text-muted-foreground">
-                    {item.recipientName || "Client"} · {formatCurrency(item.amount)}
-                  </span>
-                </button>
+            <div>
+              {groupByClient(rows).map((group) => (
+                <section key={group.client} className="border-b last:border-b-0">
+                  <h2 className="bg-muted/70 px-4 py-2 text-sm font-semibold">{group.client}</h2>
+                  {group.invoices.map((invoice) => (
+                    <div key={`${group.client}-${invoice.invoiceNumber}`}>
+                      <p className="px-4 pt-3 text-xs font-semibold tracking-wide text-[#04095B]">
+                        Invoice {invoice.invoiceNumber}
+                      </p>
+                      {invoice.receipts.map((item) => (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => setSelectedId(item.id)}
+                          className={`w-full px-4 py-3 text-left transition hover:bg-muted/60 ${
+                            selected?.id === item.id ? "bg-primary/10" : ""
+                          }`}
+                        >
+                          <span className="block truncate font-semibold">
+                            Payment Ref {item.transactionId || "—"}
+                          </span>
+                          <span className="mt-1 block truncate text-xs text-muted-foreground">
+                            Receipt ID {item.invoiceNumber || "—"} · {formatCurrency(item.amount)}
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                  ))}
+                </section>
               ))}
             </div>
           )}

@@ -131,7 +131,6 @@ export async function POST(
         companyId: user.companyId,
         userId: user.id,
         agreedAmount: settlementVal,
-        requireSettlementStage: false,
       });
       if (invoiceNumber) {
         await crmExecute(

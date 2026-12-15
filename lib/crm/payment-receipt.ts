@@ -107,6 +107,26 @@ function receiptItems(
   ];
 }
 
+const RECEIPT_STAGES = new Set(["PAYMENT", "CLIENT_RETENTION"]);
+
+export async function syncDealPaymentReceipts(dealId: string) {
+  await ensureReceiptTable();
+  const deals = await crmQuery<MysqlRow>(
+    "SELECT stage FROM deals WHERE id = ? AND deleted_at IS NULL LIMIT 1",
+    [dealId],
+  );
+  if (!RECEIPT_STAGES.has(String(deals[0]?.stage || ""))) return;
+  const missing = await crmQuery<MysqlRow>(
+    `SELECT dl.id FROM deal_logs dl
+     LEFT JOIN payment_receipts pr ON pr.deal_log_id = dl.id
+     WHERE dl.deal_id = ? AND dl.amount_paid > 0 AND pr.id IS NULL`,
+    [dealId],
+  );
+  for (const row of missing) {
+    await recordPaymentReceipt(String(row.id));
+  }
+}
+
 export async function recordPaymentReceipt(logId: string, paidAt?: Date | string | null) {
   await ensureReceiptTable();
   const existing = await crmQuery<MysqlRow>(
@@ -123,6 +143,7 @@ export async function recordPaymentReceipt(logId: string, paidAt?: Date | string
     ? await crmQuery<MysqlRow>("SELECT * FROM deals WHERE id = ? LIMIT 1", [log.deal_id])
     : [];
   const deal = deals[0];
+  if (!RECEIPT_STAGES.has(String(deal?.stage || ""))) return null;
   const leads = deal?.lead_id
     ? await crmQuery<MysqlRow>("SELECT * FROM leads WHERE id = ? LIMIT 1", [deal.lead_id])
     : [];
@@ -185,7 +206,9 @@ export async function listPaymentReceipts() {
   const missing = await crmQuery<MysqlRow>(
     `SELECT dl.id FROM deal_logs dl
      LEFT JOIN payment_receipts pr ON pr.deal_log_id = dl.id
+     INNER JOIN deals d ON d.id = dl.deal_id AND d.deleted_at IS NULL
      WHERE dl.amount_paid > 0 AND pr.id IS NULL
+       AND d.stage IN ('PAYMENT', 'CLIENT_RETENTION')
      ORDER BY dl.created_at ASC`,
   );
   for (const row of missing) {

@@ -26,6 +26,8 @@ const invalidate = (client: ReturnType<typeof useQueryClient>) =>
     client.invalidateQueries({ queryKey: ["pipeline"] }),
     client.invalidateQueries({ queryKey: ["dashboard"] }),
     client.invalidateQueries({ queryKey: ["notifications", "follow-ups"] }),
+    client.invalidateQueries({ queryKey: ["invoices"] }),
+    client.invalidateQueries({ queryKey: ["receipts"] }),
   ]);
 
 export const useDeals = (filters: DealFilters = {}) =>
