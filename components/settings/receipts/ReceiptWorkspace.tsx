@@ -222,13 +222,13 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
               {downloading ? "Preparing…" : "Download PDF"}
             </Button>
           </div>
-          <div className="overflow-x-auto bg-neutral-100 p-4">
+          <div className="overflow-hidden bg-neutral-100">
             <ReceiptPreview data={preview} />
           </div>
         </section>
       </div>
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
-        <DialogContent className="w-full max-w-[95vw] lg:max-w-[70vw]">
+        <DialogContent className="flex max-h-[90dvh] w-full max-w-[95vw] flex-col overflow-hidden overflow-y-hidden lg:max-w-[70vw]">
           <DialogHeader>
             <DialogTitle>Receipt preview</DialogTitle>
             <DialogDescription>
@@ -237,7 +237,7 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
                 : "Select a receipt to preview it."}
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-[80vh] w-full overflow-y-auto rounded-xl border">
+          <div className="min-h-0 flex-1 overflow-hidden rounded-xl border">
             <ReceiptPreview data={preview} />
           </div>
           <DialogFooter>

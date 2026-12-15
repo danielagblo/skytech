@@ -3,6 +3,7 @@
 import { format } from "date-fns";
 import { formatCurrency } from "@/lib/utils";
 import { INVOICE_PAGE } from "@/lib/crm/invoice-template";
+import { FittedPage } from "@/components/documents/fitted-page";
 import {
   websiteOfferFromText,
   websiteOfferFromValue,
@@ -114,12 +115,12 @@ export default function ReceiptPreview({ data }: { data: ReceiptPreviewData }) {
   const contact = [data.phone, data.address, data.email].filter(Boolean).join("  |  ");
   const rows = data.items.length ? data.items : [{ service: "Service", qty: 1, cost: data.total }];
   return (
-    <div className="flex justify-center bg-neutral-100 p-3 md:p-5">
+    <FittedPage>
       <article
-        className="flex w-full flex-col bg-white text-neutral-900 shadow-sm"
+        className="flex flex-col bg-white text-neutral-900 shadow-sm"
         style={{
-          maxWidth: 720,
-          aspectRatio: `${INVOICE_PAGE.width} / ${INVOICE_PAGE.height}`,
+          width: 720,
+          minHeight: Math.round((720 * INVOICE_PAGE.height) / INVOICE_PAGE.width),
           containerType: "inline-size",
           fontFamily: "Arial, Helvetica, sans-serif",
           fontSize: "1.35cqi",
@@ -150,7 +151,7 @@ export default function ReceiptPreview({ data }: { data: ReceiptPreviewData }) {
           </h1>
           <div className="h-[3.9cqi] w-[9%] shrink-0 bg-[#04095B]" />
         </div>
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-[7%] pb-[3.5%] pt-[2.6%]">
+        <div className="flex min-h-0 flex-1 flex-col px-[7%] pb-[3.5%] pt-[2.6%]">
           <div className="flex items-start justify-between gap-6">
             <div className="min-w-0">
               <p className="font-bold">Receipt to:</p>
@@ -260,6 +261,6 @@ export default function ReceiptPreview({ data }: { data: ReceiptPreviewData }) {
           <p className="mt-[1.2cqi] text-center text-neutral-700">{contact}</p>
         </div>
       </article>
-    </div>
+    </FittedPage>
   );
 }

@@ -364,14 +364,14 @@ export function LogDocuments({ dealId, log }: { dealId: string; log: DealLog }) 
       </DropdownMenu>
 
       <Dialog open={invoiceOpen} onOpenChange={setInvoiceOpen}>
-        <DialogContent className="w-full max-w-[95vw] lg:max-w-[70vw]">
+        <DialogContent className="flex max-h-[90dvh] w-full max-w-[95vw] flex-col overflow-hidden overflow-y-hidden lg:max-w-[70vw]">
           <DialogHeader>
             <DialogTitle>Invoice preview</DialogTitle>
             <DialogDescription>
               {invoiceView?.invoiceNo ? `Invoice ${invoiceView.invoiceNo}` : "Invoice"}
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-[80vh] w-full overflow-y-auto rounded-xl border">
+          <div className="min-h-0 flex-1 overflow-hidden rounded-xl border">
             {invoiceView ? <InvoicePreview data={invoiceView} /> : null}
           </div>
           <DialogFooter>
@@ -386,7 +386,7 @@ export function LogDocuments({ dealId, log }: { dealId: string; log: DealLog }) 
       </Dialog>
 
       <Dialog open={receiptOpen} onOpenChange={setReceiptOpen}>
-        <DialogContent className="w-full max-w-[95vw] lg:max-w-[70vw]">
+        <DialogContent className="flex max-h-[90dvh] w-full max-w-[95vw] flex-col overflow-hidden overflow-y-hidden lg:max-w-[70vw]">
           <DialogHeader>
             <DialogTitle>Receipt preview</DialogTitle>
             <DialogDescription>
@@ -395,7 +395,7 @@ export function LogDocuments({ dealId, log }: { dealId: string; log: DealLog }) 
                 : "Receipt"}
             </DialogDescription>
           </DialogHeader>
-          <div className="max-h-[80vh] w-full overflow-y-auto rounded-xl border">
+          <div className="min-h-0 flex-1 overflow-hidden rounded-xl border">
             {receiptView ? <ReceiptPreview data={receiptView} /> : null}
           </div>
           <DialogFooter>

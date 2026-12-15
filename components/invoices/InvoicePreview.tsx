@@ -6,6 +6,7 @@
 
 import { formatCurrency } from "@/lib/utils";
 import { INVOICE_PAGE } from "@/lib/crm/invoice-template";
+import { FittedPage } from "@/components/documents/fitted-page";
 
 export interface InvoiceLineItem {
   description: string;
@@ -91,12 +92,12 @@ export default function InvoicePreview({
       ].filter(Boolean);
 
   return (
-    <div className="flex justify-center bg-neutral-100 p-3 md:p-5">
+    <FittedPage>
       <article
-        className="flex w-full flex-col bg-white text-neutral-900 shadow-sm"
+        className="flex flex-col bg-white text-neutral-900 shadow-sm"
         style={{
-          maxWidth: 720,
-          aspectRatio: `${INVOICE_PAGE.width} / ${INVOICE_PAGE.height}`,
+          width: 720,
+          minHeight: Math.round((720 * INVOICE_PAGE.height) / INVOICE_PAGE.width),
           containerType: "inline-size",
           fontFamily: "Arial, Helvetica, sans-serif",
           fontSize: "1.35cqi",
@@ -127,7 +128,7 @@ export default function InvoicePreview({
           </h1>
           <div className="h-[3.9cqi] w-[9%] shrink-0 bg-[#04095B]" />
         </div>
-        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-[7%] pb-[3.5%] pt-[2.6%]">
+        <div className="flex min-h-0 flex-1 flex-col px-[7%] pb-[3.5%] pt-[2.6%]">
           <div className="flex items-start justify-between gap-6">
             <div className="min-w-0">
               <p className="font-bold">Invoice to:</p>
@@ -263,6 +264,6 @@ export default function InvoicePreview({
           </p>
         </div>
       </article>
-    </div>
+    </FittedPage>
   );
 }
