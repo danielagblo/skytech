@@ -8,7 +8,6 @@ import type { User } from "@/types/user.types";
 import type { PaymentMode } from "@/types/api.types";
 import { useAddDealLog } from "@/hooks/useDeals";
 import { useInvoices } from "@/hooks/useInvoices";
-import { DealInvoiceId } from "../DealInvoiceId";
 import { LogFeed } from "../LogFeed";
 import { formatCurrency, formatDate, formatTime } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -193,7 +192,6 @@ export const PaymentLog = ({
             “Invoice reception confirmed” only after the client definitely receives it.
           </p>
         )}
-        <DealInvoiceId dealId={deal.id} />
         <div>
           <Label>Payment Ref</Label>
           <Input placeholder="Enter the payment reference" {...register("receipt")} />

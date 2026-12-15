@@ -8,7 +8,6 @@ import type { User } from "@/types/user.types";
 import { useAddDealLog } from "@/hooks/useDeals";
 import { formatCurrency } from "@/lib/utils";
 import { WEBSITE_OFFERS, websiteOfferById } from "@/lib/crm/website-offers";
-import { DealInvoiceId } from "../DealInvoiceId";
 import { LogFeed } from "../LogFeed";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
@@ -102,7 +101,6 @@ export const SettlementLog = ({
     <div className="space-y-5">
       <form onSubmit={submit} className="space-y-3 border-b pb-4">
         <h4 className="font-semibold">Settlement details</h4>
-        <DealInvoiceId dealId={deal.id} />
         <div>
           <Label>Special conditions</Label>
           <Textarea

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Bell, Bot, Cog, FileText, MessageSquareText, Radio, Target, Users } from "lucide-react";
+import { ArrowRight, Bell, Bot, Cog, MessageSquareText, Radio, Target, Users } from "lucide-react";
 import { usePermission, type Permission } from "@/hooks/usePermission";
 import { PageHeader } from "@/components/shared/PageHeader";
 
@@ -13,13 +13,6 @@ const cards: Array<{
   icon: typeof Bot;
   permission: Permission;
 }> = [
-  {
-    href: "/settings/invoices",
-    title: "Invoices",
-    description: "Generate, preview and track customer invoices.",
-    icon: FileText,
-    permission: "manage:invoices",
-  },
   {
     href: "/settings/automations",
     title: "Automations",

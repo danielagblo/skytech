@@ -621,7 +621,7 @@ export const InvoiceWorkspace = ({
     clientName: previewRecipientName,
     clientCompany: previewCompany,
     clientAddress: [previewEmail, previewAddress].filter(Boolean).join("\n"),
-    invoiceNo: draftValues.invoiceNumber?.trim() || "Invoice number",
+    invoiceNo: draftValues.invoiceNumber?.trim() || "—",
     date: previewDate,
     dueDate: previewDue,
     items: (draftValues.items ?? []).map((item) => ({
@@ -769,23 +769,6 @@ export const InvoiceWorkspace = ({
                       </div>
                     </dl>
                     <div className="space-y-3">
-                      <div>
-                        <Label>Invoice number</Label>
-                        <Input
-                          placeholder="Invoice number"
-                          readOnly
-                          disabled
-                          tabIndex={-1}
-                          aria-readonly="true"
-                          className="disabled:opacity-100"
-                          {...form.register("invoiceNumber")}
-                        />
-                        {form.formState.errors.invoiceNumber && (
-                          <p className="text-xs text-danger">
-                            {form.formState.errors.invoiceNumber.message}
-                          </p>
-                        )}
-                      </div>
                       <div>
                         <Label>Invoice date</Label>
                         <Input

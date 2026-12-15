@@ -1,7 +1,8 @@
 "use client";
 import { useMemo } from "react";
 import { useQueries } from "@tanstack/react-query";
-import { MoreHorizontal, Star } from "lucide-react";
+import { Star } from "lucide-react";
+import { LogDocuments } from "./LogDocuments";
 import type { DealLog } from "@/types/deal.types";
 import type { User } from "@/types/user.types";
 import { dealsService } from "@/services/deals.service";
@@ -78,7 +79,7 @@ export const LogFeed = ({
                   {formatDate(log.createdAt)} · {formatTime(log.createdAt)}
                 </p>
               </div>
-              <MoreHorizontal className="ml-auto h-4 w-4" />
+              <LogDocuments dealId={dealId} log={log} />
             </div>
             <div className="mb-2 flex flex-wrap gap-2 text-[10px] text-muted-foreground">
               {log.contactMode && (
