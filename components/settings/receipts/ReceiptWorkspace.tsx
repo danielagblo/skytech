@@ -3,14 +3,25 @@
 import { useState } from "react";
 import { format } from "date-fns";
 import { useQuery } from "@tanstack/react-query";
-import { AlertCircle, Receipt } from "lucide-react";
+import { AlertCircle, Download, Receipt } from "lucide-react";
+import { toast } from "sonner";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { PageHeader } from "@/components/shared/PageHeader";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Skeleton } from "@/components/ui/skeleton";
 import { formatCurrency } from "@/lib/utils";
 import api from "@/lib/axios";
 import type { ApiResponse } from "@/types/api.types";
 import ReceiptPreview, { type ReceiptPreviewData } from "./ReceiptPreview";
+import { downloadReceiptPDF, openReceiptPdf } from "./receipt-pdf";
 
 export interface ReceiptIssuerSettings {
   name: string;
@@ -117,7 +128,29 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
   });
   const rows = receipts.data ?? [];
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const [downloading, setDownloading] = useState(false);
   const selected = rows.find((item) => item.id === selectedId) ?? rows[0];
+  const preview = selected ? toReceipt(selected, issuer) : blankReceipt(issuer);
+  const canExport = Boolean(selected);
+
+  const download = async () => {
+    if (!selected) return;
+    setDownloading(true);
+    try {
+      const filename = `receipt-${(selected.invoiceNumber || "receipt").replace(/[^\w.-]+/g, "-")}.pdf`;
+      if (window.matchMedia("(max-width: 767px)").matches) {
+        await openReceiptPdf(preview);
+      } else {
+        await downloadReceiptPDF(preview, filename);
+      }
+      toast.success("Receipt PDF downloaded.");
+    } catch {
+      toast.error("The receipt PDF could not be generated.");
+    } finally {
+      setDownloading(false);
+    }
+  };
 
   return (
     <div className="space-y-5">
@@ -179,10 +212,45 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
             </div>
           )}
         </section>
-        <section className="overflow-x-auto bg-neutral-100 p-4">
-          <ReceiptPreview data={selected ? toReceipt(selected, issuer) : blankReceipt(issuer)} />
+        <section className="space-y-3">
+          <div className="flex flex-wrap justify-end gap-2">
+            <Button type="button" variant="outline" disabled={!canExport} onClick={() => setPreviewOpen(true)}>
+              Receipt Preview
+            </Button>
+            <Button type="button" variant="outline" disabled={!canExport || downloading} onClick={() => void download()}>
+              <Download className="h-4 w-4" />
+              {downloading ? "Preparing…" : "Download PDF"}
+            </Button>
+          </div>
+          <div className="overflow-x-auto bg-neutral-100 p-4">
+            <ReceiptPreview data={preview} />
+          </div>
         </section>
       </div>
+      <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
+        <DialogContent className="w-full max-w-[95vw] lg:max-w-[70vw]">
+          <DialogHeader>
+            <DialogTitle>Receipt preview</DialogTitle>
+            <DialogDescription>
+              {selected
+                ? `${selected.recipientName || "Client"} · Receipt ID ${selected.invoiceNumber || "—"}`
+                : "Select a receipt to preview it."}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="max-h-[80vh] w-full overflow-y-auto rounded-xl border">
+            <ReceiptPreview data={preview} />
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => setPreviewOpen(false)}>
+              Close
+            </Button>
+            <Button type="button" disabled={!canExport || downloading} onClick={() => void download()}>
+              <Download className="h-4 w-4" />
+              Download PDF
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

@@ -10,6 +10,7 @@ import { addDays, format } from "date-fns";
 import {
   AlertCircle,
   Banknote,
+  ChevronDown,
   Download,
   FilePlus2,
   LoaderCircle,
@@ -72,6 +73,10 @@ import api from "@/lib/axios";
 import InvoicePreview, {
   type InvoiceData,
 } from "@/components/invoices/InvoicePreview";
+import ReceiptPreview, {
+  type ReceiptPreviewData,
+} from "@/components/settings/receipts/ReceiptPreview";
+import { downloadReceiptPDF, openReceiptPdf } from "@/components/settings/receipts/receipt-pdf";
 import {
   downloadInvoicePDF,
   openInvoicePdf,
@@ -253,6 +258,45 @@ const ItemSubLineEditor = ({
   );
 };
 
+type StoredReceipt = {
+  id: string;
+  invoiceNumber: string | null;
+  transactionId: string;
+  amount: number;
+  recipientName: string;
+  recipientAddress: string | null;
+  items: Array<{ service: string; description?: string; qty: number; cost: number }>;
+  paidAt: string;
+};
+
+function toReceiptPreview(
+  receipt: StoredReceipt,
+  issuer: InvoiceIssuerSettings,
+): ReceiptPreviewData {
+  const items = receipt.items.length
+    ? receipt.items
+    : [{ service: "Payment", qty: 1, cost: receipt.amount }];
+  const subtotal = items.reduce((sum, item) => sum + item.cost * item.qty, 0);
+  const paid = new Date(receipt.paidAt);
+  return {
+    companyName: issuer.name || "Skytech Ghana",
+    tagline: "Software's & Technology Systems",
+    phone: issuer.phone,
+    email: issuer.email,
+    address: issuer.address,
+    recipientName: receipt.recipientName || "Client",
+    recipientAddress: receipt.recipientAddress || "",
+    receiptNo: receipt.invoiceNumber || "—",
+    paymentRef: receipt.transactionId || "—",
+    transactionDate: Number.isNaN(paid.getTime()) ? "—" : format(paid, "MMMM d, yyyy"),
+    items,
+    taxRatePercent: 0,
+    taxAmount: 0,
+    subtotal,
+    total: subtotal,
+  };
+}
+
 export interface InvoiceIssuerSettings {
   name?: string;
   email?: string;
@@ -272,6 +316,10 @@ export const InvoiceWorkspace = ({
   const [page, setPage] = useState(1);
   const [selectedId, setSelectedId] = useState("");
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [openReceiptsFor, setOpenReceiptsFor] = useState<string | null>(null);
+  const [receiptPreviewOpen, setReceiptPreviewOpen] = useState(false);
+  const [receiptPreviewData, setReceiptPreviewData] = useState<ReceiptPreviewData | null>(null);
+  const [receiptDownloadingId, setReceiptDownloadingId] = useState<string | null>(null);
   const [sendOpen, setSendOpen] = useState(false);
   const [receptionOverride, setReceptionOverride] = useState<
     Record<string, boolean>
@@ -292,12 +340,7 @@ export const InvoiceWorkspace = ({
     queryFn: async () => {
       const response = await api.get<
         ApiResponse<{
-          content: Array<{
-            id: string;
-            invoiceNumber: string | null;
-            transactionId: string;
-            amount: number;
-          }>;
+          content: StoredReceipt[];
         }>
       >("/receipts");
       return response.data.data.content ?? [];
@@ -1013,7 +1056,7 @@ export const InvoiceWorkspace = ({
                   onClick={() => void download()}
                 >
                   <Download className="h-4 w-4" />
-                  PDF
+                  Invoice PDF
                 </Button>
               )}
               <Button
@@ -1024,7 +1067,7 @@ export const InvoiceWorkspace = ({
                   else setPreviewOpen(true);
                 }}
               >
-                Preview
+                Preview invoice
               </Button>
               {canSend && (
                 <Button type="button" onClick={() => setSendOpen(true)}>
@@ -1058,6 +1101,27 @@ export const InvoiceWorkspace = ({
           </form>
         )}
       </section>
+
+      <Dialog open={receiptPreviewOpen} onOpenChange={setReceiptPreviewOpen}>
+        <DialogContent className="w-full max-w-[95vw] lg:max-w-[70vw]">
+          <DialogHeader>
+            <DialogTitle>Receipt preview</DialogTitle>
+            <DialogDescription>
+              {receiptPreviewData
+                ? `${receiptPreviewData.recipientName} · Receipt ID ${receiptPreviewData.receiptNo} · Payment Ref ${receiptPreviewData.paymentRef || "—"}`
+                : "Select a receipt under an invoice."}
+            </DialogDescription>
+          </DialogHeader>
+          <div className="max-h-[80vh] w-full overflow-y-auto rounded-xl border">
+            {receiptPreviewData ? <ReceiptPreview data={receiptPreviewData} /> : null}
+          </div>
+          <DialogFooter>
+            <Button type="button" variant="outline" onClick={() => setReceiptPreviewOpen(false)}>
+              Close
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={previewOpen} onOpenChange={setPreviewOpen}>
         <DialogContent className="w-full max-w-[95vw] lg:max-w-[70vw]">
@@ -1153,43 +1217,124 @@ export const InvoiceWorkspace = ({
               <span className="text-right">Updated</span>
             </div>
             {invoices.data?.content.map((item) => {
-              const clientReceiptsForInvoice = (clientReceipts.data ?? []).filter(
+              const invoiceReceipts = (clientReceipts.data ?? []).filter(
                 (receipt) =>
                   item.invoiceNumber &&
                   receipt.invoiceNumber === item.invoiceNumber,
               );
+              const receiptsOpen = openReceiptsFor === item.id;
               return (
-              <button
-                type="button"
-                key={item.id}
-                onClick={() => selectInvoice(item)}
-                className={`grid min-w-[520px] w-full grid-cols-[1fr_auto] items-center gap-3 p-4 text-left transition hover:bg-muted/60 ${selectedId === item.id ? "bg-primary/10" : ""}`}
-              >
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-semibold">
-                    {displayNumber(item)}
-                  </span>
-                  <span className="mt-1 block truncate text-xs text-muted-foreground">
-                    {item.recipientName ||
-                      item.recipientCompany ||
-                      "Recipient from deal"}{" "}
-                    · {formatCurrency(item.total)}
-                  </span>
-                  <span className="mt-1 block truncate text-xs text-[#04095B]">
-                    {clientReceiptsForInvoice.length
-                      ? `Receipts: ${clientReceiptsForInvoice
-                          .map((receipt) => receipt.transactionId || "—")
-                          .join(", ")}`
-                      : "Receipts: none yet"}
-                  </span>
-                </span>
-                <span className="text-right">
-                  <StatusBadge status={item.status} />
-                  <span className="mt-1 block text-[11px] text-muted-foreground">
-                    {formatDate(item.updatedAt)}
-                  </span>
-                </span>
-              </button>
+                <div
+                  key={item.id}
+                  className={`min-w-[520px] ${selectedId === item.id ? "bg-primary/10" : ""}`}
+                >
+                  <button
+                    type="button"
+                    onClick={() => selectInvoice(item)}
+                    className="grid w-full grid-cols-[1fr_auto] items-center gap-3 p-4 text-left transition hover:bg-muted/60"
+                  >
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-semibold">
+                        {displayNumber(item)}
+                      </span>
+                      <span className="mt-1 block truncate text-xs text-muted-foreground">
+                        {item.recipientName ||
+                          item.recipientCompany ||
+                          "Recipient from deal"}{" "}
+                        · {formatCurrency(item.total)}
+                      </span>
+                    </span>
+                    <span className="text-right">
+                      <StatusBadge status={item.status} />
+                      <span className="mt-1 block text-[11px] text-muted-foreground">
+                        {formatDate(item.updatedAt)}
+                      </span>
+                    </span>
+                  </button>
+                  <div className="border-t px-4 py-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenReceiptsFor((current) => (current === item.id ? null : item.id))
+                      }
+                      className="flex w-full items-center justify-between gap-3 text-left text-sm font-semibold text-[#04095B]"
+                    >
+                      <span>
+                        Receipts ({invoiceReceipts.length})
+                      </span>
+                      <ChevronDown
+                        className={`h-4 w-4 shrink-0 transition ${receiptsOpen ? "rotate-180" : ""}`}
+                      />
+                    </button>
+                    {receiptsOpen ? (
+                      invoiceReceipts.length === 0 ? (
+                        <p className="py-3 text-xs text-muted-foreground">
+                          No receipts have been recorded for this invoice yet.
+                        </p>
+                      ) : (
+                        <ul className="mt-2 space-y-2 pb-2">
+                          {invoiceReceipts.map((receipt) => (
+                            <li
+                              key={receipt.id}
+                              className="flex flex-col gap-2 rounded-lg border bg-background px-3 py-2 sm:flex-row sm:items-center sm:justify-between"
+                            >
+                              <span className="min-w-0">
+                                <span className="block truncate text-sm font-semibold">
+                                  Payment Ref {receipt.transactionId || "—"}
+                                </span>
+                                <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                                  {formatCurrency(receipt.amount)} ·{" "}
+                                  {formatDate(receipt.paidAt)}
+                                </span>
+                              </span>
+                              <span className="flex shrink-0 flex-wrap gap-2">
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => {
+                                    setReceiptPreviewData(toReceiptPreview(receipt, issuerInfo));
+                                    setReceiptPreviewOpen(true);
+                                  }}
+                                >
+                                  Preview receipt
+                                </Button>
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="outline"
+                                  disabled={receiptDownloadingId === receipt.id}
+                                  onClick={() => {
+                                    const data = toReceiptPreview(receipt, issuerInfo);
+                                    const filename = `receipt-${(receipt.invoiceNumber || "receipt").replace(/[^\w.-]+/g, "-")}-${(receipt.transactionId || "payment").replace(/[^\w.-]+/g, "-")}.pdf`;
+                                    setReceiptDownloadingId(receipt.id);
+                                    void (async () => {
+                                      try {
+                                        if (window.matchMedia("(max-width: 767px)").matches) {
+                                          await openReceiptPdf(data);
+                                        } else {
+                                          await downloadReceiptPDF(data, filename);
+                                        }
+                                        toast.success("Receipt PDF downloaded.");
+                                      } catch {
+                                        toast.error("The receipt PDF could not be generated.");
+                                      } finally {
+                                        setReceiptDownloadingId(null);
+                                      }
+                                    })();
+                                  }}
+                                >
+                                  <Download className="h-3.5 w-3.5" />
+                                  {receiptDownloadingId === receipt.id ? "Preparing…" : "Download receipt PDF"}
+                                </Button>
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      )
+                    ) : null}
+                  </div>
+                </div>
               );
             })}
           </div>

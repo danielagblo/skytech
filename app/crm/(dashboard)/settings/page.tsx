@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowRight, Bell, Bot, Cog, FileText, MessageSquareText, Radio, Receipt, Target, Users } from "lucide-react";
+import { ArrowRight, Bell, Bot, Cog, FileText, MessageSquareText, Radio, Target, Users } from "lucide-react";
 import { usePermission, type Permission } from "@/hooks/usePermission";
 import { PageHeader } from "@/components/shared/PageHeader";
 
@@ -18,13 +18,6 @@ const cards: Array<{
     title: "Invoices",
     description: "Generate, preview and track customer invoices.",
     icon: FileText,
-    permission: "manage:invoices",
-  },
-  {
-    href: "/settings/receipts",
-    title: "Receipts",
-    description: "Open a payment receipt recorded when a payment is made.",
-    icon: Receipt,
     permission: "manage:invoices",
   },
   {
