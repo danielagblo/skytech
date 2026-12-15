@@ -88,6 +88,7 @@ export interface DealLog {
   paymentMode: PaymentMode | null;
   invoiceNumber: string | null;
   receiptNumber: string | null;
+  offerId?: string | null;
   invoiceIssued: boolean | null;
   serviceType: ServiceType | null;
   expiryDate: string | null;

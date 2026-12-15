@@ -285,6 +285,7 @@ export function formatDealLog(row: MysqlRow): DealLog {
     paymentMode: row.payment_mode || null,
     invoiceNumber: row.invoice_number || null,
     receiptNumber: row.receipt_number || null,
+    offerId: row.offer_id ? String(row.offer_id) : null,
     invoiceIssued: Boolean(row.invoice_issued),
     serviceType: row.service_type || null,
     expiryDate: row.expiry_date ? new Date(row.expiry_date).toISOString().slice(0, 10) : null,
