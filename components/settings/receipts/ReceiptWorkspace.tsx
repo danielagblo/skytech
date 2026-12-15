@@ -85,27 +85,26 @@ function toReceipt(
 }
 
 function groupByClient(rows: PaymentReceiptRecord[]) {
-  const clients = new Map<
-    string,
-    { client: string; invoices: Map<string, PaymentReceiptRecord[]> }
-  >();
+  const clients: Array<{
+    client: string;
+    invoices: Array<{ invoiceNumber: string; receipts: PaymentReceiptRecord[] }>;
+  }> = [];
   for (const row of rows) {
     const client = row.recipientName?.trim() || "Client";
-    const key = client.toLowerCase();
+    let group = clients.find((item) => item.client.toLowerCase() === client.toLowerCase());
+    if (!group) {
+      group = { client, invoices: [] };
+      clients.push(group);
+    }
     const invoiceNumber = row.invoiceNumber?.trim() || "—";
-    const bucket = clients.get(key) ?? { client, invoices: new Map() };
-    const receipts = bucket.invoices.get(invoiceNumber) ?? [];
-    receipts.push(row);
-    bucket.invoices.set(invoiceNumber, receipts);
-    clients.set(key, bucket);
+    let invoice = group.invoices.find((item) => item.invoiceNumber === invoiceNumber);
+    if (!invoice) {
+      invoice = { invoiceNumber, receipts: [] };
+      group.invoices.push(invoice);
+    }
+    invoice.receipts.push(row);
   }
-  return [...clients.values()].map((bucket) => ({
-    client: bucket.client,
-    invoices: [...bucket.invoices.entries()].map(([invoiceNumber, receipts]) => ({
-      invoiceNumber,
-      receipts,
-    })),
-  }));
+  return clients;
 }
 
 export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) {
@@ -156,7 +155,7 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
                       <p className="px-4 pt-3 text-xs font-semibold tracking-wide text-[#04095B]">
                         Invoice {invoice.invoiceNumber}
                       </p>
-                      {invoice.receipts.map((item) => (
+                      {invoice.receipts.map((item: PaymentReceiptRecord) => (
                         <button
                           key={item.id}
                           type="button"
