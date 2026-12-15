@@ -125,8 +125,7 @@ export const SettlementLog = ({
             <SelectContent>
               {WEBSITE_OFFERS.map((offer) => (
                 <SelectItem key={offer.id} value={offer.id}>
-                  {offer.name} · {offer.items.map((item) => item.description).join(", ")} ·{" "}
-                  {formatCurrency(offer.total)}
+                  {offer.name} · {formatCurrency(offer.total)}
                 </SelectItem>
               ))}
             </SelectContent>
