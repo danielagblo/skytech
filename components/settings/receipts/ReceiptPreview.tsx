@@ -2,6 +2,7 @@
 
 import { format } from "date-fns";
 import { formatCurrency } from "@/lib/utils";
+import { INVOICE_PAGE } from "@/lib/crm/invoice-template";
 import {
   websiteOfferFromText,
   websiteOfferFromValue,
@@ -25,6 +26,7 @@ export interface ReceiptPreviewData {
   recipientName: string;
   recipientAddress?: string;
   receiptNo: string;
+  paymentRef?: string;
   invoiceNo?: string | null;
   transactionDate: string;
   items: ReceiptLine[];
@@ -55,6 +57,7 @@ export function buildPaymentReceipt(input: {
   lead?: Lead | null;
   amount: number;
   receiptNo: string;
+  paymentRef?: string;
   invoiceNo?: string | null;
   paidAt: Date | string;
   paymentLabel: string;
@@ -88,7 +91,8 @@ export function buildPaymentReceipt(input: {
     recipientAddress: [input.lead?.companyName, input.lead?.address, input.lead?.email]
       .filter(Boolean)
       .join("\n"),
-    receiptNo: input.receiptNo,
+    receiptNo: input.invoiceNo || input.receiptNo,
+    paymentRef: input.paymentRef || input.receiptNo,
     invoiceNo: input.invoiceNo || null,
     transactionDate: Number.isNaN(when.getTime()) ? "—" : format(when, "MMMM d, yyyy"),
     items,
@@ -105,78 +109,141 @@ function qtyLabel(qty: number) {
 }
 
 export default function ReceiptPreview({ data }: { data: ReceiptPreviewData }) {
-  const contact = [data.phone, data.email].filter(Boolean).join("  |  ");
+  const contact = [data.phone, data.address, data.email].filter(Boolean).join("  |  ");
+  const rows = data.items.length ? data.items : [{ service: "Service", qty: 1, cost: data.total }];
   return (
-    <article className="mx-auto w-full max-w-[760px] bg-white px-8 py-8 text-[13px] text-neutral-800 shadow-sm">
-      <img
-        src="/skytech-lockup-clear.png"
-        alt="Skytech Ghana"
-        className="h-14 w-auto object-contain"
-      />
-      {data.tagline ? (
-        <p className="mt-1 text-xs font-medium text-[#04095B]">{data.tagline}</p>
-      ) : null}
-      {data.address ? <p className="mt-3 text-neutral-500">{data.address}</p> : null}
-      {contact ? <p className="text-neutral-500">{contact}</p> : null}
-
-      <div className="mt-8 flex items-start justify-between gap-8">
-        <div className="min-w-0">
-          <p className="text-xs font-semibold tracking-wide text-neutral-500">RECIPIENT:</p>
-          <p className="mt-2 text-lg font-bold text-[#04095B]">{data.recipientName || "Client"}</p>
-          {data.recipientAddress ? (
-            <p className="mt-1 whitespace-pre-line text-neutral-600">{data.recipientAddress}</p>
-          ) : null}
-        </div>
-        <div className="w-[280px] shrink-0">
-          <p className="bg-[#04095B] px-4 py-2.5 text-lg font-bold text-white">
-            Transaction ID {data.receiptNo}
-          </p>
-          <p className="bg-neutral-100 px-4 py-2 text-neutral-600">
-            Transaction Date: {data.transactionDate}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-8">
-        <div className="grid grid-cols-[1.3fr_1.4fr_0.5fr_0.7fr_0.8fr] bg-[#04095B] px-3 py-2.5 text-xs font-bold tracking-wide text-white">
-          <span>PRODUCT / SERVICE</span>
-          <span>DESCRIPTION</span>
-          <span className="text-right">QTY.</span>
-          <span className="text-right">COST</span>
-          <span className="text-right">TOTAL</span>
-        </div>
-        {data.items.map((item, index) => (
-          <div
-            key={`${item.service}-${index}`}
-            className="grid grid-cols-[1.3fr_1.4fr_0.5fr_0.7fr_0.8fr] border-b border-neutral-200 px-3 py-3"
+    <div className="flex justify-center bg-neutral-100 p-3 md:p-5">
+      <article
+        className="flex w-full flex-col bg-white text-neutral-900 shadow-sm"
+        style={{
+          maxWidth: 720,
+          aspectRatio: `${INVOICE_PAGE.width} / ${INVOICE_PAGE.height}`,
+          containerType: "inline-size",
+          fontFamily: "Arial, Helvetica, sans-serif",
+          fontSize: "1.35cqi",
+        }}
+      >
+        <header className="px-[7%] pt-[4.5%]">
+          <div className="relative w-fit">
+            <img
+              src="/skytech-lockup-clear.png"
+              alt="Skytech Ghana"
+              className="h-[11cqi] w-auto object-contain"
+            />
+            <p
+              className="absolute whitespace-nowrap font-medium leading-none tracking-[0.02em] text-[#04095B]"
+              style={{ fontSize: "2.15cqi", left: "31%", top: "82%" }}
+            >
+              {data.tagline || "Software's & Technology Systems"}
+            </p>
+          </div>
+        </header>
+        <div className="mt-[2.2%] flex items-center">
+          <div className="h-[3.9cqi] min-w-0 flex-1 bg-[#04095B]" />
+          <h1
+            className="shrink-0 px-[1.8cqi] font-normal leading-none tracking-[0.06em] text-[#04095B]"
+            style={{ fontSize: "5.4cqi" }}
           >
-            <span className="pr-3">{item.service}</span>
-            <span className="pr-3 text-neutral-600">{item.description}</span>
-            <span className="text-right">{qtyLabel(item.qty)}</span>
-            <span className="text-right">{formatCurrency(item.cost)}</span>
-            <span className="text-right">{formatCurrency(item.cost * item.qty)}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-8 grid grid-cols-[1fr_280px] items-start gap-8">
-        <p className="text-neutral-500">Thank you for doing business with us</p>
-        <div>
-          <p className="text-lg font-bold text-neutral-900">Receipt for Payment</p>
-          <div className="mt-3 flex justify-between border-b border-neutral-200 py-2">
-            <span>Subtotal</span>
-            <span>{formatCurrency(data.subtotal)}</span>
-          </div>
-          <div className="flex justify-between border-b border-neutral-200 py-2">
-            <span>Tax ({data.taxRatePercent}%)</span>
-            <span>{formatCurrency(data.taxAmount)}</span>
-          </div>
-          <div className="flex justify-between py-2 font-bold">
-            <span>Total</span>
-            <span>{formatCurrency(data.total)}</span>
-          </div>
+            RECEIPT
+          </h1>
+          <div className="h-[3.9cqi] w-[9%] shrink-0 bg-[#04095B]" />
         </div>
-      </div>
-    </article>
+        <div className="flex min-h-0 flex-1 flex-col overflow-y-auto px-[7%] pb-[3.5%] pt-[2.6%]">
+          <div className="flex items-start justify-between gap-6">
+            <div className="min-w-0">
+              <p className="font-bold">Receipt to:</p>
+              <p className="mt-[0.6cqi] font-bold">{data.recipientName || "Client"}</p>
+              {data.recipientAddress ? (
+                <p className="whitespace-pre-line text-neutral-600">{data.recipientAddress}</p>
+              ) : null}
+            </div>
+            <div className="grid shrink-0 grid-cols-[auto_auto] gap-x-[2.4cqi] gap-y-[0.45cqi]">
+              <span className="font-bold">Receipt ID</span>
+              <span>{data.receiptNo || "—"}</span>
+              <span className="font-bold">Payment Ref:</span>
+              <span>{data.paymentRef || "—"}</span>
+              <span className="font-bold">Date</span>
+              <span>{data.transactionDate}</span>
+            </div>
+          </div>
+
+          <div
+            className="mt-[3.2cqi] min-h-[28cqi] overflow-hidden border border-[#04095B]"
+            style={{ fontSize: "1.55cqi", borderRadius: "1.1cqi" }}
+          >
+            <div className="grid grid-cols-[2.6em_minmax(0,1fr)_8.2em_3.4em_8.2em] items-center bg-[#D6DCF2] px-[1.2cqi] py-[1.1cqi] font-bold text-[#04095B]">
+              <span>SL.</span>
+              <span>Item Description</span>
+              <span>Price</span>
+              <span>Qty.</span>
+              <span className="text-right">Total</span>
+            </div>
+            {rows.map((item, index) => (
+              <div
+                key={`${item.service}-${index}`}
+                className={`grid grid-cols-[2.6em_minmax(0,1fr)_8.2em_3.4em_8.2em] items-center px-[1.2cqi] py-[1.25cqi] font-medium text-black ${
+                  index % 2 === 1 ? "bg-[#E8EBF6]" : "bg-[#F4F6FB]"
+                }`}
+              >
+                <span>{index + 1}</span>
+                <span className="pr-2">
+                  {item.service || "Service"}
+                  {item.description ? (
+                    <span className="mt-[0.3cqi] block pl-2 font-normal text-neutral-600">{item.description}</span>
+                  ) : null}
+                </span>
+                <span>{formatCurrency(item.cost)}</span>
+                <span>{qtyLabel(item.qty)}</span>
+                <span className="text-right">{formatCurrency(item.cost * item.qty)}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-[1.6cqi] ml-auto w-[38%] min-w-[16em]">
+            <div className="flex justify-between py-[0.25cqi]">
+              <span>Sub Total:</span>
+              <span>{formatCurrency(data.subtotal)}</span>
+            </div>
+            <div className="flex justify-between py-[0.25cqi]">
+              <span>Tax:</span>
+              <span>{(data.taxRatePercent ?? 0).toFixed(2)}%</span>
+            </div>
+            <div className="mt-[0.7cqi] flex justify-between bg-[#04095B] px-[1.2cqi] py-[0.7cqi] font-bold text-white">
+              <span>Total:</span>
+              <span>{formatCurrency(data.total)}</span>
+            </div>
+          </div>
+
+          <div className="flex min-h-[16cqi] flex-1 items-center justify-center py-[1.5cqi]">
+            <p
+              aria-hidden
+              className="select-none whitespace-nowrap text-center font-bold leading-none tracking-[0.16em]"
+              style={{ fontSize: "10.5cqi", color: "rgba(4, 9, 91, 0.1)" }}
+            >
+              THANK YOU
+            </p>
+          </div>
+
+          <div className="flex items-end justify-between gap-[3cqi] pt-[1cqi]">
+            <div className="min-w-0 leading-snug" style={{ fontSize: "2.15cqi" }}>
+              <p className="font-bold">Payment info:</p>
+              <p className="text-neutral-600">
+                Merchant No: <span className="font-bold text-black">3182364624</span>
+              </p>
+              <p className="text-neutral-600">
+                Account Name: <span className="font-bold text-black">BRICSKY TECH</span>
+              </p>
+            </div>
+            <img
+              src="/assets/daniel-k-agblo-signature.png"
+              alt="Daniel K. Agblo, manager signature"
+              className="h-[15cqi] w-auto max-w-[46%] shrink-0 translate-y-[0.9cqi] object-contain"
+            />
+          </div>
+          <div className="-mx-[7%] mt-[1.4cqi] h-[0.7cqi] bg-[#04095B]" />
+          <p className="mt-[1.2cqi] text-center text-neutral-700">{contact}</p>
+        </div>
+      </article>
+    </div>
   );
 }

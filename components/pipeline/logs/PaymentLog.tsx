@@ -9,11 +9,7 @@ import type { PaymentMode } from "@/types/api.types";
 import { useAddDealLog } from "@/hooks/useDeals";
 import { useInvoices } from "@/hooks/useInvoices";
 import { DealInvoiceId } from "../DealInvoiceId";
-import { useLead } from "@/hooks/useLeads";
 import { LogFeed } from "../LogFeed";
-import ReceiptPreview, {
-  buildPaymentReceipt,
-} from "@/components/settings/receipts/ReceiptPreview";
 import { formatCurrency, formatDate, formatTime } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,7 +36,7 @@ const schema = z
       })
       .refine((v) => v > 0, "Enter an amount greater than zero."),
     invoiceIssued: z.boolean(),
-    receipt: z.string().trim().min(1, "Enter the transaction ID."),
+    receipt: z.string().trim().min(1, "Enter the payment reference."),
     paymentType: z.enum(["DEPOSIT", "INSTALLMENT", "FINAL_PAYMENT"]),
     mode: z.enum(["MOMO", "BANK_TRANSFER", "CASH", "CHEQUE"]),
   });
@@ -66,7 +62,6 @@ export const PaymentLog = ({
   const mutation = useAddDealLog();
   const followUpMutation = useAddDealLog();
   const queryClient = useQueryClient();
-  const lead = useLead(deal.leadId ?? "");
   const dealInvoices = useInvoices({ dealId: deal.id, size: 5 });
   const {
     register,
@@ -200,8 +195,8 @@ export const PaymentLog = ({
         )}
         <DealInvoiceId dealId={deal.id} />
         <div>
-          <Label>Transaction ID</Label>
-          <Input placeholder="Enter the transaction ID" {...register("receipt")} />
+          <Label>Payment Ref</Label>
+          <Input placeholder="Enter the payment reference" {...register("receipt")} />
           {errors.receipt && (
             <p className="text-xs text-danger">{errors.receipt.message}</p>
           )}
@@ -277,46 +272,7 @@ export const PaymentLog = ({
           {followUpMutation.isPending ? "Saving…" : "Save follow-up"}
         </Button>
       </form>
-      {logs
-        .filter((log) => (log.amountPaid ?? 0) > 0)
-        .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-        .map((log) => (
-          <PaymentReceipt
-            key={log.id}
-            deal={deal}
-            lead={lead.data}
-            log={log}
-          />
-        ))}
       <LogFeed dealId={deal.id} logs={logs} users={users} />
-    </div>
-  );
-};
-
-function PaymentReceipt({
-  deal,
-  lead,
-  log,
-}: {
-  deal: Deal;
-  lead: ReturnType<typeof useLead>["data"];
-  log: DealLog;
-}) {
-  const label = (log.body || "Payment")
-    .replace(/ payment recorded\.?$/i, "")
-    .replaceAll("_", " ");
-  return (
-    <div className="overflow-x-auto rounded-xl border bg-neutral-100 p-3">
-      <ReceiptPreview
-        data={buildPaymentReceipt({
-          deal,
-          lead,
-          amount: log.amountPaid ?? 0,
-          receiptNo: log.receiptNumber || "—",
-          paidAt: log.createdAt,
-          paymentLabel: label,
-        })}
-      />
     </div>
   );
 }

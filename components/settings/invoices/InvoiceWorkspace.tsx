@@ -559,6 +559,7 @@ export const InvoiceWorkspace = ({
     accountName: "BRICSKY TECH",
     accountNumber: "3182364624",
     signatureName: "Daniel K. Agblo",
+    signatureUrl: "/assets/daniel-k-agblo-signature.png",
   };
 
   const isMobile = () => window.matchMedia("(max-width: 767px)").matches;

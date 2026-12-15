@@ -45,7 +45,8 @@ function blankReceipt(issuer: ReceiptIssuerSettings): ReceiptPreviewData {
     address: issuer.address,
     recipientName: "[CLIENT NAME]",
     recipientAddress: "[CLIENT ADDRESS]",
-    receiptNo: "[TRANSACTION ID]",
+    receiptNo: "[RECEIPT ID]",
+    paymentRef: "[PAYMENT REF]",
     transactionDate: "[DATE]",
     items: [{ service: "[SERVICE]", description: "[DESCRIPTION]", qty: 1, cost: 0 }],
     taxRatePercent: 0,
@@ -71,7 +72,8 @@ function toReceipt(
     address: issuer.address,
     recipientName: receipt.recipientName || "Client",
     recipientAddress: receipt.recipientAddress || "",
-    receiptNo: receipt.transactionId || "—",
+    receiptNo: receipt.invoiceNumber || "—",
+    paymentRef: receipt.transactionId || "—",
     invoiceNo: receipt.invoiceNumber,
     transactionDate: receiptDate(receipt.paidAt),
     items,
@@ -132,7 +134,7 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
                   }`}
                 >
                   <span className="block truncate font-semibold">
-                    Transaction ID {item.transactionId || "—"}
+                    Receipt ID {item.invoiceNumber || "—"}
                   </span>
                   <span className="mt-1 block truncate text-xs text-muted-foreground">
                     {item.recipientName || "Client"} · {formatCurrency(item.amount)}
@@ -142,7 +144,7 @@ export function ReceiptWorkspace({ issuer }: { issuer: ReceiptIssuerSettings }) 
             </div>
           )}
         </section>
-        <section className="bg-neutral-100 p-4">
+        <section className="overflow-x-auto bg-neutral-100 p-4">
           <ReceiptPreview data={selected ? toReceipt(selected, issuer) : blankReceipt(issuer)} />
         </section>
       </div>

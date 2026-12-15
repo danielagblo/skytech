@@ -61,6 +61,7 @@ export const defaultInvoice: InvoiceData = {
   accountName: "BRICSKY TECH",
   accountNumber: "3182364624",
   signatureName: "Daniel K. Agblo",
+  signatureUrl: "/assets/daniel-k-agblo-signature.png",
 };
 
 function qtyLabel(qty: number) {
@@ -215,48 +216,49 @@ export default function InvoicePreview({
             <p className="mt-[0.6cqi] text-right font-bold">Pay 50% upfront.</p>
           </div>
 
-          <div className="mt-auto pt-[3cqi]">
-            {data.notes?.trim() ? (
-              <div className="mb-[1.6cqi]">
-                <p className="font-bold">Terms & Conditions</p>
-                <p className="mt-[0.4cqi] whitespace-pre-line text-neutral-500">{data.notes}</p>
-              </div>
-            ) : null}
-            {paymentLines.length > 0 ? (
-              <>
-                <p className="font-bold">Payment info:</p>
-                {paymentLines.map((line) => {
-                  const split = line.indexOf(":");
-                  const label = split === -1 ? line : line.slice(0, split + 1);
-                  const value = split === -1 ? "" : line.slice(split + 1);
-                  return (
-                    <p key={line} className="text-neutral-600">
-                      {label}
-                      {value ? <span className="font-bold text-black">{value}</span> : null}
-                    </p>
-                  );
-                })}
-              </>
-            ) : null}
+          <div className="flex min-h-[16cqi] flex-1 items-center justify-center py-[1.5cqi]">
             <p
-              className="mt-[1.4cqi] leading-none text-neutral-500/75"
-              style={{ fontFamily: '"Great Vibes", cursive', fontSize: "3.4cqi" }}
+              aria-hidden
+              className="select-none whitespace-nowrap text-center font-bold leading-none tracking-[0.16em]"
+              style={{ fontSize: "10.5cqi", color: "rgba(4, 9, 91, 0.1)" }}
             >
-              Thank you for doing business with us
+              THANK YOU
             </p>
           </div>
 
-          <div className="-mx-[7%] mt-[2.4cqi] flex items-end gap-[1.4cqi]">
-            <div className="mb-[0.35cqi] h-[0.7cqi] min-w-0 flex-1 bg-[#04095B]" />
-            <div className="shrink-0 text-center">
-              {data.signatureUrl ? (
-                <img src={data.signatureUrl} alt="" className="mx-auto mb-[0.3cqi] h-[4cqi] w-auto object-contain" />
-              ) : null}
-              {data.signatureName ? <p className="font-bold leading-none">{data.signatureName}</p> : null}
-              <p className="mt-[0.35cqi] text-neutral-600">Authorised Sign</p>
+          {data.notes?.trim() ? (
+            <div className="pt-[1cqi]">
+              <p className="font-bold">Terms & Conditions</p>
+              <p className="mt-[0.4cqi] whitespace-pre-line text-neutral-500">{data.notes}</p>
             </div>
-            <div className="mb-[0.35cqi] h-[0.7cqi] w-[8%] shrink-0 bg-[#04095B]" />
+          ) : null}
+
+          <div className="flex items-end justify-between gap-[3cqi] pt-[1cqi]">
+            <div className="min-w-0 leading-snug" style={{ fontSize: "2.15cqi" }}>
+              {paymentLines.length > 0 ? (
+                <>
+                  <p className="font-bold">Payment info:</p>
+                  {paymentLines.map((line) => {
+                    const split = line.indexOf(":");
+                    const label = split === -1 ? line : line.slice(0, split + 1);
+                    const value = split === -1 ? "" : line.slice(split + 1);
+                    return (
+                      <p key={line} className="text-neutral-600">
+                        {label}
+                        {value ? <span className="font-bold text-black">{value}</span> : null}
+                      </p>
+                    );
+                  })}
+                </>
+              ) : null}
+            </div>
+            <img
+              src={data.signatureUrl || "/assets/daniel-k-agblo-signature.png"}
+              alt="Daniel K. Agblo, manager signature"
+              className="h-[15cqi] w-auto max-w-[46%] shrink-0 translate-y-[0.9cqi] object-contain"
+            />
           </div>
+          <div className="-mx-[7%] mt-[1.4cqi] h-[0.7cqi] bg-[#04095B]" />
           <p className="mt-[1.2cqi] text-center text-neutral-700">
             {[data.issuerPhone, data.issuerAddress, data.issuerEmail].filter(Boolean).join("  |  ")}
           </p>
