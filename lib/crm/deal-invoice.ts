@@ -1,3 +1,4 @@
+import { createdOn, formatCalendarDay, validFor14Days } from "@/lib/crm/invoice-dates";
 import { websiteOfferFromText, websiteOfferFromValue } from "@/lib/crm/website-offers";
 import { invoiceWasDeleted } from "@/lib/crm/document-deletions";
 import { crmExecute, crmQuery, newId, type MysqlRow } from "@/lib/crm/db";
@@ -103,11 +104,8 @@ export async function ensureSettlementInvoice(input: {
   if (taken.length) {
     invoiceNumber = `${invoiceNumber}-${input.dealId.replace(/[^a-z0-9]/gi, "").slice(0, 4).toUpperCase()}`;
   }
-  const issue = new Date();
-  const due = new Date(issue);
-  due.setDate(due.getDate() + 14);
-  const issueDate = issue.toISOString().slice(0, 10);
-  const dueDate = due.toISOString().slice(0, 10);
+  const issueDate = formatCalendarDay(createdOn(new Date()));
+  const dueDate = formatCalendarDay(validFor14Days(createdOn(new Date())));
 
   if (!existing.length) {
     await crmExecute(
@@ -147,9 +145,10 @@ export async function ensureSettlementInvoice(input: {
       );
     }
   } else {
+    const created = createdOn(existing[0].created_at);
     await crmExecute(
-      "UPDATE invoices SET invoice_number = ?, updated_at = NOW() WHERE id = ?",
-      [invoiceNumber, invoiceId],
+      "UPDATE invoices SET invoice_number = ?, issue_date = ?, due_date = ?, updated_at = NOW() WHERE id = ?",
+      [invoiceNumber, formatCalendarDay(created), formatCalendarDay(validFor14Days(created)), invoiceId],
     );
   }
 

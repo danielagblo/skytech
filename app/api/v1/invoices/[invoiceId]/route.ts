@@ -2,7 +2,7 @@ import { NextRequest } from "next/server";
 import { getAuthUser, apiSuccess, apiError } from "@/lib/crm/auth";
 import { crmExecute, crmQuery, initCrmSchema, MysqlRow, newId } from "@/lib/crm/db";
 import { formatInvoice } from "@/lib/crm/formatters";
-import { invalidAfterIssue, parseIssueDate } from "@/lib/crm/invoice-dates";
+import { createdOn, formatCalendarDay, validFor14Days } from "@/lib/crm/invoice-dates";
 import { rememberInvoiceDeletion } from "@/lib/crm/document-deletions";
 import { deleteReceiptsForInvoice } from "@/lib/crm/payment-receipt";
 
@@ -77,6 +77,9 @@ export async function PUT(
     }
 
     const balanceDue = Math.max(0, total - amountPaid);
+    const created = createdOn(current.created_at);
+    const issueDate = formatCalendarDay(created);
+    const dueDate = formatCalendarDay(validFor14Days(created));
 
     await crmExecute(
       `UPDATE invoices SET
@@ -85,8 +88,8 @@ export async function PUT(
         recipient_company = COALESCE(?, recipient_company),
         recipient_email = COALESCE(?, recipient_email),
         recipient_address = COALESCE(?, recipient_address),
-        issue_date = COALESCE(?, issue_date),
-        due_date = COALESCE(?, due_date),
+        issue_date = ?,
+        due_date = ?,
         subtotal = ?,
         tax_rate = ?,
         tax_amount = ?,
@@ -103,8 +106,8 @@ export async function PUT(
         body.recipientCompany ?? null,
         body.recipientEmail ?? null,
         body.recipientAddress ?? null,
-        parseIssueDate(body.issueDate),
-        invalidAfterIssue(body.issueDate),
+        issueDate,
+        dueDate,
         subtotal,
         taxRate,
         taxAmount,

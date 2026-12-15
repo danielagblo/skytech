@@ -4,7 +4,7 @@ import { crmExecute, crmQuery, initCrmSchema, MysqlRow, newId } from "@/lib/crm/
 import { formatInvoice } from "@/lib/crm/formatters";
 import { Invoice } from "@/types/invoice.types";
 import { camelize } from "@/lib/case-conversion";
-import { invalidAfterIssue, parseIssueDate } from "@/lib/crm/invoice-dates";
+import { createdOn, formatCalendarDay, validFor14Days } from "@/lib/crm/invoice-dates";
 
 export async function GET(request: NextRequest) {
   try {
@@ -78,6 +78,7 @@ export async function POST(request: NextRequest) {
     const discountAmount = Number(body.discountAmount ?? rawBody.discount_amount) || 0;
     const total = Math.max(0, subtotal + taxAmount - discountAmount);
     const balanceDue = total;
+    const createdDay = createdOn(new Date());
     const dealId = body.dealId ?? rawBody.deal_id ?? rawBody.dealId ?? null;
     if (dealId) {
       const existing = await crmQuery<MysqlRow>(
@@ -117,8 +118,8 @@ export async function POST(request: NextRequest) {
         body.recipientCompany || rawBody.recipient_company || null,
         body.recipientEmail || rawBody.recipient_email || null,
         body.recipientAddress || rawBody.recipient_address || null,
-        parseIssueDate(body.issueDate || rawBody.issue_date),
-        invalidAfterIssue(body.issueDate || rawBody.issue_date),
+        formatCalendarDay(createdDay),
+        formatCalendarDay(validFor14Days(createdDay)),
         subtotal,
         taxRate,
         taxAmount,

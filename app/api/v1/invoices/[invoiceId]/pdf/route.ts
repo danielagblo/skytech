@@ -4,8 +4,8 @@ import { NextRequest } from "next/server";
 import { getAuthUser, apiError } from "@/lib/crm/auth";
 import { crmQuery, initCrmSchema, MysqlRow } from "@/lib/crm/db";
 import { buildSkytechDocumentPdf, pdfMoney } from "@/lib/crm/skytech-document-pdf";
-import { formatDate } from "@/lib/utils";
-import { invalidAfterIssue } from "@/lib/crm/invoice-dates";
+import { format } from "date-fns";
+import { createdOn, validFor14Days } from "@/lib/crm/invoice-dates";
 
 export async function GET(
   request: NextRequest,
@@ -31,10 +31,8 @@ export async function GET(
     const signaturePng = await readFile(
       path.join(process.cwd(), "public", "assets", "daniel-k-agblo-signature.png"),
     );
-    const issued = invoice.issue_date || invoice.issued_at || invoice.created_at;
-    const invalidAfter = invoice.due_date
-      ? new Date(invoice.due_date)
-      : invalidAfterIssue(issued);
+    const created = createdOn(invoice.created_at);
+    const due = validFor14Days(created);
     const subtotal = Number(invoice.subtotal || 0);
     const taxRate = Number(invoice.tax_rate || 0);
     const discount = Number(invoice.discount_amount || 0);
@@ -52,11 +50,8 @@ export async function GET(
         .map((line) => String(line)),
       meta: [
         { label: "Invoice#", value: String(invoice.invoice_number || `INV-${String(invoice.id).slice(0, 8)}`) },
-        { label: "Date", value: issued ? formatDate(issued) : "—" },
-        {
-          label: "Due Date",
-          value: invalidAfter && !Number.isNaN(invalidAfter.getTime()) ? formatDate(invalidAfter) : "—",
-        },
+        { label: "Date", value: format(created, "do MMMM yyyy") },
+        { label: "Due Date", value: format(due, "do MMMM yyyy") },
       ],
       items: items.map((item) => ({
         description: String(item.description || "Item"),

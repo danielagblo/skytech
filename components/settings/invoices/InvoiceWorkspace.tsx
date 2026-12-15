@@ -55,7 +55,6 @@ import {
   useDeleteInvoice,
   useInvoice,
   useInvoices,
-  useIssueInvoice,
   useRecordInvoicePayment,
   useSendInvoice,
   useUpdateInvoice,
@@ -158,7 +157,7 @@ const toDraftValues = (invoice: Invoice): DraftValues => ({
   recipientCompany: invoice.recipientCompany ?? "",
   recipientEmail: invoice.recipientEmail ?? "",
   recipientAddress: invoice.recipientAddress ?? "",
-  issueDate: invoice.issueDate ?? "",
+  issueDate: calendarDay(invoice.createdAt) || invoice.issueDate || "",
   taxRate: invoice.taxRate,
   discountAmount: invoice.discountAmount,
   notes: invoice.notes ?? "",
@@ -196,6 +195,11 @@ const requestFrom = (values: DraftValues): InvoiceDraftRequest => ({
 
 const displayNumber = (invoice: Invoice) =>
   invoice.invoiceNumber ?? `Draft ${invoice.id.slice(0, 8)}`;
+
+const calendarDay = (value?: string | null) => {
+  const match = String(value || "").match(/^(\d{4}-\d{2}-\d{2})/);
+  return match ? match[1] : "";
+};
 
 const dueOnFromIssue = (issueDate: string) =>
   issueDate ? addDays(new Date(`${issueDate}T00:00:00`), 14) : null;
@@ -331,9 +335,7 @@ export const InvoiceWorkspace = ({
     Record<string, boolean>
   >({});
   const [paymentOpen, setPaymentOpen] = useState(false);
-  const [confirm, setConfirm] = useState<"issue" | "delete" | "void" | null>(
-    null,
-  );
+  const [confirm, setConfirm] = useState<"delete" | "void" | null>(null);
 
   const { role } = usePermission();
   const canDeleteDocuments = role === "ADMIN";
@@ -359,7 +361,6 @@ export const InvoiceWorkspace = ({
   const deals = useDeals({ page: 0, size: 100 });
   const createInvoice = useCreateInvoice();
   const updateInvoice = useUpdateInvoice();
-  const issueInvoice = useIssueInvoice();
   const deleteInvoice = useDeleteInvoice();
   const deleteReceipt = useMutation({
     mutationFn: (id: string) => api.delete(`/receipts/${id}`),
@@ -555,7 +556,6 @@ export const InvoiceWorkspace = ({
 
   const runConfirmedAction = async () => {
     if (!invoice || !confirm) return;
-    if (confirm === "issue") await issueInvoice.mutateAsync(invoice.id);
     if (confirm === "delete") {
       await deleteInvoice.mutateAsync(invoice.id);
       startNew();
@@ -565,14 +565,14 @@ export const InvoiceWorkspace = ({
   };
 
   const actionPending =
-    issueInvoice.isPending || deleteInvoice.isPending || voidInvoice.isPending;
+    deleteInvoice.isPending || voidInvoice.isPending;
   const canSend = Boolean(
     invoice &&
     selectedLead.data?.emailOptIn &&
-    ["ISSUED", "SENT", "SEND_FAILED"].includes(invoice.status),
+    ["DRAFT", "ISSUED", "SENT", "SEND_FAILED"].includes(invoice.status),
   );
   const canPay = Boolean(
-    invoice && !["DRAFT", "SENDING", "PAID", "VOID"].includes(invoice.status),
+    invoice && !["SENDING", "PAID", "VOID"].includes(invoice.status),
   );
   const canVoid = Boolean(
     invoice &&
@@ -594,11 +594,11 @@ export const InvoiceWorkspace = ({
   const previewAddress =
     draftValues.recipientAddress || previewLead?.address || "";
   const chosenIssueDate =
+    calendarDay(invoice?.createdAt) ||
     draftValues.issueDate ||
-    (invoice?.issueDate ? String(invoice.issueDate) : "") ||
-    "";
+    format(new Date(), "yyyy-MM-dd");
   const dueOn = dueOnFromIssue(chosenIssueDate);
-  const draftDue = dueOnFromIssue(draftValues.issueDate ?? "");
+  const draftDue = dueOn;
   const previewDate = chosenIssueDate
     ? format(new Date(`${chosenIssueDate}T00:00:00`), "do MMMM yyyy")
     : invoice
@@ -787,20 +787,30 @@ export const InvoiceWorkspace = ({
                         )}
                       </div>
                       <div>
-                        <Label>Issue date</Label>
-                        <Input type="date" {...form.register("issueDate")} />
+                        <Label>Invoice date</Label>
+                        <Input
+                          type="date"
+                          readOnly
+                          disabled
+                          tabIndex={-1}
+                          aria-readonly="true"
+                          className="disabled:opacity-100"
+                          value={chosenIssueDate}
+                        />
                       </div>
                       <div>
                         <Label>Due date</Label>
                         <Input
                           type="date"
                           readOnly
+                          disabled
                           tabIndex={-1}
+                          className="disabled:opacity-100"
                           value={draftDue ? format(draftDue, "yyyy-MM-dd") : ""}
-                          aria-label="Due date, 14 days from the issue date"
+                          aria-label="Due date, 14 days from the date the invoice was created"
                         />
                         <p className="mt-1 text-xs text-muted-foreground">
-                          14 days from the issue date.
+                          Valid for 14 days from the date the invoice was created.
                         </p>
                       </div>
                     </div>
@@ -992,7 +1002,7 @@ export const InvoiceWorkspace = ({
               </div>
             )}
 
-            {invoice && !["DRAFT", "VOID"].includes(invoice.status) && (
+            {invoice && invoice.status !== "VOID" && (
               <label className="flex items-start gap-3 rounded-xl border p-4">
                 <Checkbox
                   className="mt-0.5"
@@ -1032,7 +1042,7 @@ export const InvoiceWorkspace = ({
 
             {invoice &&
               !selectedLead.data?.emailOptIn &&
-              !["DRAFT", "VOID"].includes(invoice.status) && (
+              invoice.status !== "VOID" && (
                 <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
                   This client has not consented to email communication. Provide
                   a printed copy, then confirm reception above.
@@ -1049,15 +1059,6 @@ export const InvoiceWorkspace = ({
                       : "Create draft"}
                 </Button>
               )}
-              {invoice?.status === "DRAFT" && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setConfirm("issue")}
-                >
-                  Issue invoice
-                </Button>
-              )}
               {canDeleteDocuments && invoice && (
                 <Button
                   type="button"
@@ -1068,7 +1069,7 @@ export const InvoiceWorkspace = ({
                   Delete invoice
                 </Button>
               )}
-              {invoice && invoice.status !== "DRAFT" && (
+              {invoice && invoice.status !== "VOID" && (
                 <Button
                   type="button"
                   variant="outline"
@@ -1534,27 +1535,13 @@ export const InvoiceWorkspace = ({
       <ConfirmModal
         open={Boolean(confirm)}
         onOpenChange={(open) => !open && setConfirm(null)}
-        title={
-          confirm === "issue"
-            ? "Issue this invoice?"
-            : confirm === "delete"
-              ? "Delete this invoice?"
-              : "Void this invoice?"
-        }
+        title={confirm === "delete" ? "Delete this invoice?" : "Void this invoice?"}
         description={
-          confirm === "issue"
-            ? "Issuing freezes the number, line items, issuer details, and financial values."
-            : confirm === "delete"
-              ? "This removes the invoice and the receipts recorded under it. The deal will not create them again."
-              : "The invoice will be marked void. Only unpaid issued invoices can be voided."
+          confirm === "delete"
+            ? "This removes the invoice and the receipts recorded under it. The deal will not create them again."
+            : "The invoice will be marked void. Only unpaid issued invoices can be voided."
         }
-        confirmLabel={
-          confirm === "issue"
-            ? "Issue invoice"
-            : confirm === "delete"
-              ? "Delete invoice"
-              : "Void invoice"
-        }
+        confirmLabel={confirm === "delete" ? "Delete invoice" : "Void invoice"}
         pending={actionPending}
         onConfirm={() => void runConfirmedAction()}
       />
