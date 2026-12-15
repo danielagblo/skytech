@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm, useWatch } from "react-hook-form";
 import type { UseFormReturn } from "react-hook-form";
@@ -48,6 +48,7 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { Pagination } from "@/components/shared/Pagination";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { useDeals } from "@/hooks/useDeals";
+import { usePermission } from "@/hooks/usePermission";
 import {
   useCreateInvoice,
   useConfirmInvoiceReception,
@@ -267,6 +268,8 @@ type StoredReceipt = {
   recipientAddress: string | null;
   items: Array<{ service: string; description?: string; qty: number; cost: number }>;
   paidAt: string;
+  invoiceTotal?: number | null;
+  arrears?: number | null;
 };
 
 function toReceiptPreview(
@@ -294,6 +297,8 @@ function toReceiptPreview(
     taxAmount: 0,
     subtotal,
     total: subtotal,
+    invoiceTotal: receipt.invoiceTotal,
+    arrears: receipt.arrears,
   };
 }
 
@@ -320,6 +325,7 @@ export const InvoiceWorkspace = ({
   const [receiptPreviewOpen, setReceiptPreviewOpen] = useState(false);
   const [receiptPreviewData, setReceiptPreviewData] = useState<ReceiptPreviewData | null>(null);
   const [receiptDownloadingId, setReceiptDownloadingId] = useState<string | null>(null);
+  const [receiptDeleteId, setReceiptDeleteId] = useState<string | null>(null);
   const [sendOpen, setSendOpen] = useState(false);
   const [receptionOverride, setReceptionOverride] = useState<
     Record<string, boolean>
@@ -329,6 +335,9 @@ export const InvoiceWorkspace = ({
     null,
   );
 
+  const { role } = usePermission();
+  const canDeleteDocuments = role === "ADMIN";
+  const queryClient = useQueryClient();
   const invoices = useInvoices({
     search: search || undefined,
     status,
@@ -352,6 +361,15 @@ export const InvoiceWorkspace = ({
   const updateInvoice = useUpdateInvoice();
   const issueInvoice = useIssueInvoice();
   const deleteInvoice = useDeleteInvoice();
+  const deleteReceipt = useMutation({
+    mutationFn: (id: string) => api.delete(`/receipts/${id}`),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: ["receipts"] });
+      setReceiptPreviewOpen(false);
+      toast.success("Receipt deleted.");
+    },
+    onError: () => toast.error("The receipt could not be deleted."),
+  });
   const voidInvoice = useVoidInvoice();
   const sendInvoice = useSendInvoice();
   const confirmReception = useConfirmInvoiceReception();
@@ -1032,22 +1050,23 @@ export const InvoiceWorkspace = ({
                 </Button>
               )}
               {invoice?.status === "DRAFT" && (
-                <>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    onClick={() => setConfirm("issue")}
-                  >
-                    Issue invoice
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="destructive"
-                    onClick={() => setConfirm("delete")}
-                  >
-                    Delete draft
-                  </Button>
-                </>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setConfirm("issue")}
+                >
+                  Issue invoice
+                </Button>
+              )}
+              {canDeleteDocuments && invoice && (
+                <Button
+                  type="button"
+                  variant="destructive"
+                  onClick={() => setConfirm("delete")}
+                >
+                  <Trash2 className="h-4 w-4" />
+                  Delete invoice
+                </Button>
               )}
               {invoice && invoice.status !== "DRAFT" && (
                 <Button
@@ -1285,6 +1304,9 @@ export const InvoiceWorkspace = ({
                                 <span className="mt-0.5 block truncate text-xs text-muted-foreground">
                                   {formatCurrency(receipt.amount)} ·{" "}
                                   {formatDate(receipt.paidAt)}
+                                  {(receipt.arrears ?? 0) >= 1
+                                    ? ` · Arrears ${formatCurrency(receipt.arrears)}`
+                                    : ""}
                                 </span>
                               </span>
                               <span className="flex shrink-0 flex-wrap gap-2">
@@ -1327,6 +1349,18 @@ export const InvoiceWorkspace = ({
                                   <Download className="h-3.5 w-3.5" />
                                   {receiptDownloadingId === receipt.id ? "Preparing…" : "Download receipt PDF"}
                                 </Button>
+                                {canDeleteDocuments ? (
+                                  <Button
+                                    type="button"
+                                    size="sm"
+                                    variant="destructive"
+                                    disabled={deleteReceipt.isPending}
+                                    onClick={() => setReceiptDeleteId(receipt.id)}
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                    Delete receipt
+                                  </Button>
+                                ) : null}
                               </span>
                             </li>
                           ))}
@@ -1504,25 +1538,39 @@ export const InvoiceWorkspace = ({
           confirm === "issue"
             ? "Issue this invoice?"
             : confirm === "delete"
-              ? "Delete this draft?"
+              ? "Delete this invoice?"
               : "Void this invoice?"
         }
         description={
           confirm === "issue"
             ? "Issuing freezes the number, line items, issuer details, and financial values."
             : confirm === "delete"
-              ? "This editable draft will be permanently deleted."
+              ? "This removes the invoice and the receipts recorded under it. The deal will not create them again."
               : "The invoice will be marked void. Only unpaid issued invoices can be voided."
         }
         confirmLabel={
           confirm === "issue"
             ? "Issue invoice"
             : confirm === "delete"
-              ? "Delete draft"
+              ? "Delete invoice"
               : "Void invoice"
         }
         pending={actionPending}
         onConfirm={() => void runConfirmedAction()}
+      />
+      <ConfirmModal
+        open={Boolean(receiptDeleteId)}
+        onOpenChange={(open) => !open && setReceiptDeleteId(null)}
+        title="Delete this receipt?"
+        description="This removes the receipt. The payment stays on the deal, and the receipt will not be created again."
+        confirmLabel="Delete receipt"
+        pending={deleteReceipt.isPending}
+        onConfirm={() => {
+          if (!receiptDeleteId) return;
+          const id = receiptDeleteId;
+          setReceiptDeleteId(null);
+          deleteReceipt.mutate(id);
+        }}
       />
     </div>
   );

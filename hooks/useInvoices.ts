@@ -126,8 +126,8 @@ export const useIssueInvoice = lifecycleMutation(
 );
 export const useDeleteInvoice = lifecycleMutation(
   invoicesService.delete,
-  "Invoice draft deleted.",
-  "Only editable drafts can be deleted.",
+  "Invoice deleted.",
+  "The invoice could not be deleted.",
 );
 export const useVoidInvoice = lifecycleMutation(
   invoicesService.void,

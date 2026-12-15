@@ -34,6 +34,8 @@ export interface ReceiptPreviewData {
   taxAmount: number;
   subtotal: number;
   total: number;
+  invoiceTotal?: number | null;
+  arrears?: number | null;
 }
 
 const ISSUER = {
@@ -212,6 +214,20 @@ export default function ReceiptPreview({ data }: { data: ReceiptPreviewData }) {
               <span>Total:</span>
               <span>{formatCurrency(data.total)}</span>
             </div>
+            {(data.arrears ?? 0) >= 1 ? (
+              <>
+                {data.invoiceTotal != null ? (
+                  <div className="flex justify-between py-[0.25cqi]">
+                    <span>Invoice total:</span>
+                    <span>{formatCurrency(data.invoiceTotal)}</span>
+                  </div>
+                ) : null}
+                <div className="flex justify-between py-[0.25cqi] font-bold">
+                  <span>Arrears:</span>
+                  <span>{formatCurrency(data.arrears ?? 0)}</span>
+                </div>
+              </>
+            ) : null}
           </div>
 
           <div className="flex min-h-[16cqi] flex-1 items-center justify-center py-[1.5cqi]">

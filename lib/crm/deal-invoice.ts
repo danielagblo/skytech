@@ -1,4 +1,5 @@
 import { websiteOfferFromText, websiteOfferFromValue } from "@/lib/crm/website-offers";
+import { invoiceWasDeleted } from "@/lib/crm/document-deletions";
 import { crmExecute, crmQuery, newId, type MysqlRow } from "@/lib/crm/db";
 
 const SETTLEMENT_STAGES = new Set(["SETTLEMENT", "PAYMENT", "CLIENT_RETENTION"]);
@@ -55,6 +56,7 @@ export async function ensureSettlementInvoice(input: {
     [input.dealId],
   );
   if (!deals.length) return null;
+  if (await invoiceWasDeleted(input.dealId)) return null;
   const deal = deals[0];
   const amount = Number(input.agreedAmount ?? deal.contract_value ?? 0);
   const stageOk =

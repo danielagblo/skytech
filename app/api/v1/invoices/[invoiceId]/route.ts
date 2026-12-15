@@ -3,6 +3,8 @@ import { getAuthUser, apiSuccess, apiError } from "@/lib/crm/auth";
 import { crmExecute, crmQuery, initCrmSchema, MysqlRow, newId } from "@/lib/crm/db";
 import { formatInvoice } from "@/lib/crm/formatters";
 import { invalidAfterIssue, parseIssueDate } from "@/lib/crm/invoice-dates";
+import { rememberInvoiceDeletion } from "@/lib/crm/document-deletions";
+import { deleteReceiptsForInvoice } from "@/lib/crm/payment-receipt";
 
 export async function GET(
   request: NextRequest,
@@ -132,9 +134,18 @@ export async function DELETE(
   try {
     const user = await getAuthUser(request);
     if (!user) return apiError("Unauthorized", 401);
+    if (user.role !== "ADMIN") return apiError("Only an admin can delete an invoice", 403);
 
     const { invoiceId } = await params;
     await initCrmSchema();
+    const rows = await crmQuery<MysqlRow>("SELECT * FROM invoices WHERE id = ? LIMIT 1", [invoiceId]);
+    if (!rows.length) return apiError("Invoice not found", 404);
+    const invoice = rows[0];
+    const dealId = invoice.deal_id ? String(invoice.deal_id) : null;
+    const invoiceNumber = invoice.invoice_number ? String(invoice.invoice_number) : "";
+
+    await deleteReceiptsForInvoice(invoiceNumber, dealId);
+    if (dealId) await rememberInvoiceDeletion(dealId);
     await crmExecute("DELETE FROM invoice_items WHERE invoice_id = ?", [invoiceId]);
     await crmExecute("DELETE FROM invoice_payments WHERE invoice_id = ?", [invoiceId]);
     await crmExecute("DELETE FROM invoices WHERE id = ?", [invoiceId]);

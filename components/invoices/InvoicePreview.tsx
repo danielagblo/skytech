@@ -1,8 +1,7 @@
 "use client";
 
 /**
- * On-screen invoice laid over the Skytech Ghana letterhead.
- * The PDF download stamps the same fields onto that letterhead file.
+ * On-screen invoice. PDF download captures this same layout.
  */
 
 import { formatCurrency } from "@/lib/utils";
