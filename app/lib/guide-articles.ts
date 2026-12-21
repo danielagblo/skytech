@@ -178,6 +178,18 @@ export const GUIDE_FAQS: Record<string, ArticleFaq[]> = {
         "Package prices can be updated. The pricing page is the current source, and the invoice uses that source.",
     },
   ],
+  "how-much-does-a-full-website-cost-in-ghana": [
+    {
+      question: "How much does a full website cost in Ghana?",
+      answer:
+        "The cost depends on the pages, the design, and whether a visitor must enquire, book, or pay. Skytech Ghana publishes the current package prices on the pricing page.",
+    },
+    {
+      question: "What should a website quote include besides the pages?",
+      answer:
+        "Ask whether the quote includes the domain in the business name, hosting, a secure connection, search setup, and support after launch. A low first price often leaves those items out.",
+    },
+  ],
   "how-ai-automation-is-transforming-businesses-in-ghana": [
     {
       question: "Does AI automation replace staff?",
@@ -656,6 +668,73 @@ export const GUIDE_ARTICLES: BlogPost[] = [
           question: "Why are the amounts not repeated in this guide?",
           answer:
             "Package prices can be updated. The pricing page is the current source, and the invoice uses that source.",
+        },
+      ]),
+    ],
+  }),
+  note({
+    slug: "how-much-does-a-full-website-cost-in-ghana",
+    title: "How Much Does a Full Website Cost in Ghana?",
+    excerpt:
+      "A full website costs more when it needs more pages, custom design, or a way to take payment or a booking. This guide explains what to budget for and where the current prices are published.",
+    category: "Website",
+    coverImage: "/images/insights/website-cost.jpg",
+    publishedAt: "2026-12-21T16:20:00.000Z",
+    blocks: [
+      paragraph(
+        "How Much Does a Full Website Cost in Ghana? The cost depends on the number of pages, the design work, and whether the site must take an online payment or a booking. A short site that helps a customer call or send a message is a different job from a shop that must complete a sale.",
+      ),
+      paragraph(
+        "If you are planning to take the business online, list what a visitor should be able to do before you compare quotes. That list shows whether a low price is complete, or whether hosting, the domain, or support will be added later. Skytech Ghana publishes the current package prices on the pricing page.",
+      ),
+      heading("Typical Price Breakdown for a Full Website"),
+      heading("Standard Business Website", "h3"),
+      paragraph(
+        "This is the usual starting point for a company, clinic, school, or service provider. The site needs enough pages to explain the work, a layout that works on a phone, a contact or quote form, a WhatsApp link, basic search setup, and a map. Skytech Ghana sells this kind of work as the basic and standard website packages. The current amounts are on the pricing page.",
+      ),
+      heading("Corporate & Brand-Led Website", "h3"),
+      paragraph(
+        "An established organisation may need a more careful design, faster pages, stronger security, and a clearer search structure. If that work fits a published package, use the pricing page. If the brief is larger than those packages, ask for a written quote that names the pages and the support after launch.",
+      ),
+      heading("Full E-Commerce Store", "h3"),
+      paragraph(
+        "A shop or a booking site costs more because the customer must choose a product or a time, then pay or reserve. That work includes a catalogue, a cart or booking step, order handling, and a payment method the business can actually use, such as mobile money or a card. Skytech Ghana prices this as the ecommerce or booking package. The current amount is on the pricing page.",
+      ),
+      heading("What Else Should You Budget For?"),
+      paragraph(
+        "A website also needs the domain, hosting, and a secure connection so it can stay online. After launch it needs backups, updates, and small content changes. Skytech Ghana website packages include the software, hosting, the domain, basic search setup, and maintenance for the first year. Renewal after that year is listed with the package on the pricing page.",
+      ),
+      bullets([
+        "Domain name: the address should be registered in the business name, so the business can keep it.",
+        "Web hosting and SSL: the site needs a place to live and a secure connection for visitors.",
+        "Ongoing maintenance: someone should still answer when a form, a photo, or a price needs to change.",
+      ]),
+      heading("What Separates a Real Investment from a Cheap Shortcut?"),
+      paragraph(
+        "Before you pay, confirm that the quote includes the domain in your own name, pages that load and work on a phone, on-page search setup so Google can read the site, and a written agreement for the timeline and the support after launch. A cheap quote that leaves those items out usually costs more once the site has to go live.",
+      ),
+      paragraph(
+        "Skytech Ghana builds websites so a visitor can enquire, book, or pay. Packages include software, hosting, the domain, basic search setup, and support for the first year. Current prices are on the pricing page.",
+      ),
+      rich([
+        "See the ",
+        offers,
+        ", read ",
+        { label: "how much it costs to build a website in Ghana", href: "/insights/how-much-does-it-cost-to-build-a-website-in-ghana" },
+        ", or ",
+        contact,
+        ".",
+      ]),
+      ...faqBlocks([
+        {
+          question: "How much does a full website cost in Ghana?",
+          answer:
+            "The cost depends on the pages, the design, and whether a visitor must enquire, book, or pay. Skytech Ghana publishes the current package prices on the pricing page.",
+        },
+        {
+          question: "What should a website quote include besides the pages?",
+          answer:
+            "Ask whether the quote includes the domain in the business name, hosting, a secure connection, search setup, and support after launch. A low first price often leaves those items out.",
         },
       ]),
     ],

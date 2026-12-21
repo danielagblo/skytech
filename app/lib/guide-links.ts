@@ -11,6 +11,7 @@ export const GUIDE_LINKS = [
   { name: "Best Web Development Company in Ghana 2026: Complete Guide", path: "/insights/best-web-development-company-in-ghana-2026" },
   { name: "Updated Pricing Guide", path: "/insights/updated-pricing-guide" },
   { name: "Complete Pricing Guide 2025", path: "/insights/complete-pricing-guide-2025" },
+  { name: "How Much Does a Full Website Cost in Ghana?", path: "/insights/how-much-does-a-full-website-cost-in-ghana" },
   { name: "How AI Automation Is Transforming Businesses in Ghana (2026 Guide)", path: "/insights/how-ai-automation-is-transforming-businesses-in-ghana" },
   { name: "Best Web Development Company in Accra: How to Choose the Right Partner", path: "/insights/best-web-development-company-in-accra" },
   { name: "Digital Transformation in Ghana: How AI and Automation Are Reshaping Businesses", path: "/insights/digital-transformation-in-ghana" },
