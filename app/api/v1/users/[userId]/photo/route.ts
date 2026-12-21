@@ -14,12 +14,16 @@ function asBuffer(value: unknown): Buffer | null {
 }
 
 function decodeDataUrl(value: string): { mime: string; bytes: Buffer } | null {
-  const match = value.match(/^data:([^;,]+)?(;base64)?,(.*)$/s);
-  if (!match) return null;
-  const mime = match[1] || "image/jpeg";
-  const payload = match[3] || "";
+  if (!value.startsWith("data:")) return null;
+  const comma = value.indexOf(",");
+  if (comma < 0) return null;
+  const header = value.slice(5, comma);
+  const payload = value.slice(comma + 1);
+  const parts = header.split(";");
+  const mime = parts[0] || "image/jpeg";
+  const isBase64 = parts.indexOf("base64") >= 0;
   try {
-    const bytes = match[2]
+    const bytes = isBase64
       ? Buffer.from(payload, "base64")
       : Buffer.from(decodeURIComponent(payload));
     return bytes.length ? { mime, bytes } : null;
