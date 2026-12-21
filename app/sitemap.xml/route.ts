@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getAllBlogPosts } from "@/app/lib/blog";
+import { FOOTER_GUIDES } from "@/app/lib/footer-guides";
 
 export const dynamic = "force-dynamic";
 
@@ -15,8 +16,11 @@ function escapeXml(value: string) {
 export async function GET() {
   const baseUrl = "https://skytechghana.com";
   const posts = await getAllBlogPosts();
-  const articleRoutes = Array.from(new Set(posts.map((post) => post.slug).filter(Boolean))).map(
-    (slug) => `/insights/${slug}`,
+  const articleRoutes = Array.from(
+    new Set([
+      ...posts.map((post) => post.slug).filter(Boolean).map((slug) => `/insights/${slug}`),
+      ...FOOTER_GUIDES.map((guide) => guide.path),
+    ]),
   );
 
   const routes = [

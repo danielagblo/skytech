@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { FOOTER_GUIDES } from "@/app/lib/footer-guides";
 
 const sections = [
   {
@@ -36,6 +37,10 @@ const sections = [
     ],
   },
   {
+    title: "Locations and guides",
+    links: FOOTER_GUIDES.map((guide) => ({ name: guide.name, path: guide.path })),
+  },
+  {
     title: "Legal",
     links: [
       { name: "Privacy Policy", path: "/privacy-policy" },
@@ -47,7 +52,7 @@ const sections = [
 export const metadata = {
   title: "Sitemap - Skytech Ghana",
   description:
-    "Browse every page on the Skytech Ghana website, from company information and services to insights, FAQs, and legal pages.",
+    "Browse every page on the Skytech Ghana website, from company information and services to insights, location guides, FAQs, and legal pages.",
 };
 
 export default function SitemapPage() {
