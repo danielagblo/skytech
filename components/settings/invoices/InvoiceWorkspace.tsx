@@ -87,6 +87,7 @@ import {
   invoiceOfferById,
   invoiceOfferFromContext,
 } from "@/lib/crm/invoice-offers";
+import { invoiceContact } from "@/lib/crm/invoice-contact";
 
 const itemSchema = z.object({
   description: z.string().trim().min(2, "Describe this line item.").max(500),
@@ -589,7 +590,12 @@ export const InvoiceWorkspace = ({
     "Recipient";
   const previewCompany =
     draftValues.recipientCompany || previewLead?.companyName || "";
-  const previewEmail = draftValues.recipientEmail || previewLead?.email || "";
+  const previewEmail = invoiceContact(
+    draftValues.recipientEmail || previewLead?.email,
+    previewLead?.phone1,
+    previewLead?.whatsapp,
+    previewLead?.phone2,
+  );
   const previewAddress =
     draftValues.recipientAddress || previewLead?.address || "";
   const chosenIssueDate =

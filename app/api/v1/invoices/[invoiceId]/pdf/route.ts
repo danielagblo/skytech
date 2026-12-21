@@ -4,6 +4,7 @@ import { NextRequest } from "next/server";
 import { getAuthUser, apiError } from "@/lib/crm/auth";
 import { crmQuery, initCrmSchema, MysqlRow } from "@/lib/crm/db";
 import { readSubLines } from "@/lib/crm/formatters";
+import { invoiceContact } from "@/lib/crm/invoice-contact";
 import { buildSkytechDocumentPdf, pdfMoney } from "@/lib/crm/skytech-document-pdf";
 import { format } from "date-fns";
 import { createdOn, validFor14Days } from "@/lib/crm/invoice-dates";
@@ -27,6 +28,19 @@ export async function GET(
       "SELECT * FROM invoice_items WHERE invoice_id = ? ORDER BY position ASC, created_at ASC",
       [invoiceId]
     );
+    const deals = invoice.deal_id
+      ? await crmQuery<MysqlRow>("SELECT lead_id FROM deals WHERE id = ? LIMIT 1", [invoice.deal_id])
+      : [];
+    const leads = deals[0]?.lead_id
+      ? await crmQuery<MysqlRow>("SELECT email, phone_1, phone_2, whatsapp FROM leads WHERE id = ? LIMIT 1", [deals[0].lead_id])
+      : [];
+    const lead = leads[0];
+    const contact = invoiceContact(
+      invoice.recipient_email || lead?.email,
+      lead?.phone_1,
+      lead?.whatsapp,
+      lead?.phone_2,
+    );
 
     const logoPng = await readFile(path.join(process.cwd(), "public", "skytech-lockup-clear.png"));
     const signaturePng = await readFile(
@@ -46,7 +60,7 @@ export async function GET(
       signaturePng: new Uint8Array(signaturePng),
       recipientLabel: "Invoice to:",
       recipientName: String(invoice.recipient_name || "Client"),
-      recipientLines: [invoice.recipient_company, invoice.recipient_email, invoice.recipient_address]
+      recipientLines: [invoice.recipient_company, contact, invoice.recipient_address]
         .filter(Boolean)
         .map((line) => String(line)),
       meta: [

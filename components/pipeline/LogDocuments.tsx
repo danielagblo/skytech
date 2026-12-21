@@ -14,6 +14,8 @@ import { useInvoices } from "@/hooks/useInvoices";
 import { useLead } from "@/hooks/useLeads";
 import { formatDate } from "@/lib/utils";
 import { invoiceOfferById, invoiceOfferFromContext } from "@/lib/crm/invoice-offers";
+import { invoiceContact } from "@/lib/crm/invoice-contact";
+import { leadsService } from "@/services/leads.service";
 import api from "@/lib/axios";
 import InvoicePreview, { type InvoiceData } from "@/components/invoices/InvoicePreview";
 import { downloadInvoicePDF, openInvoicePdf } from "@/components/invoices/InvoicePDF";
@@ -88,7 +90,7 @@ function prettyDay(value?: string | null) {
   return formatDate(value);
 }
 
-function invoicePreviewData(invoice: Invoice): InvoiceData {
+function invoicePreviewData(invoice: Invoice, lead?: Lead): InvoiceData {
   return {
     issuerName: ISSUER.name,
     issuerEmail: ISSUER.email,
@@ -97,7 +99,17 @@ function invoicePreviewData(invoice: Invoice): InvoiceData {
     paymentInstructions: ISSUER.paymentInstructions,
     clientName: invoice.recipientName || "Client",
     clientCompany: invoice.recipientCompany || "",
-    clientAddress: [invoice.recipientEmail, invoice.recipientAddress].filter(Boolean).join("\n"),
+    clientAddress: [
+      invoiceContact(
+        invoice.recipientEmail || lead?.email,
+        lead?.phone1,
+        lead?.whatsapp,
+        lead?.phone2,
+      ),
+      invoice.recipientAddress,
+    ]
+      .filter(Boolean)
+      .join("\n"),
     invoiceNo: invoice.invoiceNumber || "—",
     date: prettyDay(invoice.createdAt),
     dueDate: prettyDay(invoice.dueDate),
@@ -175,7 +187,12 @@ function invoiceFromLog(deal: Deal | undefined, lead: Lead | undefined, log: Dea
     paymentInstructions: ISSUER.paymentInstructions,
     clientName: clientName(deal, lead),
     clientCompany: lead?.companyName || "",
-    clientAddress: [lead?.email, lead?.address].filter(Boolean).join("\n"),
+    clientAddress: [
+      invoiceContact(lead?.email, lead?.phone1, lead?.whatsapp, lead?.phone2),
+      lead?.address,
+    ]
+      .filter(Boolean)
+      .join("\n"),
     invoiceNo: log.invoiceNumber || invoiceCode(deal?.id || log.dealId),
     date: prettyDay(created),
     dueDate: prettyDay(addDays(new Date(created), 14).toISOString()),
@@ -254,6 +271,19 @@ export function LogDocuments({ dealId, log }: { dealId: string; log: DealLog }) 
   const currentLead = () => leadQuery.data;
 
   const resolveInvoice = async () => {
+    let deal = currentDeal();
+    if (!deal) {
+      const freshDeal = await dealQuery.refetch();
+      deal = freshDeal.data;
+    }
+    let lead = currentLead();
+    if (deal?.leadId && !lead) {
+      try {
+        lead = (await leadsService.getById(deal.leadId)).data.data;
+      } catch {
+        lead = undefined;
+      }
+    }
     try {
       const fresh = await invoices.refetch();
       const list = rowsOf<Invoice>(fresh.data);
@@ -261,11 +291,11 @@ export function LogDocuments({ dealId, log }: { dealId: string; log: DealLog }) 
         list.find((item) => item.dealId === dealId) ??
         list.find((item) => item.invoiceNumber) ??
         list[0];
-      if (stored) return invoicePreviewData(stored);
+      if (stored) return invoicePreviewData(stored, lead);
     } catch {
       // The logged settlement can still be shown.
     }
-    return invoiceFromLog(currentDeal(), currentLead(), log);
+    return invoiceFromLog(deal, lead, log);
   };
 
   const resolveReceipt = async (invoiceNo: string) => {
