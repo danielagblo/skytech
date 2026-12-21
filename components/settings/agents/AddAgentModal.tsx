@@ -23,6 +23,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { UserAvatar } from "@/components/shared/UserAvatar";
+import { prepareAvatarFile } from "@/lib/prepare-avatar";
 import { ConfirmModal } from "@/components/shared/ConfirmModal";
 import { usePermission } from "@/hooks/usePermission";
 import {
@@ -148,24 +149,21 @@ export const AddAgentModal = ({
                     type="file"
                     accept="image/png,image/jpeg,image/webp"
                     onChange={(event) => {
-                        const file = event.target.files?.[0];
-                        if (file) {
-                          try {
-                            const reader = new FileReader();
-                            reader.onload = () => {
-                              try {
-                                const data = reader.result as string;
-                                localStorage.setItem(`profilePhoto:${agent.id}`, data);
-                              } catch {
-                                /* ignore */
-                              }
-                            };
-                            reader.readAsDataURL(file);
-                          } catch {
-                            /* ignore */
-                          }
+                        const chosen = event.target.files?.[0];
+                        event.currentTarget.value = "";
+                        if (!chosen) return;
+                        void prepareAvatarFile(chosen).then((file) => {
+                          const reader = new FileReader();
+                          reader.onload = () => {
+                            try {
+                              localStorage.setItem(`profilePhoto:${agent.id}`, String(reader.result || ""));
+                            } catch {
+                              /* ignore */
+                            }
+                          };
+                          reader.readAsDataURL(file);
                           photo.mutate({ id: agent.id, file });
-                        }
+                        });
                       }}
                   />
                   <Button

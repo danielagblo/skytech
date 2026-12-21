@@ -104,6 +104,15 @@ export async function initCrmSchema() {
     );
   } catch {}
 
+  for (const statement of [
+    "ALTER TABLE users ADD COLUMN profile_photo MEDIUMBLOB",
+    "ALTER TABLE users ADD COLUMN profile_photo_mime VARCHAR(40)",
+  ]) {
+    try {
+      await pool.query(statement);
+    } catch {}
+  }
+
   await pool.query(`
     CREATE TABLE IF NOT EXISTS leads (
       id VARCHAR(36) PRIMARY KEY,

@@ -39,6 +39,16 @@ export function verifyToken(token: string): any {
   }
 }
 
+export function profilePhotoUrl(row: MysqlRow): string | null {
+  const raw = typeof row.profile_photo_url === "string" ? row.profile_photo_url.trim() : "";
+  const blob = row.profile_photo;
+  const hasBlob = Buffer.isBuffer(blob) ? blob.length > 0 : Boolean(blob);
+  if (!raw && !hasBlob) return null;
+  if (/^https?:\/\//i.test(raw)) return raw;
+  const version = row.updated_at ? new Date(row.updated_at).getTime() : 0;
+  return `/api/v1/users/${row.id}/photo?v=${version || 0}`;
+}
+
 export function formatUser(row: MysqlRow): User {
   return {
     id: String(row.id),
@@ -51,7 +61,7 @@ export function formatUser(row: MysqlRow): User {
     role: row.role || "AGENT",
     booksAccess: row.role === "ADMIN" || Number(row.books_access) === 1,
     planTier: row.plan_tier || "FREE",
-    profilePhotoUrl: row.profile_photo_url || null,
+    profilePhotoUrl: profilePhotoUrl(row),
     active: Boolean(row.is_active),
     lastLogin: row.last_login ? new Date(row.last_login).toISOString() : null,
     lastSeenAt: row.updated_at ? new Date(row.updated_at).toISOString() : null,

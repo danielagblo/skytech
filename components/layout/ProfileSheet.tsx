@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
 import { UserAvatar } from "@/components/shared/UserAvatar";
+import { prepareAvatarFile } from "@/lib/prepare-avatar";
 
 export const ProfileSheet = ({
   open,
@@ -56,22 +57,21 @@ export const ProfileSheet = ({
                 accept="image/png,image/jpeg,image/webp"
                 className="hidden"
                 onChange={(event) => {
-                  const file = event.target.files?.[0];
-                  if (file) {
-                    // store a data URL locally as a fallback in case the server URL expires
+                  const chosen = event.target.files?.[0];
+                  event.currentTarget.value = "";
+                  if (!chosen) return;
+                  void prepareAvatarFile(chosen).then((file) => {
                     const reader = new FileReader();
                     reader.onload = () => {
                       try {
-                        const data = reader.result as string;
-                        localStorage.setItem(`profilePhoto:${user.id}`, data);
+                        localStorage.setItem(`profilePhoto:${user.id}`, String(reader.result || ""));
                       } catch {
                         // ignore
                       }
                     };
                     reader.readAsDataURL(file);
                     upload.mutate({ id: user.id, file });
-                  }
-                  event.currentTarget.value = "";
+                  });
                 }}
               />
             </div>

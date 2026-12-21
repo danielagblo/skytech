@@ -2,6 +2,14 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { initials } from "@/lib/utils";
 import { useEffect, useState } from "react";
 
+function photoSrc(id: string | undefined, src: string | undefined) {
+  if (!src) return undefined;
+  if (id && (src.startsWith("/uploads/") || src.startsWith("data:"))) {
+    return `/api/v1/users/${id}/photo`;
+  }
+  return src;
+}
+
 export const UserAvatar = ({
   id,
   name,
@@ -13,8 +21,8 @@ export const UserAvatar = ({
   src?: string;
   className?: string;
 }) => {
-  const [currentSrc, setCurrentSrc] = useState<string | undefined>(src || undefined);
-  useEffect(() => setCurrentSrc(src || undefined), [src]);
+  const [currentSrc, setCurrentSrc] = useState<string | undefined>(photoSrc(id, src));
+  useEffect(() => setCurrentSrc(photoSrc(id, src)), [id, src]);
   useEffect(() => {
     if (!currentSrc) {
       const key = id ? `profilePhoto:${id}` : `profilePhoto:${name}`;
@@ -27,6 +35,11 @@ export const UserAvatar = ({
       <AvatarImage
         src={currentSrc}
         onError={() => {
+          const apiPhoto = id ? `/api/v1/users/${id}/photo` : undefined;
+          if (apiPhoto && currentSrc !== apiPhoto) {
+            setCurrentSrc(apiPhoto);
+            return;
+          }
           const key = id ? `profilePhoto:${id}` : `profilePhoto:${name}`;
           const cached = typeof window !== "undefined" ? localStorage.getItem(key) : null;
           if (cached && cached !== currentSrc) {
