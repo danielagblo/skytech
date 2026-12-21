@@ -8,6 +8,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
 import { FOOTER_GUIDES } from "@/app/lib/footer-guides";
+import { GUIDE_LINKS } from "@/app/lib/guide-links";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -169,6 +170,21 @@ export default function ThankYouFooter({
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-[#000364] sm:text-sm">
             {FOOTER_GUIDES.map((guide) => (
+              <li key={guide.path}>
+                <Link href={guide.path} className="py-1 transition hover:text-[#1C4B9A]">
+                  {guide.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Business guides" className="mt-8 border-t border-[#1C4B9A]/20 pt-4 sm:mt-10">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#1C4B9A] sm:text-xs">
+            Business guides
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-[#000364] sm:text-sm">
+            {GUIDE_LINKS.map((guide) => (
               <li key={guide.path}>
                 <Link href={guide.path} className="py-1 transition hover:text-[#1C4B9A]">
                   {guide.name}

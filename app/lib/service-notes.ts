@@ -1,6 +1,7 @@
 import type { BlogPost } from "@/app/lib/blog";
 import { WEBSITE_SEARCH_NOTES } from "./website-search-notes";
 import { CITY_SEARCH_NOTES } from "./city-search-notes";
+import { GUIDE_ARTICLES } from "./guide-articles";
 
 function text(value: string) {
   return { type: "text", text: value };
@@ -286,4 +287,9 @@ const SERVICE_NOTE_ARTICLES: BlogPost[] = [
   },
 ];
 
-export const SERVICE_NOTES: BlogPost[] = [...CITY_SEARCH_NOTES, ...WEBSITE_SEARCH_NOTES, ...SERVICE_NOTE_ARTICLES];
+export const SERVICE_NOTES: BlogPost[] = [
+  ...GUIDE_ARTICLES,
+  ...CITY_SEARCH_NOTES,
+  ...WEBSITE_SEARCH_NOTES,
+  ...SERVICE_NOTE_ARTICLES,
+];

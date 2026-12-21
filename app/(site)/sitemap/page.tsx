@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { FOOTER_GUIDES } from "@/app/lib/footer-guides";
+import { GUIDE_LINKS } from "@/app/lib/guide-links";
 
 const sections = [
   {
@@ -39,6 +40,10 @@ const sections = [
   {
     title: "Locations and guides",
     links: FOOTER_GUIDES.map((guide) => ({ name: guide.name, path: guide.path })),
+  },
+  {
+    title: "Business guides",
+    links: GUIDE_LINKS.map((guide) => ({ name: guide.name, path: guide.path })),
   },
   {
     title: "Legal",

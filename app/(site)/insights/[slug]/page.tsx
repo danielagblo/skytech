@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { formatBlogDate, getBlogPostBySlug, getRelatedBlogPosts } from "@/app/lib/blog";
 import { CITY_SEARCH_FAQS } from "@/app/lib/city-search-notes";
+import { GUIDE_FAQS } from "@/app/lib/guide-articles";
 import LexicalContent from "@/components/skytech/sections/blog/LexicalContent";
 
 export const dynamic = "force-dynamic";
@@ -49,7 +50,7 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
     mainEntityOfPage: `https://skytechghana.com/insights/${post.slug}`,
     image: post.coverImage ? `https://skytechghana.com${post.coverImage}` : undefined,
   };
-  const faqs = CITY_SEARCH_FAQS[post.slug] ?? [];
+  const faqs = CITY_SEARCH_FAQS[post.slug] ?? GUIDE_FAQS[post.slug] ?? [];
   const faqLd = faqs.length
     ? {
         "@context": "https://schema.org",
