@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { formatBlogDate, getBlogPostBySlug, getRelatedBlogPosts } from "@/app/lib/blog";
+import { CITY_SEARCH_FAQS } from "@/app/lib/city-search-notes";
 import LexicalContent from "@/components/skytech/sections/blog/LexicalContent";
 
 export const dynamic = "force-dynamic";
@@ -48,10 +49,25 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
     mainEntityOfPage: `https://skytechghana.com/insights/${post.slug}`,
     image: post.coverImage ? `https://skytechghana.com${post.coverImage}` : undefined,
   };
+  const faqs = CITY_SEARCH_FAQS[post.slug] ?? [];
+  const faqLd = faqs.length
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      }
+    : null;
 
   return (
     <div className="px-5 pb-16 pt-6 md:px-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleLd) }} />
+      {faqLd ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      ) : null}
       <section>
         <div className="max-w-3xl">
           <Link href="/insights" className="text-sm font-medium">

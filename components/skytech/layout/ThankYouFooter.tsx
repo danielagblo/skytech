@@ -162,9 +162,32 @@ export default function ThankYouFooter({
           </ul>
         </div>
 
+        <nav aria-label="Locations and guides" className="mt-8 border-t border-[#1C4B9A]/20 pt-4 sm:mt-12 md:mt-16">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#1C4B9A] sm:text-xs">
+            Locations and guides
+          </p>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-[#000364] sm:text-sm">
+            {[
+              ["Website cost in Accra", "/insights/website-cost-in-accra"],
+              ["Software cost in Ghana", "/insights/software-development-cost-in-ghana"],
+              ["Web design in Kumasi", "/insights/web-design-in-kumasi"],
+              ["Website cost in Kumasi", "/insights/website-cost-in-kumasi"],
+              ["Web design in Tema", "/insights/web-design-in-tema"],
+              ["Web design in Takoradi", "/insights/web-design-in-takoradi"],
+              ["Web design in Tamale", "/insights/web-design-in-tamale"],
+            ].map(([label, href]) => (
+              <li key={href}>
+                <Link href={href} className="py-1 transition hover:text-[#1C4B9A]">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
         <div
           data-ft-bottom
-          className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-[#1C4B9A]/20 pt-4 text-[11px] leading-relaxed text-[#000364]/70 sm:mt-12 sm:flex-row sm:items-center sm:pt-5 sm:text-xs md:mt-16"
+          className="mt-6 flex flex-col items-start justify-between gap-3 border-t border-[#1C4B9A]/20 pt-4 text-[11px] leading-relaxed text-[#000364]/70 sm:mt-8 sm:flex-row sm:items-center sm:pt-5 sm:text-xs"
         >
           <p>© 2026 {siteName}. All rights reserved.</p>
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2">

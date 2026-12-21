@@ -191,6 +191,10 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       rich([
         "Related: ",
         { label: "Is it cheaper to build or buy a website?", href: "/insights/is-it-cheaper-to-build-or-buy-a-website" },
+        ", ",
+        { label: "website cost in Accra", href: "/insights/website-cost-in-accra" },
+        ", and ",
+        { label: "website cost in Kumasi", href: "/insights/website-cost-in-kumasi" },
         ".",
       ]),
     ],
