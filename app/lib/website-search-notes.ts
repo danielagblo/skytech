@@ -67,7 +67,7 @@ function note(
 }
 
 const website = { label: "website service", href: "/services/website" };
-const offers = { label: "website offers", href: "/#pricing" };
+const offers = { label: "pricing page", href: "/pricing" };
 const contact = { label: "contact Skytech Ghana", href: "/contact" };
 
 export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
@@ -75,66 +75,66 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "top-website-development-companies-in-ghana",
     title: "Top website development companies in Ghana",
     excerpt:
-      "A search for the top website development companies in Ghana returns a pile of names. The company worth calling is the one that can show a live site, name the invoice, and still answer after launch.",
+      "A search for website development companies in Ghana returns many names. Choose a company that can show a live website, explain what the price includes, and still support the site after launch.",
     category: "Website",
     coverImage: "/images/insights/companies-office.jpg",
     publishedAt: "2026-12-12T10:30:00.000Z",
     blocks: [
       paragraph(
-        "People type “top website development companies” and expect a list with a winner at the top. The lists change depending on who paid for the article. A company that is useful to your business is easier to recognise than a ranking number: it can show a site that is already live, it can say what the money covers, and someone still picks up after the page is public.",
+        "People search for the top website development companies and expect a ranked list. Those lists often change depending on who wrote or paid for the article. A more useful test is practical: can the company show a website that is already live, explain what the money covers, and still answer after the site is public?",
       ),
       heading("What the search is really asking"),
       paragraph(
-        "Top website development companies in Ghana are not one industry. The same search mixes a person with a laptop, a shop that resells a template, a studio that designs and then hands the file to someone else, and a company that builds the site and keeps the hosting. They all use the same words. The work is not the same.",
+        "Website development companies are not all doing the same work. The same search can return a freelancer, a seller of ready-made templates, a designer who hands the files to someone else, and a company that builds the site and keeps the hosting. They may use similar words. The service is not the same.",
       ),
       paragraph(
-        "A hotel in Accra and a shop that takes payment need different pages. A company that is “top” for a one-page flyer can be the wrong company for a booking. Start from the step your customer should finish, then see which company has already built that step for someone else.",
+        "A hotel and an online shop need different websites. A company that is suitable for a simple one-page site may be the wrong choice for a booking system. Start by deciding what a customer should be able to do on the site, then look for a company that has already built that kind of site.",
       ),
       heading("Four kinds of company the search returns"),
       heading("The template desk", "h3"),
       paragraph(
-        "This company sends a form, picks a theme, and swaps the logo. It is fast, and the page looks finished in a screenshot. Open it on a phone. If the button is hard to tap, or the words are still the theme’s sample text, the development has not started. You are renting a layout.",
+        "This provider sends a form, chooses a template, and replaces the logo. The work is fast, and the page can look finished in a screenshot. Open it on a phone. If the button is hard to tap, or the text is still the template sample, the site has not been properly developed for the business.",
       ),
       heading("The design handoff", "h3"),
       paragraph(
-        "The pictures are strong. Then the conversation moves to a second person for hosting, a third for the domain, and a fourth when the form breaks. The design was real. The website development company, the one who keeps the page alive, was never in the room.",
+        "The design may look strong. Then hosting goes to a second person, the domain to a third, and repairs to a fourth when a form stops working. The design was real, but the company that keeps the website running was never clearly responsible.",
       ),
       heading("The quote that grows", "h3"),
       paragraph(
-        "The first message names a small figure. Hosting, the domain, search, and a change in month three arrive as new invoices. Ask for the lines before you say yes. Software, hosting, domain, search on the page, and maintenance are the lines that decide whether the site can actually go live.",
+        "The first message gives a small price. Hosting, the domain, SEO, and a later change then arrive as extra invoices. Ask for the full list before you agree. Software, hosting, domain, search setup, and maintenance decide whether the site can actually go live and stay online.",
       ),
       heading("The company that stays", "h3"),
       paragraph(
-        "This is the company to keep on a shortlist. The same people plan the page, build it, connect the name, host it, and answer when a photo or a price has to change. You are not introduced to a new supplier every time the site needs a fix.",
+        "This is the company worth keeping on a shortlist. The same team plans the pages, builds the site, connects the domain, hosts it, and answers when a photo or a price needs to change. You are not passed to a new supplier every time the site needs a fix.",
       ),
       heading("How to test a company in one afternoon"),
       bullets([
-        "Ask for three live links, and open each one on your phone before you read the proposal.",
-        "Ask who owns the domain on the day the site launches. If the answer is vague, the name of the business is not really yours.",
-        "Ask where the site is hosted, and who you call when it is down.",
-        "Send the same sentence to each company: what you sell, and whether the visitor should ask, book, or pay.",
-        "Keep the reply that tells you which pages that sentence needs. Drop the reply that only sends a price.",
+        "Ask for three live website links, and open each one on your phone before you read the proposal.",
+        "Ask who will own the domain on the day the site launches. If the answer is unclear, the business name may not be fully yours.",
+        "Ask where the site will be hosted, and who you call if it goes down.",
+        "Send the same short description to each company: what you sell, and whether a visitor should enquire, book, or pay.",
+        "Keep the reply that explains which pages that description needs. Set aside a reply that only sends a price.",
       ]),
       heading("Where Skytech Ghana sits"),
       paragraph(
-        "Skytech Ghana is a website development company in Accra. The website is built so a visitor can ask, book, or pay on that visit. The offer names software, hosting, the domain, search on the page, and maintenance together, so the page is not waiting on a second supplier before it can be used.",
+        "Skytech Ghana is a website development company in Accra. The website is built so a visitor can enquire, book, or pay during that visit. The package lists software, hosting, the domain, basic search setup, and maintenance together, so the site is not waiting on a second supplier before it can be used.",
       ),
       paragraph(
-        "There are three shapes. A basic site is for a business that needs a clear page and a way to be contacted. The standard offer is where most businesses start, with more room for pages, search, hosting, and care. Ecommerce or booking is for a visitor who should choose and pay, or reserve, without starting a new chat. The amounts sit on the offers. They are not hidden in a later invoice.",
+        "There are three website packages. A basic site is for a business that needs a clear page and a way to be contacted. The standard package is where most businesses start, with more pages, search setup, hosting, and support. Ecommerce or booking is for a visitor who should choose and pay, or reserve, without starting a new chat. Current prices are on the pricing page.",
       ),
       paragraph(
-        "After launch, the same company stays. Hosting, the domain, and the person who answers do not move to a different name. That is the practical meaning of a website development company: the site, and the care of the site, are one job.",
+        "After launch, the same company continues. Hosting, the domain, and the person who answers stay with Skytech Ghana. That is the practical meaning of ongoing website support: building the site and looking after it are one job.",
       ),
       heading("A shortlist you can actually use"),
       paragraph(
-        "Pick three companies. Give them the same brief. Compare the live work, the written lines, and who answers in month six. A list of twenty logos cannot do that comparison for you. One afternoon with three real replies can.",
+        "Choose three companies. Give them the same requirements. Compare the live work, the written list of what is included, and who answers six months later. A list of twenty logos cannot make that comparison for you. One afternoon with three real replies can.",
       ),
       rich([
         "See the ",
         website,
         " and the ",
         offers,
-        ". If the brief is already clear, ",
+        ". If the requirements are already clear, ",
         contact,
         ". Related: ",
         { label: "how much it costs to build a website in Ghana", href: "/insights/how-much-does-it-cost-to-build-a-website-in-ghana" },
@@ -148,45 +148,45 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "how-much-does-it-cost-to-build-a-website-in-ghana",
     title: "How much does it cost to build a website in Ghana?",
     excerpt:
-      "Website design prices in Ghana depend on what the page must do: a clear first site, a fuller business site, or a shop that can take payment or a booking.",
+      "Website prices depend on what the site must do: a simple first website, a fuller business website, or a shop that can take payment or a booking.",
     category: "Website",
     coverImage: "/images/insights/website-cost.jpg",
     publishedAt: "2026-12-12T09:00:00.000Z",
     blocks: [
       paragraph(
-        "How much does it cost to build a website in Ghana? The honest answer is that the price follows the job the page has to finish. A page that only needs to exist costs less than a page that must take an order, a booking, or a payment.",
+        "How much does it cost to build a website in Ghana? The price depends on the work the website has to do. A site that only needs to present the business costs less than a site that must take an order, a booking, or a payment.",
       ),
       heading("Website design prices in Ghana"),
       paragraph(
-        "Website design prices in Ghana are often quoted as one figure, then split later into design, hosting, a domain, and care. A clearer quote names those lines before the work starts, so the amount on the offer is the amount on the invoice.",
+        "Website prices are often quoted as one figure, then split later into design, hosting, a domain, and support. A clearer quote lists those items before work starts, so the amount on the package is the amount on the invoice.",
       ),
       paragraph(
-        "Skytech Ghana prices a website as software, hosting, the domain, search on the page, and maintenance. Those lines sit together. The current amounts are on the website offers, because the figure changes with the offer you choose.",
+        "Skytech Ghana prices a website as software, hosting, the domain, basic search setup, and maintenance. Those items are included together. Current prices are on the pricing page, because the amount depends on the package you choose.",
       ),
       heading("What changes the cost"),
       bullets([
-        "A basic site, when the business needs a clear page and a way to be contacted.",
-        "A standard site, where most businesses start, with more room for pages, search, hosting, and care.",
-        "An ecommerce or booking site, when the customer must choose and pay, or reserve, on the page.",
-        "Extra pages, a shop catalogue, or a booking flow, which add work beyond a short first site.",
+        "A basic website, when the business needs a clear page and a way to be contacted.",
+        "A standard website, where most businesses start, with more pages, search setup, hosting, and support.",
+        "An ecommerce or booking website, when the customer must choose and pay, or reserve, on the site.",
+        "Extra pages, a product catalogue, or a booking process, which add work beyond a short first site.",
         "What happens after launch: hosting, the domain, and maintenance for the year.",
       ]),
       heading("What a low quote often leaves out"),
       paragraph(
-        "A low website design price can leave out the domain, the hosting, or the person who fixes the page after it goes live. The site then waits while a second supplier is found. Ask who owns the domain, where the site is hosted, and who answers in month six.",
+        "A low website price can leave out the domain, the hosting, or support after the site goes live. The business then waits while another provider is found. Ask who owns the domain, where the site is hosted, and who answers six months later.",
       ),
       heading("Build, or a website builder"),
       paragraph(
-        "A website builder can look cheaper at the start. The monthly fee, the domain, and the time spent writing the pages still add up, and the page may still fail to take the enquiry. A built site costs more up front when it includes hosting, the domain, search, and care. Which is cheaper depends on whether someone will keep the builder site current.",
+        "A website builder can look cheaper at the start. The monthly fee, the domain, and the time spent writing the pages still add up, and the site may still fail to collect enquiries properly. A professionally built site costs more up front when it includes hosting, the domain, search setup, and support. Which option is cheaper depends on whether someone will keep the builder site up to date.",
       ),
       rich([
-        "Compare the three website offers on the ",
+        "Compare the website packages on the ",
         offers,
         ", or read what the ",
         website,
-        " includes. If you already know the step the page should take, ",
+        " includes. If you already know what a visitor should do on the site, ",
         contact,
-        " and name that step.",
+        " and describe that.",
       ]),
       rich([
         "Related: ",
@@ -203,17 +203,17 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "top-10-websites-in-ghana",
     title: "What are the top 10 websites in Ghana?",
     excerpt:
-      "There is no official top 10 of websites in Ghana. People do return to public services, news, banks, shops, and phone companies. Here is what those sites do well.",
+      "There is no official top 10 of websites in Ghana. People do return to public services, news, banks, shops, and phone companies. This note explains what those sites do well.",
     category: "Website",
     coverImage: "/images/insights/phone-browsing.jpg",
     publishedAt: "2026-12-12T08:40:00.000Z",
     blocks: [
       paragraph(
-        "What are the top 10 websites in Ghana? There is no official list, and a ranking by traffic changes with the month. What people mean by the question is usually this: which sites do people actually use, and what makes a website worth returning to.",
+        "What are the top 10 websites in Ghana? There is no official list, and traffic rankings change from month to month. The question usually means: which sites do people actually use, and what makes a website worth returning to.",
       ),
       heading("Sites people commonly open"),
       paragraph(
-        "The sites below are examples of public websites people in Ghana commonly use. This is not a measured ranking, and it is not a claim that these are the ten largest by visits.",
+        "The sites below are examples of public websites that people commonly use. This is not a measured ranking, and it is not a claim that these are the ten largest by visits.",
       ),
       bullets([
         "ghana.gov.gh, for public services.",
@@ -229,23 +229,23 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ]),
       heading("What the useful ones have in common"),
       paragraph(
-        "A site people return to names the task on the first screen. Pay a bill. Read the story. Check an account. Find a product. The next step is visible, the page works on a phone, and the name of the organisation is easy to confirm.",
+        "A site people return to makes the task clear on the first screen: pay a bill, read a story, check an account, or find a product. The next action is visible, the page works on a phone, and the organisation name is easy to confirm.",
       ),
       paragraph(
-        "A business website does not need the traffic of a news site. It needs the same clarity. A visitor should see what is offered, and be able to ask, book, or pay without hunting for the phone number.",
+        "A business website does not need the traffic of a news site. It needs the same clarity. A visitor should see what is offered, and be able to enquire, book, or pay without searching for the phone number.",
       ),
       heading("How to judge a website, rather than a list"),
       bullets([
         "The first screen says what the organisation does.",
         "The page loads and can be used on a phone.",
-        "The next step, such as apply, pay, book, or call, is easy to find.",
-        "The contact details match the listing and the social pages.",
+        "The next action, such as apply, pay, book, or call, is easy to find.",
+        "The contact details match the Google listing and the social pages.",
         "The site is still updated, so hours, prices, and products are current.",
       ]),
       rich([
         "If the site you need is your own, start with the ",
         website,
-        ". A website in Ghana is useful when a customer can finish the visit there.",
+        ". A business website is useful when a customer can complete the visit there.",
       ]),
     ],
   }),
@@ -268,26 +268,26 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ),
       heading("Squarespace", "h3"),
       paragraph(
-        "Squarespace is a website builder known for designed templates. It suits a portfolio, a simple business page, or a small shop. The look is guided by the template, so a very specific layout can be harder to reach.",
+        "Squarespace is a website builder known for designed templates. It suits a portfolio, a simple business page, or a small shop. The look is guided by the template, so a very specific layout can be harder to achieve.",
       ),
       heading("WordPress", "h3"),
       paragraph(
-        "WordPress can be a hosted builder or software you install. It can grow into a large site, and it also needs updates, hosting, and someone who understands the setup. A neglected WordPress site is a common reason a page goes quiet.",
+        "WordPress can be a hosted builder or software you install. It can grow into a large site, and it also needs updates, hosting, and someone who understands the setup. A neglected WordPress site is a common reason a page stops working well.",
       ),
       heading("Shopify", "h3"),
       paragraph(
-        "Shopify is a website builder built for selling. Products, checkout, and orders are the centre of it. It fits a shop better than a page that only needs to explain a service and take an enquiry.",
+        "Shopify is a website builder built for selling. Products, checkout, and orders are the centre of it. It fits a shop better than a page that only needs to explain a service and collect an enquiry.",
       ),
       heading("Webflow", "h3"),
       paragraph(
-        "Webflow is a website builder with more control over layout. It suits a designed marketing site when someone can maintain it. The learning curve is steeper than a simple template editor.",
+        "Webflow is a website builder with more control over layout. It suits a designed marketing site when someone can maintain it. It takes longer to learn than a simple template editor.",
       ),
       heading("When a builder is enough"),
       paragraph(
-        "A website builder is enough when the site is small, someone will keep it current, and the next step is simple. It is a weaker fit when the page must match a real booking or sales process, or when nobody on the team will own the edits.",
+        "A website builder is enough when the site is small, someone will keep it current, and the next action is simple. It is a weaker fit when the page must match a real booking or sales process, or when nobody on the team will own the edits.",
       ),
       rich([
-        "If you would rather have the site built and kept, see the ",
+        "If you would rather have the site built and maintained, see the ",
         website,
         ". Related: ",
         { label: "Is it cheaper to build or buy a website?", href: "/insights/is-it-cheaper-to-build-or-buy-a-website" },
@@ -299,35 +299,35 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "is-web-design-still-in-demand-in-2026",
     title: "Is web design still in demand in 2026?",
     excerpt:
-      "Web design is still in demand in 2026. Businesses still need a page that can be found, read on a phone, and used to ask, book, or pay.",
+      "Yes. Businesses still need a website that can be found, read on a phone, and used to enquire, book, or pay.",
     category: "Website",
     coverImage: "/images/insights/team-work.jpg",
     publishedAt: "2026-12-12T08:00:00.000Z",
     blocks: [
       paragraph(
-        "Is web design still in demand in 2026? Yes. People still look up a business before they call, and they still leave a page that is hard to use. Web design, website design, and web development are still the work of making that page clear and able to take the next step.",
+        "Is web design still in demand in 2026? Yes. People still look up a business before they call, and they still leave a page that is hard to use. Web design and web development are still the work of making that page clear and able to take the next action.",
       ),
       heading("What is still being asked for"),
       paragraph(
-        "The demand is not only for a new look. Businesses ask for web design and development together: the pages, the words, the form or the payment, hosting, and a site that works on a phone. A design that cannot take an enquiry does not finish the job.",
+        "Businesses are not only asking for a new look. They ask for the pages, the text, the form or payment, hosting, and a site that works on a phone. A design that cannot collect an enquiry does not finish the job.",
       ),
       bullets([
         "A first website, for a business that is still only on social pages or in chats.",
         "A replacement site, when the current page is slow, hard to use, or out of date.",
         "Responsive web design, so the same site works on a phone and a computer.",
         "An ecommerce website, when the customer should choose and pay on the page.",
-        "Search on the page, so the site can be found for the words people type.",
+        "Search setup, so the site can be found for the words people type.",
       ]),
       heading("What changed, and what did not"),
       paragraph(
         "Templates and website builders made a basic page easier to start. They did not remove the need for someone to decide what the page is for, write it, connect the domain, and keep it working. In 2026 that decision is still web design work.",
       ),
       paragraph(
-        "A web designer is still needed when the business wants the page to match the offer, not only to fill a template. A web developer is still needed when the page must store an order, take a booking, or connect to the way the desk already works.",
+        "A web designer is still needed when the business wants the page to match the service, not only to fill a template. A web developer is still needed when the page must store an order, take a booking, or connect to the way the team already works.",
       ),
       heading("Demand follows the sale"),
       paragraph(
-        "Web design stays in demand where a customer must trust the business before paying. A clear site, a visible next step, and a page that can be found are still how many of those visits start.",
+        "Web design stays in demand where a customer must trust the business before paying. A clear site, a visible next action, and a page that can be found are still how many of those visits start.",
       ),
       rich([
         "Skytech Ghana still builds websites for that reason. See the ",
@@ -342,27 +342,27 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "is-it-cheaper-to-build-or-buy-a-website",
     title: "Is it cheaper to build or buy a website?",
     excerpt:
-      "Buying a website builder plan can cost less at the start. Building a site can cost less over the year if hosting, the domain, and care are already included.",
+      "A website builder plan can cost less at the start. A professionally built site can cost less over the year if hosting, the domain, and support are already included.",
     category: "Website",
     coverImage: "/images/insights/laptop-desk.jpg",
     publishedAt: "2026-12-12T07:40:00.000Z",
     blocks: [
       paragraph(
-        "Is it cheaper to build or buy a website? Buying usually means a website builder: you pay a plan and put the pages together yourself. Building means someone designs and develops the site for the job it has to do. The cheaper choice is the one that still works after the first month.",
+        "Is it cheaper to build or buy a website? Buying usually means a website builder: you pay a plan and put the pages together yourself. Building means someone designs and develops the site for the work it has to do. The cheaper choice is the one that still works after the first month.",
       ),
       heading("What buying a website usually includes"),
       paragraph(
-        "A bought website, on a builder, often starts with a template. You write the pages, add the photos, and connect a domain. The plan may be monthly or yearly. Themes, apps, a shop feature, and your own time are easy to leave out of the first comparison.",
+        "A website builder often starts with a template. You write the pages, add the photos, and connect a domain. The plan may be monthly or yearly. Themes, apps, a shop feature, and your own time are easy to leave out of the first comparison.",
       ),
       heading("What building a website usually includes"),
       paragraph(
-        "A built website is priced for the pages and the step the customer should take. With Skytech Ghana, the website offer includes the software, hosting, the domain, search on the page, and maintenance. The amounts are on the website offers.",
+        "A built website is priced for the pages and the action the customer should take. With Skytech Ghana, the website package includes the software, hosting, the domain, basic search setup, and maintenance. Current prices are on the pricing page.",
       ),
       heading("When buying is cheaper"),
       bullets([
-        "The site is small, and the next step is only a contact form or a phone number.",
+        "The site is small, and the next action is only a contact form or a phone number.",
         "Someone on the team will write the pages and keep them current.",
-        "You do not need a booking flow, a catalogue, or a payment that matches how you already sell.",
+        "You do not need a booking process, a catalogue, or a payment that matches how you already sell.",
       ]),
       heading("When building costs less over time"),
       bullets([
@@ -373,12 +373,12 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ]),
       heading("Compare the full year"),
       paragraph(
-        "Add the plan, the domain, the apps, and the hours someone will spend. Then compare that with a built site that already names hosting, the domain, search, and care. The cheaper start is not always the cheaper year.",
+        "Add the plan, the domain, the apps, and the hours someone will spend. Then compare that with a built site that already includes hosting, the domain, search setup, and support. The cheaper start is not always the cheaper year.",
       ),
       rich([
         "See the ",
         offers,
-        " if you want the built option named in one place. Related: ",
+        " if you want the built option listed in one place. Related: ",
         { label: "What are the top 5 website builders?", href: "/insights/top-5-website-builders" },
         ".",
       ]),
@@ -394,23 +394,23 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     publishedAt: "2026-12-12T07:20:00.000Z",
     blocks: [
       paragraph(
-        "What are the 7 C's of a website? They are a common checklist for web design: context, content, community, customization, communication, connection, and commerce. A business site does not need all seven at full strength. It does need the ones that help a visitor finish the visit.",
+        "What are the 7 C's of a website? They are a common checklist for web design: context, content, community, customization, communication, connection, and commerce. A business site does not need all seven at full strength. It does need the ones that help a visitor complete the visit.",
       ),
       heading("Context"),
       paragraph(
-        "Context is the layout and the feel of the page. The first screen should show whose site it is and what the visitor can do. A crowded page hides the offer.",
+        "Context is the layout and the feel of the page. The first screen should show whose site it is and what the visitor can do. A crowded page hides the service.",
       ),
       heading("Content"),
       paragraph(
-        "Content is the words, photos, and details the visitor came for. It should answer the question they typed, in plain language, and stay current.",
+        "Content is the words, photos, and details the visitor came for. It should answer the question they searched for, in plain language, and stay current.",
       ),
       heading("Community"),
       paragraph(
-        "Community is the way people relate to the business on the site: reviews that are real, a place to ask, or updates the business actually posts. An empty comment area is not community.",
+        "Community is the way people relate to the business on the site: real reviews, a place to ask a question, or updates the business actually posts. An empty comment area is not community.",
       ),
       heading("Customization"),
       paragraph(
-        "Customization is the site fitting the visitor or the offer. That can be as simple as a page for each service, so a person looking for one thing is not made to read everything.",
+        "Customization means the site fits the visitor or the service. That can be as simple as a page for each service, so a person looking for one thing is not made to read everything.",
       ),
       heading("Communication"),
       paragraph(
@@ -418,11 +418,11 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ),
       heading("Connection"),
       paragraph(
-        "Connection is the links that help the visitor move: to a service page, to the offer, to the contact page, and to the listing that carries the same name and phone number.",
+        "Connection is the links that help the visitor move: to a service page, to pricing, to the contact page, and to the Google listing that shows the same name and phone number.",
       ),
       heading("Commerce"),
       paragraph(
-        "Commerce is the ability to pay or book when that is the point of the visit. A shop page needs the product, the payment, and a confirmation. A service page needs a clear way to ask or book.",
+        "Commerce is the ability to pay or book when that is the point of the visit. A shop page needs the product, the payment, and a confirmation. A service page needs a clear way to enquire or book.",
       ),
       heading("Use the list as a check"),
       paragraph(
@@ -431,7 +431,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       rich([
         "The ",
         website,
-        " is built around that last step: ask, book, or pay.",
+        " is built so a visitor can enquire, book, or pay.",
       ]),
     ],
   }),
@@ -439,40 +439,40 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "best-website-developers-in-ghana",
     title: "Best website developers in Ghana",
     excerpt:
-      "The best website developers in Ghana are the ones who can show the work, name what is included, and stay reachable after launch. Here is how to choose.",
+      "The best website developers are the ones who can show live work, explain what is included, and stay reachable after launch. This note explains how to choose.",
     category: "Website",
     coverImage: "/images/insights/developers.jpg",
     publishedAt: "2026-12-12T07:00:00.000Z",
     blocks: [
       paragraph(
-        "People search for the best website developers in Ghana, the top website developers in Ghana, and the top 20 website developers in Ghana. A numbered list goes out of date, and a paid ranking is not a useful test. A better test is whether the developer can build the page your customer needs and still answer after it is live.",
+        "People search for the best website developers, the top website developers, and the top 20 website developers. A numbered list goes out of date, and a paid ranking is not a useful test. A better test is whether the developer can build the page your customer needs and still answer after it is live.",
       ),
       heading("Top website developers in Ghana: what to check"),
       bullets([
         "Ask to see live sites, and open them on a phone.",
-        "Ask what the quote includes: design, development, hosting, the domain, search, and care.",
+        "Ask what the quote includes: design, development, hosting, the domain, search setup, and support.",
         "Ask who owns the domain after launch.",
-        "Ask who fixes the site in month six, and whether that is the same team.",
-        "Ask how the page will take an enquiry, a booking, or a payment.",
+        "Ask who fixes the site six months later, and whether that is the same team.",
+        "Ask how the page will collect an enquiry, a booking, or a payment.",
         "Ask how long the first version takes, and what you must send before work starts.",
       ]),
       heading("Top 20 website developers in Ghana"),
       paragraph(
-        "A search for the top 20 website developers in Ghana usually wants a shortlist. Build that shortlist from live work, not from a copied ranking. Keep the developers who can explain the offer in plain language, show a site that works on a phone, and put hosting and care in writing.",
+        "A search for the top 20 website developers usually wants a shortlist. Build that shortlist from live work, not from a copied ranking. Keep the developers who can explain the service in plain language, show a site that works on a phone, and put hosting and support in writing.",
       ),
       paragraph(
-        "Twenty names are less useful than three developers you can actually compare. Send each the same brief: what the business does, the step the customer should take, and whether the site must sell or take a booking.",
+        "Twenty names are less useful than three developers you can actually compare. Send each the same requirements: what the business does, what the customer should be able to do on the site, and whether the site must sell or take a booking.",
       ),
       heading("Freelance web developer or a company"),
       paragraph(
-        "A freelance web developer can be the right fit for a small site when that person also handles hosting and later changes. A website company is the better fit when design, development, the domain, and care should stay with one team.",
+        "A freelance web developer can be the right fit for a small site when that person also handles hosting and later changes. A website company is the better fit when design, development, the domain, and support should stay with one team.",
       ),
       heading("Website developers and web designers"),
       paragraph(
-        "A web designer shapes the page. A web developer builds it so it works. Many projects need both. Ask who does each part, so the design is not handed to someone who never saw the brief.",
+        "A web designer shapes the page. A web developer builds it so it works. Many projects need both. Ask who does each part, so the design is not handed to someone who never saw the requirements.",
       ),
       rich([
-        "Skytech Ghana builds websites and stays on them after launch. See the ",
+        "Skytech Ghana builds websites and continues to support them after launch. See the ",
         website,
         ", or read about a ",
         { label: "website company in Ghana", href: "/insights/website-company-in-ghana" },
@@ -484,24 +484,24 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "website-company-in-ghana",
     title: "Website company in Ghana",
     excerpt:
-      "A website company in Ghana should build the site, put it on a domain, host it, and stay available after launch. Here is what a website in Ghana needs to do.",
+      "A website company should build the site, put it on a domain, host it, and stay available after launch. This note explains what a business website needs to do.",
     category: "Website",
     coverImage: "/images/insights/office-studio.jpg",
     publishedAt: "2026-12-12T06:40:00.000Z",
     blocks: [
       paragraph(
-        "A website company in Ghana is hired to do more than draw a homepage. The company should plan the pages, build them, connect the domain, host the site, and leave a way for a customer to ask, book, or pay.",
+        "A website company is hired to do more than design a homepage. The company should plan the pages, build them, connect the domain, host the site, and leave a way for a customer to enquire, book, or pay.",
       ),
       heading("Website in Ghana: what the page has to do"),
       paragraph(
-        "A website in Ghana is often opened on a phone, from a search, a map listing, or a shared link. The page should load, name the offer, and show the next step without a long hunt. If the customer still has to start a chat to learn the basics, the site is only a poster.",
+        "A business website is often opened on a phone, from a search, a map listing, or a shared link. The page should load, explain the service, and show the next action without a long search. If the customer still has to start a chat to learn the basics, the site is only a poster.",
       ),
       heading("What to expect from the company"),
       bullets([
-        "Web design and website design for the pages the business actually needs.",
+        "Web design for the pages the business actually needs.",
         "Web development, so forms, bookings, or payments work.",
-        "A domain and hosting, named in the same offer.",
-        "Search on the page, so the site can be found for the words people type.",
+        "A domain and hosting, listed in the same package.",
+        "Search setup, so the site can be found for the words people type.",
         "Maintenance, and a person who answers after launch.",
       ]),
       heading("Website company, web design company, or agency"),
@@ -510,7 +510,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ),
       heading("Skytech Ghana"),
       paragraph(
-        "Skytech Ghana is a website company. The website offer includes the site, hosting, the domain, search on the page, and care for the year. A simpler page, a fuller business site, and a shop or booking page are separate offers. The amounts are on the offers.",
+        "Skytech Ghana is a website company. The website package includes the site, hosting, the domain, basic search setup, and support for the year. A simpler page, a fuller business site, and a shop or booking page are separate packages. Current prices are on the pricing page.",
       ),
       rich([
         "Read the ",
@@ -527,7 +527,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "website-designers-in-accra",
     title: "Website designers in Accra",
     excerpt:
-      "Website designers in Accra should be judged by live work, a clear quote, and who stays after launch. Here is how to choose a web designer.",
+      "Website designers in Accra should be judged by live work, a clear quote, and who stays after launch. This note explains how to choose a web designer.",
     category: "Website",
     coverImage: "/images/insights/designer.jpg",
     publishedAt: "2026-12-12T06:20:00.000Z",
@@ -537,18 +537,18 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ),
       heading("Best web designer in Accra"),
       paragraph(
-        "The best web designer in Accra for your business is the one whose live sites match the job you need. A designer who makes strong brochure pages may not be the right person for a shop or a booking page. Open the work on a phone before you compare prices.",
+        "The best web designer in Accra for your business is the one whose live sites match the work you need. A designer who makes strong brochure pages may not be the right person for a shop or a booking page. Open the work on a phone before you compare prices.",
       ),
       heading("Web designer, freelance web designer, or a team"),
       paragraph(
-        "A freelance web designer can suit a small site if that person also builds it, or works with someone who does. A team is useful when web design and web development, hosting, and later care should stay together.",
+        "A freelance web designer can suit a small site if that person also builds it, or works with someone who does. A team is useful when web design, web development, hosting, and later support should stay together.",
       ),
       heading("Questions to ask website designers in Accra"),
       bullets([
-        "Which live sites can I open, and were they built for a similar job?",
+        "Which live sites can I open, and were they built for a similar purpose?",
         "Does the quote include hosting, the domain, and maintenance?",
         "Will the site work on a phone?",
-        "Who writes the pages, and who adds search on the page?",
+        "Who writes the pages, and who adds search setup?",
         "Who do I call after launch?",
       ]),
       heading("Near me still means the work has to travel"),
@@ -568,21 +568,21 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "web-development-and-website-development",
     title: "Web development and website development",
     excerpt:
-      "Web development, website development, and web design and development are the work of planning, building, and launching a site that people can use.",
+      "Web development and website development mean planning, building, and launching a site that people can use.",
     category: "Website",
     coverImage: "/images/insights/code-screen.jpg",
     publishedAt: "2026-12-11T16:00:00.000Z",
     blocks: [
       paragraph(
-        "Web development and website development are close names for the same job: building a site that works, not only a picture of a page. Web design decides what the visitor sees. Development makes the pages load, the form send, and the booking or payment finish.",
+        "Web development and website development are close names for the same work: building a site that works, not only a picture of a page. Web design decides what the visitor sees. Development makes the pages load, the form send, and the booking or payment finish.",
       ),
       heading("Web development, website development, and web dev"),
       paragraph(
-        "Web development, website development, and the short form web dev all describe building for the web. A small business site and a larger web application both sit under that name. The brief should say which one you need.",
+        "Web development, website development, and the short form web dev all describe building for the web. A small business site and a larger web application both sit under that name. The requirements should say which one you need.",
       ),
       heading("Web design and development"),
       paragraph(
-        "Web design and development belong together on a business site. Design without development leaves a layout that cannot take the enquiry. Development without design leaves a working page that is hard to understand.",
+        "Web design and development belong together on a business site. Design without development leaves a layout that cannot collect the enquiry. Development without design leaves a working page that is hard to understand.",
       ),
       heading("Web programming"),
       paragraph(
@@ -590,11 +590,11 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ),
       heading("What a finished development job includes"),
       bullets([
-        "Pages that match the offer, written so a visitor can follow them.",
+        "Pages that match the service, written so a visitor can follow them.",
         "A layout that works on a phone and a computer.",
-        "The next step: ask, book, or pay.",
+        "The next action: enquire, book, or pay.",
         "A domain, hosting, and a way to update the site.",
-        "Search on the page, so development is not separate from being found.",
+        "Search setup, so the finished site can also be found.",
       ]),
       rich([
         "Skytech Ghana does website development as part of the ",
@@ -609,25 +609,25 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "web-design-and-website-design",
     title: "Web design and website design",
     excerpt:
-      "Web design and website design are the planning of a page: what it says, how it looks, and where the visitor goes next.",
+      "Web design and website design mean planning a page: what it says, how it looks, and where the visitor goes next.",
     category: "Website",
     coverImage: "/images/insights/design-desk.jpg",
     publishedAt: "2026-12-11T15:40:00.000Z",
     blocks: [
       paragraph(
-        "Web design and website design mean the same work in most searches: deciding how a site looks, what it says, and how a visitor moves through it. Good design makes the offer obvious and puts the next step where it can be taken.",
+        "Web design and website design mean the same work in most searches: deciding how a site looks, what it says, and how a visitor moves through it. Good design makes the service obvious and puts the next action where it can be taken.",
       ),
       heading("What website design includes"),
       bullets([
-        "The first screen: the name, the offer, and the button.",
+        "The first screen: the name, the service, and the button.",
         "The pages: home, services, about, contact, and any shop or booking page.",
-        "Type, colour, and photos that support the offer.",
+        "Type, colour, and photos that support the service.",
         "A layout that holds together on a phone.",
         "Forms, buttons, and links that are easy to tap.",
       ]),
       heading("Web design is not only the look"),
       paragraph(
-        "A designed page that hides the price, the service, or the contact step has not finished the design. Website design includes the order of the information, because that order decides whether the visitor stays.",
+        "A designed page that hides the price, the service, or the contact option has not finished the design. Website design includes the order of the information, because that order decides whether the visitor stays.",
       ),
       heading("Web designer and web design services"),
       paragraph(
@@ -636,7 +636,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       rich([
         "See how the ",
         website,
-        " treats design as part of a page that can take the next step. Related: ",
+        " treats design as part of a page that can take the next action. Related: ",
         { label: "responsive web design", href: "/insights/responsive-web-design" },
         ".",
       ]),
@@ -646,7 +646,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "web-design-company-and-web-development-company",
     title: "Web design company and web development company",
     excerpt:
-      "A web design company, a web development company, and a website development company should say who designs, who builds, and who cares for the site.",
+      "A web design company, a web development company, and a website development company should say who designs, who builds, and who supports the site.",
     category: "Website",
     coverImage: "/images/insights/team-meeting.jpg",
     publishedAt: "2026-12-11T15:20:00.000Z",
@@ -656,26 +656,26 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ),
       heading("Web design company"),
       paragraph(
-        "Ask a web design company whether the work ends as a design, or as a live site. Ask how many pages are included, whether the site is built for phones, and who writes the words.",
+        "Ask a web design company whether the work ends as a design, or as a live site. Ask how many pages are included, whether the site is built for phones, and who writes the text.",
       ),
       heading("Web development company and website development company"),
       paragraph(
-        "A web development company or a website development company should name the pages, the forms, and any shop or booking step. Ask where the site will be hosted, who registers the domain, and how changes are made later.",
+        "A web development company or a website development company should name the pages, the forms, and any shop or booking process. Ask where the site will be hosted, who registers the domain, and how changes are made later.",
       ),
       heading("Web development agency and web development services"),
       paragraph(
-        "A web development agency may also offer ads, search, or apps. That is useful when those are part of the brief. It is less useful when the website itself is passed to a partner you never meet. Ask who builds the site.",
+        "A web development agency may also offer ads, search, or apps. That is useful when those are part of the requirements. It is less useful when the website itself is passed to a partner you never meet. Ask who builds the site.",
       ),
       heading("Web development services worth naming"),
       bullets([
         "Website design and the page structure.",
-        "Website development, including forms and the next step.",
+        "Website development, including forms and the next action.",
         "Ecommerce website development, when the site must sell.",
         "Hosting, the domain, and maintenance.",
-        "Search on the page, so the new site can be found.",
+        "Search setup, so the new site can be found.",
       ]),
       rich([
-        "Skytech Ghana offers website development with hosting, the domain, search, and care in the same offer. See the ",
+        "Skytech Ghana offers website development with hosting, the domain, search setup, and support in the same package. See the ",
         website,
         ".",
       ]),
@@ -685,29 +685,29 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "ecommerce-website-development",
     title: "Ecommerce website development",
     excerpt:
-      "Ecommerce website development builds a shop page that can show the product, take the payment, and confirm the order.",
+      "Ecommerce website development builds a shop that can show the product, take the payment, and confirm the order.",
     category: "Website",
     coverImage: "/images/insights/checkout.jpg",
     publishedAt: "2026-12-11T15:00:00.000Z",
     blocks: [
       paragraph(
-        "Ecommerce website development is the building of a site that sells. An ecommerce website has to hold the product, the price, the choice, the payment, and the confirmation. That is a larger build than a page that only takes a question.",
+        "Ecommerce website development is the building of a site that sells. An ecommerce website has to hold the product, the price, the choice, the payment, and the confirmation. That is a larger build than a page that only collects a question.",
       ),
       heading("What an ecommerce website needs"),
       bullets([
         "Products or services the customer can understand without a chat.",
         "A way to choose, such as size, date, room, or quantity.",
-        "A payment or a booking step that tells the customer it worked.",
+        "A payment or booking process that tells the customer it worked.",
         "A record the business can see, so the order is not only a message.",
         "Pages that work on a phone, where many orders start.",
       ]),
       heading("Shop, booking, or enquiry"),
       paragraph(
-        "Not every business needs a full shop on day one. If the customer only needs to ask, a clear enquiry page is enough. If they need to reserve a time or a room, the page needs booking. If they need to pay for a product, the page needs ecommerce.",
+        "Not every business needs a full shop on day one. If the customer only needs to ask a question, a clear enquiry page is enough. If they need to reserve a time or a room, the page needs booking. If they need to pay for a product, the page needs ecommerce.",
       ),
       heading("Ecommerce website development and the offer"),
       paragraph(
-        "Skytech Ghana has a separate website offer for ecommerce or booking. It includes software, hosting, the domain, search on the page, and maintenance. The amount is on the offers, because the shop line is larger than a simpler site.",
+        "Skytech Ghana has a separate website package for ecommerce or booking. It includes software, hosting, the domain, basic search setup, and maintenance. The price is on the pricing page, because a shop website is a larger project than a simpler site.",
       ),
       rich([
         "See the ",
@@ -730,23 +730,23 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     publishedAt: "2026-12-11T14:40:00.000Z",
     blocks: [
       paragraph(
-        "Responsive web design is the practice of building one website that adapts to the screen. The same pages should be readable on a phone and on a computer, without a separate mobile site that falls out of date.",
+        "Responsive web design means building one website that adapts to the screen. The same pages should be readable on a phone and on a computer, without a separate mobile site that falls out of date.",
       ),
       heading("What responsive means on a real visit"),
       bullets([
         "Text stays large enough to read without pinching.",
         "Buttons and links are large enough to tap.",
-        "Photos fit the screen and do not push the offer out of view.",
+        "Photos fit the screen and do not push the main information out of view.",
         "The menu can be opened and closed on a small screen.",
         "The form, the call button, or the payment still works on a phone.",
       ]),
       heading("Why it matters for web design"),
       paragraph(
-        "Many visits start on a phone. A website design that only looks finished on a wide screen loses the visitor before the offer is read. Responsive web design is part of the build, not a later extra.",
+        "Many visits start on a phone. A website that only looks finished on a wide screen loses the visitor before the service is read. Responsive web design is part of the build, not a later extra.",
       ),
       heading("A check before launch"),
       paragraph(
-        "Open the site on a phone. Read the first screen. Take the next step. If you have to zoom, or if the button sits under another element, the layout is not finished.",
+        "Open the site on a phone. Read the first screen. Take the next action. If you have to zoom, or if the button sits under another element, the layout is not finished.",
       ),
       rich([
         "The ",
@@ -761,28 +761,28 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     slug: "how-to-build-a-website",
     title: "How to build a website",
     excerpt:
-      "To build a website, decide the step the visitor should take, then plan the pages, the domain, hosting, and the way the site will be kept current.",
+      "To build a website, decide what a visitor should be able to do, then plan the pages, the domain, hosting, and how the site will be kept up to date.",
     category: "Website",
     coverImage: "/images/insights/wireframe.jpg",
     publishedAt: "2026-12-11T14:20:00.000Z",
     blocks: [
       paragraph(
-        "How to build a website starts with the job, not the template. Decide whether the visitor should ask, book, or pay. That decision picks the pages and whether you need a simple site, a fuller business site, or a shop.",
+        "How to build a website starts with the purpose, not the template. Decide whether the visitor should enquire, book, or pay. That decision picks the pages and whether you need a simple site, a fuller business site, or a shop.",
       ),
       heading("Steps to build a website"),
       bullets([
-        "Name the offer in one sentence, and the step the visitor should take.",
+        "Describe the service in one sentence, and the action the visitor should take.",
         "List the pages: home, the service, about, contact, and any shop or booking page.",
         "Choose a domain, and decide who will host the site.",
-        "Write the pages in plain language, with photos that show the real offer.",
+        "Write the pages in plain language, with photos that show the real service.",
         "Build the layout so it works on a phone.",
         "Add the form, the booking, or the payment, and test it.",
-        "Put search on the page, using the words a customer would type.",
+        "Add search setup, using the words a customer would type.",
         "Launch, then keep the site current.",
       ]),
       heading("Build it yourself, or have it built"),
       paragraph(
-        "You can build a website on a website builder if the site is small and someone will maintain it. You can have it built if you want the pages, hosting, the domain, and care handled together. Either way, the domain and the hosting have to be in place before customers can use it.",
+        "You can build a website on a website builder if the site is small and someone will maintain it. You can have it built if you want the pages, hosting, the domain, and support handled together. Either way, the domain and the hosting have to be in place before customers can use it.",
       ),
       heading("What to prepare"),
       paragraph(
@@ -815,11 +815,11 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ),
       heading("Backend developer"),
       paragraph(
-        "A backend developer builds the part the visitor does not see: saving an order, checking a booking, sending a confirmation, or reading from a list the desk uses. A simple brochure site needs less of this. A shop or an account area needs more.",
+        "A backend developer builds the part the visitor does not see: saving an order, checking a booking, sending a confirmation, or reading from a list the team uses. A simple brochure site needs less of this. A shop or an account area needs more.",
       ),
       heading("UI developer and UI UX developer"),
       paragraph(
-        "A UI developer turns the interface into working screens. A UI UX developer also cares about the path the visitor takes: whether the next step is obvious, and whether the form asks only what is needed.",
+        "A UI developer turns the interface into working screens. A UI UX developer also cares about the path the visitor takes: whether the next action is obvious, and whether the form asks only what is needed.",
       ),
       heading("Web developer and web designer"),
       paragraph(
@@ -848,11 +848,11 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
     publishedAt: "2026-12-11T13:40:00.000Z",
     blocks: [
       paragraph(
-        "Web application development builds software that runs in the browser and does more than present pages. A customer may sign in, book, pay, or check a status. The desk may see the same record.",
+        "Web application development builds software that runs in the browser and does more than present pages. A customer may sign in, book, pay, or check a status. The team may see the same record.",
       ),
       heading("Website or web application"),
       paragraph(
-        "A website explains the offer and takes an enquiry, a booking, or a payment. A web application keeps working after that first step: accounts, repeated payments, or a status the customer opens again. Start with the website when the visit only needs to finish once.",
+        "A website explains the service and collects an enquiry, a booking, or a payment. A web application keeps working after that first action: accounts, repeated payments, or a status the customer opens again. Start with the website when the visit only needs to finish once.",
       ),
       heading("Python web development"),
       paragraph(
@@ -861,12 +861,12 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       heading("When a web application is the right brief"),
       bullets([
         "Customers come back to pay, book, or check progress.",
-        "The desk needs one list, not a set of chats.",
+        "The team needs one list, not a set of chats.",
         "The rules are specific: availability, accounts, or approvals.",
         "A normal website form cannot hold the process.",
       ]),
       paragraph(
-        "A larger application is priced with the brief, because the screens and the rules change the work. Name the job the customer repeats, and the job the desk must see.",
+        "A larger application is quoted after the requirements are clear, because the screens and the rules change the work. Describe the action the customer repeats, and the information the team must see.",
       ),
       rich([
         "If the need is a business website first, see the ",
@@ -891,7 +891,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ),
       heading("What a website builder is good for"),
       paragraph(
-        "A website builder is good for a small site, a temporary page, or a business that has someone who enjoys editing. It is less suitable when the page must follow a specific sales or booking process, or when nobody will own the updates.",
+        "A website builder is good for a small site, a temporary page, or a business that has someone who is willing to edit it. It is less suitable when the page must follow a specific sales or booking process, or when nobody will own the updates.",
       ),
       heading("Costs that sit beside the builder"),
       bullets([
@@ -902,7 +902,7 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ]),
       heading("Website builder or web design"),
       paragraph(
-        "Web design starts from the offer and the next step. A website builder starts from a template. Both can produce a live page. The difference shows up when the template cannot take the booking, or when the pages are never updated.",
+        "Web design starts from the service and the next action. A website builder starts from a template. Both can produce a live page. The difference shows up when the template cannot take the booking, or when the pages are never updated.",
       ),
       rich([
         "Compare this with ",
@@ -935,11 +935,11 @@ export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
       ]),
       heading("From a course to the work"),
       paragraph(
-        "A front end developer course leans toward the screens people use. A backend course leans toward data, accounts, and the server. A UI course leans toward the interface. Most business websites need a mix, plus writing and care after launch.",
+        "A front end developer course leans toward the screens people use. A backend course leans toward data, accounts, and the server. A UI course leans toward the interface. Most business websites need a mix, plus writing and support after launch.",
       ),
       heading("Web developer salary"),
       paragraph(
-        "A web developer salary is not one figure. It changes with the role, the experience, the city, and whether the person is employed or working as a freelance web developer. Front end, backend, and UI roles are paid differently. A quote for a website is also different from a salary: the quote is for the site, the hosting, and the care, not for a month of employment.",
+        "A web developer salary is not one figure. It changes with the role, the experience, the city, and whether the person is employed or working as a freelance web developer. Front end, backend, and UI roles are paid differently. A quote for a website is also different from a salary: the quote is for the site, the hosting, and the support, not for a month of employment.",
       ),
       heading("If you are hiring, rather than learning"),
       paragraph(

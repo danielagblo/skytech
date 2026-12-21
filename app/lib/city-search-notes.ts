@@ -75,7 +75,7 @@ function note(
   };
 }
 
-const offers = { label: "the offers", href: "/pricing" };
+const offers = { label: "pricing page", href: "/pricing" };
 const website = { label: "website service", href: "/services/website" };
 const contact = { label: "contact Skytech Ghana", href: "/contact" };
 const ghanaCost = {
@@ -88,94 +88,94 @@ export const CITY_SEARCH_FAQS: Record<string, ArticleFaq[]> = {
     {
       question: "How much does a website cost in Accra?",
       answer:
-        "The cost follows the job the page must finish. A page that only needs to be found and contacted is a different offer from a shop that must take payment. The current amounts are on the offers.",
+        "The price depends on what the website must do. A simple site that presents the business and collects enquiries costs less than a shop or booking site that takes payment. Current prices are on the pricing page.",
     },
     {
       question: "Can an Accra website take Mobile Money?",
       answer:
-        "Yes, when the page is a shop or a booking. Mobile Money, Paystack, and card payment can sit in that checkout, so the customer finishes on the page.",
+        "Yes, if the website is built as a shop or a booking site. Mobile Money, Paystack, and card payments can be added to checkout so the customer can finish the purchase on the site.",
     },
     {
       question: "What should an Accra website quote include?",
       answer:
-        "The pages, the domain in the business name, hosting, search on the page, and who answers after launch. A quote that names only the design leaves the rest for later.",
+        "The quote should list the pages, a domain in the business name, hosting, basic search setup, and who will support the site after launch. A quote that mentions only the design leaves those costs for later.",
     },
   ],
   "software-development-cost-in-ghana": [
     {
       question: "How much does a mobile app cost in Ghana?",
       answer:
-        "A business app and a larger app with more screens are different offers. The current amounts are on the mobile app offers. A system beyond those offers is priced with the brief.",
+        "A standard business app and a larger app with more screens are different packages. Current mobile app prices are on the pricing page. A system outside those packages is quoted after the requirements are written down.",
     },
     {
       question: "What changes the cost of custom software?",
       answer:
-        "The number of people who sign in, the steps each person must finish, and the other systems the software must talk to. Those three decide more than the name of the project.",
+        "The main factors are how many types of users sign in, what each user must be able to do, and which other systems the software must connect to. Those details matter more than the project name.",
     },
     {
       question: "Who owns the software after it is built?",
       answer:
-        "Ask for that in writing before a deposit. The business should be able to keep the work, the accounts, and the data.",
+        "Ask for ownership in writing before you pay a deposit. The business should keep the software, the accounts, and the data.",
     },
   ],
   "web-design-in-kumasi": [
     {
       question: "Can a Kumasi business work with Skytech Ghana?",
       answer:
-        "Yes. The brief, the review, and the changes can happen on WhatsApp and a call. The business checks the page before it goes live.",
+        "Yes. The requirements, reviews, and changes can be handled on WhatsApp and phone calls. You can check the website before it goes live.",
     },
     {
       question: "Will a Kumasi website show on Google?",
       answer:
-        "A page can be built so Google can read it, and the business listing can carry the same name and phone. Search is earned. No one can promise the first result.",
+        "The website can be built so Google can read it, and the business listing can show the same name and phone number. Search ranking is earned over time. No company can honestly promise the first result.",
     },
   ],
   "website-cost-in-kumasi": [
     {
       question: "What is the website cost in Kumasi?",
       answer:
-        "It is the same kind of choice as anywhere else: a short site, a fuller business site, or a shop that takes payment. The amounts are on the offers, and a larger build is priced with the brief.",
+        "The cost depends on the type of site: a short website, a fuller business website, or a shop that takes payment. Current prices are on the pricing page. A larger custom build is quoted after the requirements are clear.",
     },
     {
       question: "Are the domain and hosting paid once?",
       answer:
-        "They renew so the site stays online. Ask whether the first year is already in the offer, and what the next year costs.",
+        "No. Domain names and hosting renew so the website stays online. Ask whether the first year is included, and what the following year will cost.",
     },
   ],
   "web-design-in-tema": [
     {
       question: "What should a Tema company website do?",
       answer:
-        "It should say what the company does, who it serves, and how a buyer asks for a quote. A logistics or industrial buyer should not have to hunt for the phone number.",
+        "It should explain what the company does, who it serves, and how a buyer can request a quote. A logistics or industrial buyer should be able to find the phone number quickly.",
     },
     {
       question: "Can an old company site be redesigned without losing its pages?",
       answer:
-        "Yes, if the old addresses are mapped to the new pages. A redesign that drops those addresses throws away the visits the old site already had.",
+        "Yes, if the old page addresses are redirected to the new pages. If those addresses are dropped, the website can lose visits it already receives.",
     },
   ],
   "web-design-in-takoradi": [
     {
       question: "What does a Takoradi business website need?",
       answer:
-        "A clear offer, a phone or WhatsApp step, and pages a phone can open. A hotel, a contractor, and a shop do not need the same page.",
+        "It needs a clear description of the service, a phone or WhatsApp contact, and pages that work on a phone. A hotel, a contractor, and a shop need different pages.",
     },
     {
       question: "Can the site take a booking or a payment?",
       answer:
-        "Yes, when that is the job. A booking or a shop is a larger build than a page that only asks the visitor to call.",
+        "Yes, if that is what the business needs. A booking site or an online shop is a larger project than a website that only asks visitors to call.",
     },
   ],
   "web-design-in-tamale": [
     {
       question: "Who in Tamale needs a website?",
       answer:
-        "An NGO, a school, a farm business, a hotel, or a clinic needs a page a stranger can check before they call, visit, or send money.",
+        "An NGO, a school, a farm business, a hotel, or a clinic needs a website that a new visitor can check before they call, visit, or send money.",
     },
     {
       question: "Can a Tamale organisation take donations or payments online?",
       answer:
-        "Yes, when the page is built to take them. Mobile Money, Paystack, and card payment can sit on that step.",
+        "Yes, if the website is built to accept them. Mobile Money, Paystack, and card payments can be added for that purpose.",
     },
   ],
 };
@@ -185,39 +185,39 @@ export const CITY_SEARCH_NOTES: BlogPost[] = [
     slug: "website-cost-in-accra",
     title: "How much does a website cost in Accra?",
     excerpt:
-      "A website in Accra costs what the page must do. A page that only needs to be found is a different offer from a shop that must take payment. The amounts are on the offers.",
+      "The cost of a website in Accra depends on what the site must do. A simple business site and an online shop are different packages. Current prices are on the pricing page.",
     category: "Website",
     coverImage: "/images/insights/website-cost.jpg",
     publishedAt: "2026-12-21T08:00:00.000Z",
     blocks: [
       paragraph(
-        "How much does a website cost in Accra? The price follows the job. A page that tells a customer who you are and how to call is one offer. A page that must take an order, a booking, or a payment is another. The current amounts are on the offers, so the figure you read is the figure the invoice uses.",
+        "How much does a website cost in Accra? The price depends on the work the website has to do. A site that introduces the business and shows how to call is one package. A site that takes an order, a booking, or a payment is another. Current prices are on the pricing page, so the amount you see there is the amount used on the invoice.",
       ),
       heading("What the price is paying for"),
       paragraph(
-        "A useful quote in Accra names the pages, the domain, the hosting, the search setup, and the care after launch. If those lines are missing, the first figure is only the start of the bill. Skytech Ghana keeps software, hosting, the domain, search on the page, and maintenance on the website offers.",
+        "A clear website quote should list the pages, the domain name, hosting, search setup, and support after launch. If those items are missing, the first price is only part of the total cost. Skytech Ghana website packages include the software, hosting, domain, basic search setup, and maintenance.",
       ),
       bullets([
-        "A basic site, when the business needs a clear page and a way to be contacted.",
-        "A standard site, where most businesses start, with more room for pages and care.",
-        "An ecommerce or booking site, when the customer must choose and pay, or reserve, on the page.",
+        "A basic website, for a business that needs a clear page and a way for customers to make contact.",
+        "A standard website, which is where most businesses start, with more pages and support.",
+        "An ecommerce or booking website, for customers who need to choose and pay, or reserve, on the site.",
       ]),
       heading("What a low quote often leaves out"),
       paragraph(
-        "A low figure can leave out the domain, the hosting, or the person who fixes the page after it goes live. Ask whose name the domain is in. Ask where the site is hosted. Ask who answers in month six. Most visits in Accra come from a phone, so a heavy page loses the customer before they read the offer.",
+        "A low price can leave out the domain, the hosting, or support after the site goes live. Ask whose name the domain will be registered in. Ask where the site will be hosted. Ask who will help if something needs changing six months later. Many visitors open websites on a phone, so a slow or heavy page can lose the customer before they read the details.",
       ),
       heading("Paying on the page"),
       paragraph(
-        "A shop or a booking in Accra should let the customer finish. Mobile Money, Paystack, and card payment can sit in that checkout. A page that only says “call us to pay” sends the customer back to a chat, and some of them do not return.",
+        "A shop or booking website should let the customer complete the purchase or reservation online. Mobile Money, Paystack, and card payments can be added to checkout. If the page only says “call us to pay,” some customers will not come back to finish.",
       ),
       rich([
-        "See ",
+        "See the ",
         offers,
         ", read ",
         ghanaCost,
         ", or look at the ",
         website,
-        ". If you already know the step the page should take, ",
+        ". If you already know what the website should help a customer do, ",
         contact,
         ".",
       ]),
@@ -235,40 +235,40 @@ export const CITY_SEARCH_NOTES: BlogPost[] = [
     slug: "software-development-cost-in-ghana",
     title: "How much does software development cost in Ghana?",
     excerpt:
-      "Custom software costs what the system must do on the first day: who signs in, which step they finish, and which other tools it must talk to. App amounts are on the offers. A larger system is priced with the brief.",
+      "Custom software is priced by what the system must do: who signs in, what each person needs to complete, and which other tools it must connect to. App prices are on the pricing page. A larger system is quoted after the requirements are clear.",
     category: "Software",
     coverImage: "/images/insights/dashboard.jpg",
     publishedAt: "2026-12-21T08:10:00.000Z",
     blocks: [
       paragraph(
-        "How much does software development cost in Ghana? There is no single figure, because a login for one desk is not the same job as an app for customers, riders, and an office. The cost follows the people who use it and the step each of them must finish.",
+        "How much does software development cost in Ghana? There is no single price, because a login for one office is not the same project as an app used by customers, riders, and staff. The cost depends on who will use the system and what each person needs to do in it.",
       ),
       heading("Start from the step, not the name"),
       paragraph(
-        "“We need an app” is not a brief. “A customer books, pays, and sees the status, and the desk sees the same list” is a brief. Once that step is named, the screens, the sign-in, and the records can be counted. Until then, any price is a guess.",
+        "“We need an app” is not enough information to price the work. A clearer request is: “A customer books, pays, and sees the status, and our team sees the same record.” Once that process is written down, the screens, logins, and records can be counted. Before that, any price is only a guess.",
       ),
       heading("What moves the cost"),
       bullets([
-        "How many kinds of people sign in, and what each of them is allowed to see.",
-        "Whether the customer pays inside the software, or only leaves a request.",
-        "Which other tools it must talk to: a payment step, a message, a map, or an old list the office already keeps.",
-        "Whether the first release is the smallest useful version, or the full system on day one.",
-        "Who watches it after launch, and how changes are asked for.",
+        "How many types of users sign in, and what each of them is allowed to see.",
+        "Whether the customer pays inside the software, or only sends a request.",
+        "Which other tools it must connect to, such as payments, messages, maps, or an existing office list.",
+        "Whether the first version is the smallest useful system, or the full system on day one.",
+        "Who will support it after launch, and how later changes will be requested.",
       ]),
       heading("An app, or a larger system"),
       paragraph(
-        "Skytech Ghana publishes mobile app offers for a business app, a larger app, and a marketplace. Those amounts are on the offers. A portal, a booking system, or a tool that replaces a spreadsheet used by several desks is priced with the brief, because the screens are not known until the step is named.",
+        "Skytech Ghana publishes mobile app packages for a business app, a larger app, and a marketplace. Those prices are on the pricing page. A portal, a booking system, or software that replaces a spreadsheet used by several teams is quoted after the requirements are clear, because the screens cannot be counted until the process is known.",
       ),
       heading("What to settle before a deposit"),
       paragraph(
-        "Write down who owns the work, where the data lives, and what “finished” means. A milestone is easier to check than a promise that the software will be ready. The business should still be able to open its own records if the people change.",
+        "Write down who owns the software, where the data is stored, and what “finished” means. A completed stage is easier to check than a general promise that the software will be ready. The business should still be able to open its own records if staff change.",
       ),
       rich([
         "See the ",
-        { label: "mobile app offers", href: "/pricing" },
+        { label: "mobile app packages", href: "/pricing" },
         ", or ",
         contact,
-        " with the step the software must finish. Related: ",
+        " and describe what the software must help people do. Related: ",
         { label: "website cost in Accra", href: "/insights/website-cost-in-accra" },
         ".",
       ]),
@@ -279,30 +279,30 @@ export const CITY_SEARCH_NOTES: BlogPost[] = [
     slug: "web-design-in-kumasi",
     title: "Web design in Kumasi",
     excerpt:
-      "A Kumasi business needs a page a phone can open, a clear offer, and a way to message or call. The work can be reviewed from Kumasi before the site goes live.",
+      "A Kumasi business needs a website that works on a phone, explains the service clearly, and makes it easy to message or call. The pages can be reviewed from Kumasi before the site goes live.",
     category: "Website",
     coverImage: "/images/insights/design-desk.jpg",
     publishedAt: "2026-12-21T08:20:00.000Z",
     blocks: [
       paragraph(
-        "Web design in Kumasi is useful when a customer can open the page, understand the offer, and take the next step without asking a friend for the number. A shop, a school, a clinic, and a hotel do not need the same page. They do need the page to load on a phone.",
+        "Web design in Kumasi is useful when a customer can open the website, understand what the business offers, and contact the business without asking someone else for the number. A shop, a school, a clinic, and a hotel do not need the same pages. They all need a site that loads on a phone.",
       ),
       heading("What the page should do"),
       paragraph(
-        "Someone searching for the business should find the name, the place, and the thing for sale. The page should say that in plain words. A WhatsApp button or a phone link should be on the first screen, because many customers in Kumasi will message before they visit.",
+        "Someone searching for the business should find the name, the location, and what is being offered. The page should say that in plain language. A WhatsApp button or phone link should appear near the top, because many customers will message before they visit.",
       ),
       heading("Working from Kumasi"),
       paragraph(
-        "Skytech Ghana is in Accra. A Kumasi business can send the brief, check the pages, and ask for changes on WhatsApp and a call. The review happens on a link, so the owner sees the page before it is public. The domain should be in the business name.",
+        "Skytech Ghana is based in Accra. A business in Kumasi can send the requirements, review the pages, and request changes on WhatsApp and by phone. The review is done through a private link, so the owner can see the website before it is public. The domain should be registered in the business name.",
       ),
       heading("Search, without a promise"),
       paragraph(
-        "The page can be written so Google can read the offer, and the business listing can carry the same name and phone. That is how a customer who searches finds the site. It is not a promise of the first result. Search is earned, and the page still has to be worth opening.",
+        "The pages can be written so Google can understand the business, and the Google listing can show the same name and phone number. That helps a searching customer find the site. It is not a promise of the first result. Search ranking takes time, and the page still has to be useful when someone opens it.",
       ),
       rich([
         "Read ",
         { label: "website cost in Kumasi", href: "/insights/website-cost-in-kumasi" },
-        ", see ",
+        ", see the ",
         offers,
         ", or ",
         contact,
@@ -315,30 +315,30 @@ export const CITY_SEARCH_NOTES: BlogPost[] = [
     slug: "website-cost-in-kumasi",
     title: "What is the website cost in Kumasi?",
     excerpt:
-      "The website cost in Kumasi follows the same choice as elsewhere: a short site, a fuller business site, or a shop that takes payment. The amounts are on the offers.",
+      "Website cost in Kumasi depends on the type of site: a short website, a fuller business website, or a shop that takes payment. Current prices are on the pricing page.",
     category: "Website",
     coverImage: "/images/insights/laptop-desk.jpg",
     publishedAt: "2026-12-21T08:30:00.000Z",
     blocks: [
       paragraph(
-        "What is the website cost in Kumasi? It depends on whether the page only needs to present the business, or whether a customer must pay or book on it. A designer who quotes one figure for every job is not pricing the work. The Skytech Ghana amounts are on the offers.",
+        "What is the website cost in Kumasi? It depends on whether the site only needs to present the business, or whether a customer must pay or book on it. One price for every kind of website does not reflect the work involved. Skytech Ghana prices are on the pricing page.",
       ),
       heading("Three different jobs"),
       bullets([
-        "A short site, when the business needs to be found and contacted.",
-        "A standard business site, with more pages and the first year of hosting, domain, and care on the offer.",
-        "A shop or a booking, when the customer chooses and pays on the page. Mobile Money, Paystack, and card payment can sit in that step.",
+        "A short website, when the business needs to be found and contacted.",
+        "A standard business website, with more pages and the first year of hosting, domain, and support included.",
+        "A shop or booking website, when the customer chooses and pays on the site. Mobile Money, Paystack, and card payments can be added.",
       ]),
       heading("What to compare"),
       paragraph(
-        "Put two quotes side by side and look for the domain, the hosting, and the year after launch. A lower figure that leaves those out is not the cheaper site. It is a shorter list. Ask for the scope in writing, and do not pay the whole amount before you have seen the pages.",
+        "Compare two quotes and check whether each one includes the domain, hosting, and support after launch. A lower price that leaves those items out is not necessarily cheaper. It is a shorter list. Ask for the scope in writing, and do not pay the full amount before you have seen the pages.",
       ),
       heading("The year after"),
       paragraph(
-        "The domain and the hosting renew. If the quote does not say what the next year costs, ask before you agree. A site that goes dark because nobody renewed the domain is more expensive than the difference between two honest quotes.",
+        "The domain and hosting renew each year. If the quote does not say what the next year costs, ask before you agree. A website that goes offline because the domain was not renewed can cost more than the difference between two complete quotes.",
       ),
       rich([
-        "See ",
+        "See the ",
         offers,
         ", read ",
         { label: "web design in Kumasi", href: "/insights/web-design-in-kumasi" },
@@ -353,30 +353,30 @@ export const CITY_SEARCH_NOTES: BlogPost[] = [
     slug: "web-design-in-tema",
     title: "Web design in Tema",
     excerpt:
-      "A Tema company site should say what the business does, who it serves, and how a buyer asks for a quote. The phone number should not be hidden.",
+      "A company website in Tema should explain what the business does, who it serves, and how a buyer can request a quote. The phone number should be easy to find.",
     category: "Website",
     coverImage: "/images/insights/office-studio.jpg",
     publishedAt: "2026-12-21T08:40:00.000Z",
     blocks: [
       paragraph(
-        "Web design in Tema is often for a company that sells to other businesses: logistics, clearing, haulage, manufacturing, or a service a procurement officer must check before they call. The page has to be plain enough for that check.",
+        "Many Tema companies sell to other businesses, including logistics, clearing, haulage, manufacturing, and services that a buyer checks before calling. The website should be clear enough for that check.",
       ),
       heading("Pages a buyer can use"),
       paragraph(
-        "Each main service needs its own page. A buyer looking for warehousing should not have to read a paragraph that also covers customs and transport. The page should say what is included, where the work happens, and how to ask for a quote.",
+        "Each main service should have its own page. A buyer looking for warehousing should not have to read one paragraph that also covers customs and transport. The page should say what is included, where the work happens, and how to request a quote.",
       ),
       heading("A quote request, not only a contact form"),
       paragraph(
-        "A useful form asks for the thing the office needs to answer: what is being moved or made, where it starts, where it ends, and a phone number. A form that only says “message” sends the same vague enquiry the company already gets on WhatsApp.",
+        "A useful form asks for the details the office needs in order to reply: what is being moved or made, where it starts, where it ends, and a phone number. A form that only says “message” often produces the same vague enquiry the company already receives on WhatsApp.",
       ),
       heading("Trust on the page"),
       paragraph(
-        "A company email, a real phone, and a short company note do more than a stock photo of a handshake. If the business has certificates or a profile it already sends to buyers, those can sit on the page as files the buyer can open.",
+        "A company email address, a working phone number, and a short company description are more useful than a generic photo. If the business already sends certificates or a company profile to buyers, those files can be placed on the website for download.",
       ),
       rich([
         "See the ",
         website,
-        " and ",
+        " and the ",
         offers,
         ", or ",
         contact,
@@ -391,36 +391,36 @@ export const CITY_SEARCH_NOTES: BlogPost[] = [
     slug: "web-design-in-takoradi",
     title: "Web design in Takoradi",
     excerpt:
-      "A Takoradi website should match the business: a contractor needs a clear capability page, a hotel needs a way to book, and a shop needs a way to sell. All three need to work on a phone.",
+      "A Takoradi website should match the business. A contractor needs a clear services page, a hotel needs a way to book, and a shop needs a way to sell. All three need to work on a phone.",
     category: "Website",
     coverImage: "/images/insights/hotel-room.jpg",
     publishedAt: "2026-12-21T08:50:00.000Z",
     blocks: [
       paragraph(
-        "Web design in Takoradi covers more than one kind of business. A contractor bidding for work, a hotel taking a guest, and a shop selling to someone in town do not share a page. Each one needs the visitor to see the offer and take the next step.",
+        "Businesses in Takoradi do not all need the same website. A contractor bidding for work, a hotel receiving guests, and a shop selling locally need different pages. Each site should show what is offered and make the next action easy.",
       ),
       heading("Match the page to the work"),
       bullets([
-        "A contractor or engineering firm needs what it does, where it works, and a way to request a quote.",
-        "A hotel or a rental needs rooms or vehicles, a way to ask or book, and photos that load on a phone.",
-        "A shop needs the product, the price, and a checkout. Mobile Money, Paystack, and card payment can sit on that step.",
+        "A contractor or engineering firm needs a page that explains the work, the locations served, and how to request a quote.",
+        "A hotel or rental business needs rooms or vehicles, a way to enquire or book, and photos that load on a phone.",
+        "A shop needs the product, the price, and checkout. Mobile Money, Paystack, and card payments can be added.",
       ]),
       heading("Speed on a phone"),
       paragraph(
-        "A gallery of full-size photos will stall on mobile data. The page should open, show the offer, and leave the call or the booking one tap away. A beautiful page that never finishes loading does not win the enquiry.",
+        "Large photo files can make a page slow on mobile data. The website should open quickly, show what is offered, and keep the call or booking button easy to reach. A good-looking page that does not finish loading will lose the enquiry.",
       ),
       heading("After launch"),
       paragraph(
-        "The business still needs the domain, the hosting, and someone who can change a price or a photo. Skytech Ghana keeps that care with the people who built the page. The amounts for a new site are on the offers.",
+        "After launch, the business still needs the domain, hosting, and someone who can change a price or a photo. Skytech Ghana continues that support with the people who built the site. Current website prices are on the pricing page.",
       ),
       rich([
-        "See ",
+        "See the ",
         offers,
         ", or read ",
         { label: "web design in Tema", href: "/insights/web-design-in-tema" },
         ". ",
         contact,
-        " if the next step is a call or a booking.",
+        " if you want the website to take calls or bookings.",
       ]),
       ...faqBlocks(CITY_SEARCH_FAQS["web-design-in-takoradi"]),
     ],
@@ -429,37 +429,37 @@ export const CITY_SEARCH_NOTES: BlogPost[] = [
     slug: "web-design-in-tamale",
     title: "Web design in Tamale",
     excerpt:
-      "An organisation in Tamale needs a page a stranger can check before they call, visit, or send money. The page should say what the work is and how to reach the people who do it.",
+      "An organisation in Tamale needs a website that a new visitor can check before they call, visit, or send money. The site should explain the work and how to reach the people who do it.",
     category: "Website",
     coverImage: "/images/insights/team-work.jpg",
     publishedAt: "2026-12-21T09:00:00.000Z",
     blocks: [
       paragraph(
-        "Web design in Tamale is for the moment a stranger checks the organisation before they trust it. An NGO, a school, a farm business, a hotel, and a clinic all face that check. The page should answer it without a long phone call.",
+        "People often check an organisation online before they trust it. An NGO, a school, a farm business, a hotel, and a clinic in Tamale all face that check. The website should answer the main questions without requiring a long phone call.",
       ),
       heading("What each kind of page must show"),
       bullets([
-        "An NGO or a foundation: what the work is, where it happens, and how someone can support it.",
-        "A farm or an exporter: what is for sale, in what quantity, and how a buyer starts.",
-        "A hotel or an event centre: the rooms or the hall, and a WhatsApp or booking step.",
-        "A school: how to apply, what to bring, and who answers a question.",
+        "An NGO or foundation should explain the work, where it happens, and how someone can support it.",
+        "A farm or exporter should say what is for sale, in what quantity, and how a buyer can start.",
+        "A hotel or event centre should show the rooms or the hall, and a WhatsApp or booking option.",
+        "A school should explain how to apply, what to bring, and who answers questions.",
       ]),
       heading("A page that can be found"),
       paragraph(
-        "The name, the town, and the offer should be written on the page, not only in a logo. The business listing should carry the same phone. That is how a person who searches can open the right organisation. It is not a promise that the page will sit first on Google.",
+        "The organisation name, town, and services should be written on the page, not only in a logo. The Google listing should show the same phone number. That helps a searching visitor open the correct organisation. It is not a promise that the page will appear first on Google.",
       ),
       heading("Money on the page"),
       paragraph(
-        "If the organisation takes a donation, a fee, or a payment, that step can live on the page. Mobile Money, Paystack, and card payment can sit there, so a supporter in Ghana or abroad does not have to arrange a separate transfer.",
+        "If the organisation accepts a donation, a fee, or a payment, that can be done on the website. Mobile Money, Paystack, and card payments can be added, so a supporter does not have to arrange a separate transfer.",
       ),
       rich([
-        "See ",
+        "See the ",
         offers,
         " and the ",
         website,
         ". ",
         contact,
-        " with the step the page should take. Related: ",
+        " and say what you want a visitor to do on the site. Related: ",
         { label: "website cost in Accra", href: "/insights/website-cost-in-accra" },
         ".",
       ]),
