@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 
@@ -16,66 +15,38 @@ export interface CustomerStory {
   position?: string;
 }
 
-const photos = [
-  { image: "/images/insights/gh-review-1.jpg", position: "center" },
-  { image: "/images/insights/gh-review-2.jpg", position: "center" },
-  { image: "/images/insights/gh-review-3.jpg", position: "center" },
-  { image: "/images/insights/gh-review-4.jpg", position: "center" },
-  { image: "/images/insights/gh-review-5.jpg", position: "center" },
-  { image: "/images/insights/gh-review-6.jpg", position: "center" },
-];
-
 const fallback: CustomerStory[] = [
   {
     result: "Still here after launch",
     quote: "The site went live, and Skytech Ghana was still answering the next month.",
     name: "Accord Industrial",
     company: "Website client",
-    image: photos[0].image,
-    position: photos[0].position,
   },
   {
     result: "A site that takes the booking",
     quote: "Customers can see the offer and take the next step without calling the office first.",
     name: "Atlas Rent-A-Car",
     company: "Accra",
-    image: photos[1].image,
-    position: photos[1].position,
   },
   {
     result: "Search that keeps working",
     quote: "The launch week was not the finish. The site is still how new clients find us.",
     name: "Kambel Consult",
     company: "Accra",
-    image: photos[2].image,
-    position: photos[2].position,
   },
   {
     result: "Care for the year",
     quote: "Website, hosting, and the person who answers stayed in one place.",
     name: "Star Pace",
     company: "Website client",
-    image: photos[3].image,
-    position: photos[3].position,
   },
   {
     result: "Care after the invoice",
     quote: "We were not handed to a stranger once the site was paid for.",
     name: "Bricsky",
     company: "Accra",
-    image: photos[4].image,
-    position: photos[4].position,
   },
 ];
-
-function withPhotos(stories: CustomerStory[]) {
-  const source = stories.length > 0 ? stories : fallback;
-  return source.map((story, index) => ({
-    ...story,
-    image: story.image || photos[index % photos.length].image,
-    position: story.position || photos[index % photos.length].position,
-  }));
-}
 
 function Stars() {
   return (
@@ -91,18 +62,8 @@ function Stars() {
 
 function ReviewFace({ story }: { story: CustomerStory }) {
   return (
-    <article className="flex h-full min-h-[360px] flex-col rounded-[28px] bg-white px-6 py-8 text-center shadow-[0_18px_44px_rgba(15,23,42,.1)]">
-      <div className="relative mx-auto size-16 overflow-hidden rounded-full bg-[#E4E7F4] ring-4 ring-white">
-        <Image
-          src={story.image || photos[0].image}
-          alt=""
-          fill
-          className="object-cover"
-          style={{ objectPosition: story.position || "center" }}
-          sizes="64px"
-        />
-      </div>
-      <p className="mt-5 font-display text-lg font-semibold tracking-tight text-[#111827]">— {story.name}</p>
+    <article className="flex h-full min-h-[240px] flex-col rounded-[28px] bg-white px-6 py-8 text-center shadow-[0_18px_44px_rgba(15,23,42,.1)]">
+      <p className="font-display text-lg font-semibold tracking-tight text-[#111827]">— {story.name}</p>
       <p className="mt-1 text-sm leading-snug text-black/45">{story.company}</p>
       <Stars />
       <p className="mt-4 text-sm leading-relaxed text-[#1f2937]">“{story.quote}”</p>
@@ -111,7 +72,7 @@ function ReviewFace({ story }: { story: CustomerStory }) {
 }
 
 export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[] }) {
-  const list = withPhotos(stories);
+  const list = stories.length > 0 ? stories : fallback;
   const root = useRef<HTMLElement>(null);
   const timer = useRef<gsap.core.Tween | null>(null);
   const [index, setIndex] = useState(0);
@@ -161,21 +122,21 @@ export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[
           What customers say.
         </h2>
 
-        <div className="relative mx-auto mt-12 hidden h-[400px] max-w-[980px] md:block">
+        <div className="mx-auto mt-12 hidden max-w-[980px] items-stretch gap-5 md:grid md:grid-cols-3">
           <button
             type="button"
-            className="absolute left-[2%] top-7 z-0 w-[32%] origin-bottom -rotate-[8deg] text-left transition-transform duration-500 hover:-rotate-[5deg]"
+            className="text-left"
             onClick={() => step(-1)}
             aria-label={`Show ${previous.name}`}
           >
             <ReviewFace story={previous} />
           </button>
-          <div className="absolute left-1/2 top-0 z-10 w-[34%] -translate-x-1/2">
+          <div>
             <ReviewFace story={current} />
           </div>
           <button
             type="button"
-            className="absolute right-[2%] top-7 z-0 w-[32%] origin-bottom rotate-[8deg] text-left transition-transform duration-500 hover:rotate-[5deg]"
+            className="text-left"
             onClick={() => step(1)}
             aria-label={`Show ${upcoming.name}`}
           >
