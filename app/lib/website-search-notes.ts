@@ -39,6 +39,15 @@ function bullets(items: string[]): Node {
   };
 }
 
+export type WebsiteSearchFaq = { question: string; answer: string };
+
+function faqBlocks(faqs: WebsiteSearchFaq[]): Node[] {
+  return [
+    heading("Questions people ask"),
+    ...faqs.flatMap((item) => [heading(item.question, "h3"), paragraph(item.answer)]),
+  ];
+}
+
 function article(blocks: Node[]) {
   return JSON.stringify({ root: { type: "root", children: blocks } });
 }
@@ -70,7 +79,133 @@ const website = { label: "website service", href: "/services/website" };
 const offers = { label: "pricing page", href: "/pricing" };
 const contact = { label: "contact Skytech Ghana", href: "/contact" };
 
+export const WEBSITE_SEARCH_FAQS: Record<string, WebsiteSearchFaq[]> = {
+  "what-is-a-website": [
+    {
+      question: "What is a website in simple words?",
+      answer:
+        "A website is a set of pages on the internet that a person opens with a web address. The pages can show a business, answer questions, and let the visitor call, enquire, book, or pay.",
+    },
+    {
+      question: "What is the difference between a website and a web page?",
+      answer:
+        "A web page is one screen, such as the contact page. A website is the full set of pages that belong to the same address.",
+    },
+    {
+      question: "Does a business in Ghana need a website?",
+      answer:
+        "A website helps when customers search for the business, want to check the service before they call, or need to book or pay online. A social page can introduce the business. A website is the place the business controls.",
+    },
+    {
+      question: "What does a website need before customers can open it?",
+      answer:
+        "It needs a domain name, hosting so the pages stay online, and pages that work on a phone. After launch it also needs someone to keep the content and the contact details current.",
+    },
+  ],
+};
+
 export const WEBSITE_SEARCH_NOTES: BlogPost[] = [
+  note({
+    slug: "what-is-a-website",
+    title: "What is a website?",
+    excerpt:
+      "A website is a set of pages on the internet that a person opens with a web address. This guide explains what a website is, how it works, and what a business website should help a visitor do.",
+    category: "Website",
+    coverImage: "/images/insights/phone-browsing.jpg",
+    publishedAt: "2026-12-22T12:00:00.000Z",
+    blocks: [
+      paragraph(
+        "What is a website? A website is a set of pages on the internet that a person opens with a web address, such as skytechghana.com. The pages sit on a computer that stays online, called a host. A visitor uses a browser on a phone or a computer to read the pages, tap a button, or send a form.",
+      ),
+      paragraph(
+        "For a business, a website is the public place that explains the work and gives the customer a next step. That step may be a call, a WhatsApp message, a booking, or a payment. A page that only shows a logo leaves the customer to search again.",
+      ),
+      heading("What a website is made of"),
+      paragraph(
+        "A working website has a few parts that have to stay together. If one part is missing, the customer cannot use the site.",
+      ),
+      bullets([
+        "A domain name: the address people type, such as skytechghana.com.",
+        "Hosting: the online place that stores the pages and serves them when someone visits.",
+        "Pages: the home page, the service pages, about, contact, and any shop or booking page.",
+        "A secure connection: the padlock in the browser, so the visitor can trust the page.",
+        "A way to act: a phone link, a form, a booking, or a payment.",
+      ]),
+      heading("Website, web page, and web address"),
+      paragraph(
+        "A web page is one screen. The contact page is a web page. The website is the whole set of pages under the same address. The web address, also called a URL, is what the visitor types or taps to open that page.",
+      ),
+      paragraph(
+        "People sometimes say “site” when they mean one page, and “website” when they mean the whole business presence. In practice, a customer judges the business by whether the pages load, make sense on a phone, and show how to get in touch.",
+      ),
+      heading("How a website works"),
+      paragraph(
+        "When a person opens a web address, the browser asks the host for that page. The host sends the page back. The browser then shows the text, the photos, and the buttons. If the host is slow, or the photos are too heavy, the visitor waits and may leave.",
+      ),
+      paragraph(
+        "Search engines such as Google also open the pages. They read the titles, the headings, and the words on the page, then decide whether the page answers a search. A website that uses the words customers actually type is easier to find than a website that only uses internal names.",
+      ),
+      heading("Types of websites a business uses"),
+      heading("A website that introduces the business", "h3"),
+      paragraph(
+        "This is the first website many businesses need. It says who the business is, what it offers, where it works, and how to call. It is useful when the customer still wants to speak to someone before they buy.",
+      ),
+      heading("A website that takes an enquiry", "h3"),
+      paragraph(
+        "The visitor can send a form or start a WhatsApp chat from the page. The business then has a record of the request, instead of a missed call.",
+      ),
+      heading("A website that takes a booking or a payment", "h3"),
+      paragraph(
+        "A hotel, a clinic, a shop, or a rental business may need the visitor to choose a time or a product and finish the step online. That website needs a catalogue or a calendar, and a payment method the customer can actually use, such as Mobile Money or a card.",
+      ),
+      heading("What a useful business website should do"),
+      bullets([
+        "Say clearly what the business offers, in words a customer would use.",
+        "Work on a phone, because many visitors in Ghana open sites on a phone.",
+        "Show the next step on the first screens: call, enquire, book, or pay.",
+        "Load without a long wait.",
+        "Keep the domain in the business name, so the business can keep the address.",
+        "Stay current after launch, including prices, photos, and contact details.",
+      ]),
+      heading("A website and a social media page"),
+      paragraph(
+        "A Facebook, Instagram, or TikTok page can introduce the business and start a conversation. The business does not own that page in the same way it owns a domain. The layout, the reach, and the rules can change. A website is the address the business controls, and the place a customer can return to without scrolling a feed.",
+      ),
+      paragraph(
+        "Many businesses use both. The social page brings attention. The website holds the full offer and the next step.",
+      ),
+      heading("A website and Google"),
+      paragraph(
+        "Publishing a website does not put it at the top of Google. Google has to find the pages, read them, and decide they answer the search. That is why a website needs clear page titles, plain headings, working links, and pages that open on a phone. Search work continues after launch.",
+      ),
+      paragraph(
+        "A business that wants to be found for a service in Accra, Kumasi, or another city should say that service and that place on the page, in ordinary language. Hidden keywords and copied pages do not help the customer, and they do not help the ranking.",
+      ),
+      heading("Who looks after a website"),
+      paragraph(
+        "A website is not finished on launch day. Someone has to renew the domain and the hosting, update the pages, and answer when a form or a photo needs to change. If that person is missing, the site slowly stops matching the business.",
+      ),
+      rich([
+        "Skytech Ghana builds business websites and stays available after launch. See the ",
+        website,
+        ", check current packages on the ",
+        offers,
+        ", or ",
+        contact,
+        " if you already know what a visitor should be able to do.",
+      ]),
+      rich([
+        "Related: ",
+        { label: "how to build a website", href: "/insights/how-to-build-a-website" },
+        ", ",
+        { label: "how much it costs to build a website in Ghana", href: "/insights/how-much-does-it-cost-to-build-a-website-in-ghana" },
+        ", and ",
+        { label: "what a web developer does", href: "/insights/what-a-web-developer-does" },
+        ".",
+      ]),
+      ...faqBlocks(WEBSITE_SEARCH_FAQS["what-is-a-website"]),
+    ],
+  }),
   note({
     slug: "top-website-development-companies-in-ghana",
     title: "Top website development companies in Ghana",

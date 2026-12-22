@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { getAllBlogPosts } from "@/app/lib/blog";
 import { FOOTER_GUIDES } from "@/app/lib/footer-guides";
 import { GUIDE_LINKS } from "@/app/lib/guide-links";
+import { QUERY_GUIDE_LINKS } from "@/app/lib/query-guide-links";
 
 export const dynamic = "force-dynamic";
 
@@ -22,6 +23,7 @@ export async function GET() {
       ...posts.map((post) => post.slug).filter(Boolean).map((slug) => `/insights/${slug}`),
       ...FOOTER_GUIDES.map((guide) => guide.path),
       ...GUIDE_LINKS.map((guide) => guide.path),
+      ...QUERY_GUIDE_LINKS.map((guide) => guide.path),
     ]),
   );
 

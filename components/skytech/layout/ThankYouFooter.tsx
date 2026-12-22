@@ -1,14 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
-import { FOOTER_GUIDES } from "@/app/lib/footer-guides";
-import { GUIDE_LINKS } from "@/app/lib/guide-links";
+import { FOOTER_ALL_GUIDES } from "@/app/lib/footer-guides";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
@@ -28,6 +27,8 @@ export default function ThankYouFooter({
   className = "",
 }: ThankYouFooterProps) {
   const rootRef = useRef<HTMLElement>(null);
+  const [guidesOpen, setGuidesOpen] = useState(false);
+  const guidePreviewCount = 12;
   const websiteHost = "www.skytechghana.com";
   const websiteHref = "https://skytechghana.com";
   const phoneHref = `tel:${contactPhone.replace(/[^\d+]/g, "")}`;
@@ -164,34 +165,29 @@ export default function ThankYouFooter({
           </ul>
         </div>
 
-        <nav aria-label="Locations and guides" className="mt-8 border-t border-[#1C4B9A]/20 pt-4 sm:mt-12 md:mt-16">
+        <nav aria-label="Guides" className="mt-8 border-t border-[#1C4B9A]/20 pt-4 sm:mt-12 md:mt-16">
           <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#1C4B9A] sm:text-xs">
-            Locations and guides
+            Guides
           </p>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-[#000364] sm:text-sm">
-            {FOOTER_GUIDES.map((guide) => (
-              <li key={guide.path}>
+            {FOOTER_ALL_GUIDES.map((guide, index) => (
+              <li key={guide.path} hidden={!guidesOpen && index >= guidePreviewCount}>
                 <Link href={guide.path} className="py-1 transition hover:text-[#1C4B9A]">
                   {guide.name}
                 </Link>
               </li>
             ))}
           </ul>
-        </nav>
-
-        <nav aria-label="Business guides" className="mt-8 border-t border-[#1C4B9A]/20 pt-4 sm:mt-10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#1C4B9A] sm:text-xs">
-            Business guides
-          </p>
-          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-[13px] text-[#000364] sm:text-sm">
-            {GUIDE_LINKS.map((guide) => (
-              <li key={guide.path}>
-                <Link href={guide.path} className="py-1 transition hover:text-[#1C4B9A]">
-                  {guide.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {FOOTER_ALL_GUIDES.length > guidePreviewCount ? (
+            <button
+              type="button"
+              className="mt-3 text-sm font-medium text-[#1C4B9A] transition hover:text-[#163E82]"
+              aria-expanded={guidesOpen}
+              onClick={() => setGuidesOpen((open) => !open)}
+            >
+              {guidesOpen ? "Show less" : "Show more"}
+            </button>
+          ) : null}
         </nav>
 
         <div

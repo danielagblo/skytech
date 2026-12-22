@@ -1,4 +1,5 @@
 export const GUIDE_LINKS = [
+  { name: "What is a website?", path: "/insights/what-is-a-website" },
   { name: "AI Agents for Business in Ghana: Use Cases, Cost and Guardrails", path: "/insights/ai-agents-for-business-in-ghana" },
   { name: "ERP System in Ghana: Costs, Odoo vs Custom & Implementation", path: "/insights/erp-system-in-ghana" },
   { name: "Real Estate Website Design in Ghana: Features, Trust and Cost", path: "/insights/real-estate-website-design-in-ghana" },
