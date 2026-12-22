@@ -81,6 +81,18 @@ async function BlogPostPage({ params }: BlogPostPageProps) {
             <span>{post.readTimeMinutes} min read</span>
           </div>
         </div>
+        {post.coverImage ? (
+          <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-[28px] bg-[#E4E7F4] md:aspect-[21/9]">
+            <Image
+              src={post.coverImage}
+              alt={post.title}
+              fill
+              preload
+              className="object-cover"
+              sizes="(min-width: 1180px) 1100px, 100vw"
+            />
+          </div>
+        ) : null}
       </section>
 
       <div className="mt-10 grid grid-cols-1 gap-4 lg:grid-cols-[2fr_1fr]">

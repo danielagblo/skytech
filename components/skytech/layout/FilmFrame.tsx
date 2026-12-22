@@ -24,9 +24,23 @@ const bare = new Set([
 export default function FilmFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const contact = pathname === "/contact";
+  const insightArticle = pathname.startsWith("/insights/");
 
   if (bare.has(pathname)) {
     return children;
+  }
+
+  if (insightArticle) {
+    return (
+      <div className="relative min-h-screen bg-[#F5F6FB] text-[#000364]">
+        <div className="mx-auto w-full max-w-[1180px]">
+          <div className="px-5 pt-5 md:px-8 md:pt-8">
+            <FilmNav />
+          </div>
+          <div className="film-page">{children}</div>
+        </div>
+      </div>
+    );
   }
 
   return (

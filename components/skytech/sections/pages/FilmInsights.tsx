@@ -96,17 +96,8 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
   }
 
   return (
-    <article ref={root} className="relative bg-[#E4E7F4] px-3 py-3 text-[#000364] md:px-5 md:py-5">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-70"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 20% 10%, transparent 0 46px, rgba(255,255,255,.65) 47px, transparent 48px), radial-gradient(circle at 80% 90%, transparent 0 70px, rgba(255,255,255,.7) 71px, transparent 72px)",
-          backgroundSize: "280px 180px, 360px 240px",
-        }}
-      />
-      <div className="relative mx-auto w-full max-w-[1180px] overflow-hidden rounded-[28px] bg-[linear-gradient(180deg,#1C4B9A_0%,#000364_100%)] text-white shadow-[0_20px_60px_rgba(20,20,20,.08)]">
+    <article ref={root} className="relative min-h-screen bg-[linear-gradient(180deg,#1C4B9A_0%,#000364_100%)] text-white">
+      <div className="relative mx-auto w-full max-w-[1180px] overflow-hidden text-white">
         <div className="px-5 pt-5 text-white md:px-7 md:pt-6">
           <FilmNav />
         </div>
