@@ -11,7 +11,7 @@ import { homeFaqs } from "../../components/skytech/sections/home/HomeFaq";
 
 const homeTitle = "Skytech Ghana | Web Design & Website Development in Accra";
 const homeDescription =
-  "Looking for expert web design in Ghana? Skytech Ghana is a top website development company in Accra building fast, SEO-ready websites, mobile apps, and online stores.";
+  "Looking for expert web design in Ghana? Skytech Ghana builds fast, SEO-ready websites, mobile apps, and online stores in Accra.";
 
 export const metadata = {
   title: { absolute: homeTitle },

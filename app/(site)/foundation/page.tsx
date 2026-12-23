@@ -59,7 +59,7 @@ export default function FoundationPage() {
           <span className="eyebrow">Skytech Foundation</span>
           <h1 className="section-title mt-5">Bridging the digital divide through real action</h1>
           <p className="section-lead mt-5">
-            High-quality technology education is the equalizer. Through IT labs, vocational bootcamps, and career placement, we help local youth and foster children build a working future in technology.
+            Bridging the digital divide takes real action. High-quality technology education is the equalizer. Through IT labs, vocational bootcamps, and career placement, we help local youth and foster children build a working future in technology.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/contact" className="btn-primary">Donate</Link>

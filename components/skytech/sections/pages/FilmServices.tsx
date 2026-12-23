@@ -141,7 +141,7 @@ export default function FilmServices({ services = [] }: { services?: FilmService
                 <div className="flex items-center justify-between gap-4">
                   <p className="inline-flex w-fit rounded-md bg-white/15 px-4 py-2 text-sm font-semibold">{service.kicker}</p>
                   <Link href={service.href} className="text-sm font-semibold underline decoration-white/40 underline-offset-4">
-                    Read more
+                    {service.kicker} service
                   </Link>
                 </div>
                 <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-2 text-center">

@@ -53,7 +53,7 @@ export default function GalleryClient({ projects }) {
             Our work
           </h1>
           <p className="text-lg text-slate-600 gallery-header-el">
-            A selection of projects where we've helped businesses transform their digital presence.
+            This is our work: a selection of projects where we have helped businesses transform their digital presence.
           </p>
         </div>
 

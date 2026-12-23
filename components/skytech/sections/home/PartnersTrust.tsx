@@ -138,7 +138,7 @@ export default function PartnersTrust({ partners = [] }: { partners?: TrustPartn
                       <img
                         key={`${copy}-${partner.name}-${partner.logoUrl}-${index}`}
                         src={partner.logoUrl}
-                        alt={copy === 0 ? partner.name || "Partner" : ""}
+                        alt={partner.name || "Partner"}
                         className="h-9 w-auto max-w-[7.5rem] shrink-0 object-contain"
                         style={{
                           transform: `scale(${scale})`,

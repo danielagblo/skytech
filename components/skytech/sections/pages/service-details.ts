@@ -349,7 +349,7 @@ export const serviceDetails: ServiceDetail[] = [
     slug: "digital-consulting",
     kicker: "Digital consulting",
     title: "Decide what to build before the budget is gone.",
-    lead: "Building everything at once is how the budget dies before the first sale. Skytech Ghana’s digital consulting tells you what to build now, and what can wait.",
+    lead: "Building everything at once is how the budget dies before the first sale. Skytech Ghana’s digital consulting helps you decide what to build now, and what can wait.",
     whyTitle: "The brief is the work that saves the build.",
     why: [
       "A business can need a website, search, ads, a tour, a CRM, or an app. Buying all of them in the first month usually means none of them is finished well enough to take a sale.",

@@ -108,7 +108,7 @@ export default function FilmInsights({ posts }: { posts: BlogPost[] }) {
               Notes from the work, written while the build is still open.
             </h1>
             <p data-hero className="max-w-xs text-sm leading-relaxed text-white/80 md:justify-self-end md:text-right">
-              What we learn on websites, apps, and search for businesses in Ghana. The prices in these notes are the prices on the offer.
+              These notes are written from the work, while the build is still open. What we learn on websites, apps, and search for businesses in Ghana. The prices in these notes are the prices on the offer.
             </p>
           </div>
 

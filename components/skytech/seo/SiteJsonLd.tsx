@@ -6,7 +6,7 @@ const data = {
       name: "Skytech Ghana",
       url: "https://skytechghana.com",
       description:
-        "Looking for expert web design in Ghana? Skytech Ghana is a top website development company in Accra building fast, SEO-ready websites, mobile apps, and online stores.",
+        "Looking for expert web design in Ghana? Skytech Ghana builds fast, SEO-ready websites, mobile apps, and online stores in Accra.",
       email: "hello@Skytechghana.com",
       telephone: "+233538311626",
       address: {

@@ -46,7 +46,7 @@ export default function HomeFaq() {
         </div>
         <p className="mt-6 text-sm text-black/60">
           <a href="/pricing" className="font-medium text-[#1C4B9A] underline underline-offset-4">
-            See the offers
+            See pricing
           </a>
           {" · "}
           <a href="/case-studies" className="font-medium text-[#1C4B9A] underline underline-offset-4">
@@ -54,7 +54,7 @@ export default function HomeFaq() {
           </a>
           {" · "}
           <a href="/contact" className="font-medium text-[#1C4B9A] underline underline-offset-4">
-            Contact
+            Contact Skytech Ghana
           </a>
         </p>
       </div>

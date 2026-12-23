@@ -13,7 +13,7 @@ function InternshipPage() {
               <span className="eyebrow">Internship</span>
               <h1 className="section-title mt-5">Internships and attachment, treated as real work</h1>
               <p className="section-lead mt-5">
-                At Skytech Ghana the placement is for building, not for errands. The internship and
+                Internships and attachment are treated as real work. At Skytech Ghana the placement is for building, not for errands. The internship and
                 industrial attachment programs are for students and graduates who want the distance
                 between the classroom and a working product to get shorter.
               </p>

@@ -76,7 +76,7 @@ export default function CaseStudiesClient({ projects }) {
             Real projects, stated plainly.
           </h1>
           <p className="text-xl text-slate-500 max-w-2xl leading-relaxed font-medium case-hero-el">
-            A selection of websites and apps we've built for our clients. Each project shows the problem, solution, and results.
+            These are real projects, stated plainly. A selection of websites and apps we have built for our clients. Each project shows the problem, solution, and results.
           </p>
         </div>
 

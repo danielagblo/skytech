@@ -21,7 +21,7 @@ export default async function PricingPage() {
           Choose the offer that fits.
         </h1>
         <p className="mt-4 max-w-2xl text-base leading-relaxed text-black/60">
-          Websites, mobile apps, search, virtual tours, and customer management software. Built in Accra, and still looked after after launch.
+          Choose the offer that fits the work. Websites, mobile apps, search, virtual tours, and customer management software. Built in Accra, and still looked after after launch.
         </p>
       </header>
       <div className="mx-auto mt-8 max-w-[1180px]">

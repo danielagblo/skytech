@@ -140,7 +140,8 @@ export default function FilmNav({ className = "" }: { className?: string }) {
 
   const chrome = (
       <div ref={barRef} className={`flex items-center justify-between ${stuck ? "gap-2" : "gap-3"}`}>
-        <Link href="/" aria-label="Skytech Ghana" className="inline-flex items-center transition hover:opacity-80">
+        <Link href="/" aria-label="Skytech Ghana home" className="inline-flex items-center transition hover:opacity-80">
+          <span className="sr-only">Skytech Ghana home</span>
           <Image
             src="/skytech-lockup-clear.png"
             alt="Skytech Ghana"

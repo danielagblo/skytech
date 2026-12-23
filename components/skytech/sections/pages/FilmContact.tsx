@@ -79,6 +79,9 @@ export default function FilmContact({
               <span data-line className="block">Every project</span>
               <span data-line className="block">starts with a plan.</span>
             </h1>
+            <p data-intro className="relative mt-4 max-w-sm text-sm leading-relaxed text-white/80">
+              Every project starts with a plan. Tell us what the site should do, and we will reply with the next step.
+            </p>
 
             <div data-intro className="relative mt-5 flex gap-2">
               <RoundLink href={mailHref} label="Email">
