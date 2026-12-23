@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
+import { CLIENT_WORK } from '@/app/lib/client-work';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -68,7 +69,7 @@ export default function CaseStudiesClient({ projects }) {
   }, []);
 
   return (
-    <div ref={containerRef} className="min-h-screen bg-[#F6F4F0] pb-24 pt-36 md:pt-44">
+    <div ref={containerRef} className="min-h-screen bg-[#F6F4F0] pb-24 pt-8">
       <div className="section-shell space-y-24">
         <div className="max-w-3xl">
           <span className="eyebrow case-hero-el">Our work</span>
@@ -78,6 +79,21 @@ export default function CaseStudiesClient({ projects }) {
           <p className="text-xl text-slate-500 max-w-2xl leading-relaxed font-medium case-hero-el">
             These are real projects, stated plainly. A selection of websites and apps we have built for our clients. Each project shows the problem, solution, and results.
           </p>
+        </div>
+
+        <div className="grid gap-6 md:grid-cols-2">
+          {CLIENT_WORK.map((item) => (
+            <Link key={item.slug} href={`/work/${item.slug}`} className="overflow-hidden border border-slate-100 bg-white">
+              <div className="relative aspect-[16/10] bg-slate-50">
+                <img src={item.image} alt={item.imageAlt} className="absolute inset-0 h-full w-full object-cover object-top" />
+              </div>
+              <div className="space-y-2 p-6">
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.2em] text-brand-600">{item.sector}</p>
+                <h2 className="text-2xl font-extrabold tracking-tight text-slate-900">{item.name} website</h2>
+                <p className="text-slate-500">{item.lead}</p>
+              </div>
+            </Link>
+          ))}
         </div>
 
         {/* Impact List */}
@@ -141,11 +157,7 @@ export default function CaseStudiesClient({ projects }) {
                 </div>
               </div>
             ))
-          ) : (
-                <div className="py-20 text-center border-2 border-dashed border-slate-100 rounded-none text-slate-400">
-              No case studies published yet. Add them in the dashboard.
-            </div>
-          )}
+          ) : null}
         </div>
 
         {/* Global CTA */}

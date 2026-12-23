@@ -3,6 +3,7 @@ import React, { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Link from 'next/link';
+import { CLIENT_WORK } from '@/app/lib/client-work';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -45,7 +46,7 @@ export default function GalleryClient({ projects }) {
   }, []);
 
   return (
-    <main ref={containerRef} className="min-h-screen bg-[#F6F4F0] pb-20 pt-36 md:pt-44">
+    <main ref={containerRef} className="min-h-screen bg-[#F6F4F0] pb-20 pt-8">
       <div className="section-shell space-y-12">
         <div className="max-w-3xl">
           <span className="eyebrow gallery-header-el">Portfolio</span>
@@ -55,6 +56,21 @@ export default function GalleryClient({ projects }) {
           <p className="text-lg text-slate-600 gallery-header-el">
             This is our work: a selection of projects where we have helped businesses transform their digital presence.
           </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {CLIENT_WORK.map((item) => (
+            <Link key={item.slug} href={`/work/${item.slug}`} className="group relative aspect-[4/5] overflow-hidden border border-[#E3DDD4] bg-[#EFEBE4]">
+              <img src={item.image} alt={item.imageAlt} className="absolute inset-0 h-full w-full object-cover object-top" />
+              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/20 to-transparent z-10" />
+              <div className="absolute bottom-0 left-0 right-0 p-8 z-20">
+                <span className="inline-block px-3 py-1 bg-slate-950 text-white text-[10px] font-bold uppercase tracking-wider mb-3">
+                  {item.sector}
+                </span>
+                <h2 className="text-2xl font-bold text-white mb-2">{item.name} website</h2>
+              </div>
+            </Link>
+          ))}
         </div>
 
         {projects.length > 0 ? (
@@ -98,11 +114,7 @@ export default function GalleryClient({ projects }) {
               </div>
             ))}
           </div>
-        ) : (
-          <div className="py-20 text-center border-2 border-dashed border-slate-100 rounded-none text-slate-400">
-            No projects in the gallery yet. Check back soon.
-          </div>
-        )}
+        ) : null}
       </div>
     </main>
   );

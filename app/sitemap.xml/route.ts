@@ -3,6 +3,7 @@ import { getAllBlogPosts } from "@/app/lib/blog";
 import { FOOTER_GUIDES } from "@/app/lib/footer-guides";
 import { GUIDE_LINKS } from "@/app/lib/guide-links";
 import { QUERY_GUIDE_LINKS } from "@/app/lib/query-guide-links";
+import { CLIENT_WORK } from "@/app/lib/client-work";
 
 export const dynamic = "force-dynamic";
 
@@ -46,6 +47,8 @@ export async function GET() {
     ...articleRoutes,
     "/gallery",
     "/case-studies",
+    "/work",
+    ...CLIENT_WORK.map((item) => `/work/${item.slug}`),
     "/faqs",
     "/foundation",
     "/internship",

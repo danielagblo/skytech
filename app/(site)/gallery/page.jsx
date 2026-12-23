@@ -3,7 +3,7 @@ import { getProjects } from "../../lib/projects";
 
 export const metadata = {
   title: "Gallery - Skytech Ghana",
-  description: "Showcase of our latest web and mobile app projects.",
+  description: "Websites Skytech Ghana built for companies, with a page for each live site.",
 };
 
 export const dynamic = "force-dynamic";

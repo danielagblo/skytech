@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CLIENT_WORK } from "@/app/lib/client-work";
 import { FOOTER_ALL_GUIDES } from "@/app/lib/footer-guides";
 
 const sections = [
@@ -11,6 +12,7 @@ const sections = [
       { name: "Internship", path: "/internship" },
       { name: "Project Gallery", path: "/gallery" },
       { name: "Case Studies", path: "/case-studies" },
+      { name: "Companies we built websites for", path: "/work" },
     ],
   },
   {
@@ -35,6 +37,10 @@ const sections = [
       { name: "Insights", path: "/insights" },
       { name: "FAQs", path: "/faqs" },
     ],
+  },
+  {
+    title: "Work",
+    links: CLIENT_WORK.map((item) => ({ name: `${item.name} website`, path: `/work/${item.slug}` })),
   },
   {
     title: "Guides",
