@@ -56,6 +56,7 @@ export async function GET() {
     "/sitemap",
     "/privacy-policy",
     "/terms-of-use",
+    "/llms.txt",
   ];
 
   const today = new Date().toISOString().split("T")[0];

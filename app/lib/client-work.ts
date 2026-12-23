@@ -356,6 +356,147 @@ export const CLIENT_WORK: ClientWork[] = [
       },
     ],
   },
+  {
+    slug: "angel-properties-ghana",
+    name: "Angel Properties Ghana",
+    url: "https://angelpropertiesgh.com/",
+    host: "angelpropertiesgh.com",
+    sector: "Real estate",
+    location: "Accra, Ghana",
+    image: "/images/work/angel-properties-ghana.png",
+    imageAlt: "Angel Properties Ghana website homepage",
+    h1: "Angel Properties Ghana website",
+    metaTitle: "Angel Properties Ghana Website | Skytech Ghana",
+    metaDescription:
+      "Skytech Ghana built the Angel Properties Ghana website for property development, investment, consultancy, and architectural design in Accra.",
+    lead: "Skytech Ghana built the Angel Properties Ghana website. The site presents property development and management, investment services, consultancy, and architectural design.",
+    summary: [
+      "The Angel Properties Ghana website opens with the line “Crafting the Future, Building Excellence.” It then sets out the company’s services and a contact block for Accra.",
+      "The live site is at angelpropertiesgh.com. This page records the Angel Properties Ghana website Skytech Ghana built. It is a company page, not a blog post.",
+    ],
+    siteShows: [
+      {
+        title: "Property services",
+        body: "The Angel Properties Ghana website lists property development and management, investment services, consultancy and advisory, and architectural design.",
+      },
+      {
+        title: "The company in Accra",
+        body: "The homepage describes Angel Properties Ghana as a licensed real estate company working on property development in Ghana. The contact block lists American House, Marbelino, Accra.",
+      },
+      {
+        title: "How to reach the company",
+        body: "The Angel Properties Ghana website publishes +233 (0) 240883618 and angelproperties2015@gmail.com, with P. O. Box Ct 3618, Accra.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Who built the Angel Properties Ghana website?",
+        answer: "Skytech Ghana built the Angel Properties Ghana website.",
+      },
+      {
+        question: "Where is the live Angel Properties Ghana website?",
+        answer: "The live Angel Properties Ghana website is https://angelpropertiesgh.com/.",
+      },
+      {
+        question: "What does the Angel Properties Ghana website show?",
+        answer: "The Angel Properties Ghana website shows property development, investment, consultancy, architectural design, and Accra contact details.",
+      },
+    ],
+  },
+  {
+    slug: "hilces-international-school",
+    name: "Hilces International School",
+    url: "https://hilcesinternationalschool.com/",
+    host: "hilcesinternationalschool.com",
+    sector: "School",
+    location: "Ghana",
+    image: "/images/work/hilces-international-school.png",
+    imageAlt: "Hilces International School website homepage",
+    h1: "Hilces International School website",
+    metaTitle: "Hilces International School Website | Skytech Ghana",
+    metaDescription:
+      "Skytech Ghana built the Hilces International School website for a hybrid British and GES curriculum, activities, gallery, and admissions.",
+    lead: "Skytech Ghana built the Hilces International School website. The site presents a hybrid of the British and GES curriculums, with academics, activities, a gallery, and admissions.",
+    summary: [
+      "The Hilces International School website opens on the school and the path to apply. Home, About, Academics, Activities, Gallery, and Admissions sit in the main menu.",
+      "The live site is at hilcesinternationalschool.com. This page records the Hilces International School website Skytech Ghana built.",
+    ],
+    siteShows: [
+      {
+        title: "Curriculum and school life",
+        body: "The Hilces International School website describes a hybrid of British standards and GES values. It also points to academics, co-curricular activities, and facilities.",
+      },
+      {
+        title: "Admissions",
+        body: "The homepage and the Admissions path say the school admits students from 6 months old through to JHS 3. Visitors can apply from the same site.",
+      },
+      {
+        title: "A clear school menu",
+        body: "The Hilces International School website keeps About, Academics, Activities, Gallery, and Admissions in the header, so a parent can move from the homepage to the next page.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Who built the Hilces International School website?",
+        answer: "Skytech Ghana built the Hilces International School website.",
+      },
+      {
+        question: "Where is the live Hilces International School website?",
+        answer: "The live Hilces International School website is https://hilcesinternationalschool.com/.",
+      },
+      {
+        question: "What does the Hilces International School website show?",
+        answer: "The Hilces International School website shows the curriculum, activities, gallery, facilities, and admissions.",
+      },
+    ],
+  },
+  {
+    slug: "mbraze-hr-consult",
+    name: "MBRAZE HR Consult",
+    url: "https://mbrazehrconsult.com/",
+    host: "mbrazehrconsult.com",
+    sector: "HR consultancy",
+    location: "Tema Community 9, Greater Accra",
+    image: "/images/work/mbraze-hr-consult.png",
+    imageAlt: "MBRAZE HR Consult website homepage",
+    h1: "MBRAZE HR Consult website",
+    metaTitle: "MBRAZE HR Consult Website | Skytech Ghana",
+    metaDescription:
+      "Skytech Ghana built the MBRAZE HR Consult website for recruitment, HR consulting, and career services from Tema, Ghana.",
+    lead: "Skytech Ghana built the MBRAZE HR Consult website. The site presents recruitment, HR consulting, and career services for businesses and professionals.",
+    summary: [
+      "The MBRAZE HR Consult website opens with “Smarter people solutions.” Home, About, Services, Clients, and Contact sit in the main menu, with a path to book a consultation.",
+      "The live site is at mbrazehrconsult.com. This page records the MBRAZE HR Consult website Skytech Ghana built.",
+    ],
+    siteShows: [
+      {
+        title: "HR and recruitment services",
+        body: "The MBRAZE HR Consult website lists recruitment and executive search, strategic HR consulting, employee relations, performance management, HR outsourcing, and career services.",
+      },
+      {
+        title: "Businesses and professionals",
+        body: "The site has one path for leadership teams that need hiring and HR structure, and another path for candidates who need CV, interview, LinkedIn, or career coaching support.",
+      },
+      {
+        title: "Contact in Tema",
+        body: "The MBRAZE HR Consult website publishes Tema Community 9, +233 20 503 5782, and a consultation booking path. The homepage says the consultancy was founded in 2019.",
+      },
+    ],
+    faqs: [
+      {
+        question: "Who built the MBRAZE HR Consult website?",
+        answer: "Skytech Ghana built the MBRAZE HR Consult website.",
+      },
+      {
+        question: "Where is the live MBRAZE HR Consult website?",
+        answer: "The live MBRAZE HR Consult website is https://mbrazehrconsult.com/.",
+      },
+      {
+        question: "What does the MBRAZE HR Consult website show?",
+        answer: "The MBRAZE HR Consult website shows recruitment, HR consulting, career services, client work, and a consultation path.",
+      },
+    ],
+  },
 ];
 
 export function clientWorkBySlug(slug: string) {

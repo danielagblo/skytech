@@ -29,6 +29,19 @@ function hasValidCrmToken(token?: string) {
   }
 }
 
+const AGENT_DISCOVERY_LINKS = [
+  '<https://skytechghana.com/llms.txt>; rel="describedby"; type="text/markdown"; title="Skytech Ghana"',
+  '<https://skytechghana.com/terms-of-use>; rel="terms-of-service"; title="Skytech Ghana terms of use"',
+  '<https://skytechghana.com/privacy-policy>; rel="privacy-policy"; title="Skytech Ghana privacy policy"',
+];
+
+function withAgentDiscoveryHeaders(response: NextResponse) {
+  for (const link of AGENT_DISCOVERY_LINKS) {
+    response.headers.append("Link", link);
+  }
+  return response;
+}
+
 function requestHost(request: NextRequest) {
   const forwarded = request.headers.get("x-forwarded-host");
   const host = (forwarded || request.headers.get("host") || "")
@@ -48,7 +61,7 @@ export function proxy(request: NextRequest) {
       `${request.nextUrl.pathname}${request.nextUrl.search}`,
       "https://skytechghana.com",
     );
-    return NextResponse.redirect(destination, 301);
+    return withAgentDiscoveryHeaders(NextResponse.redirect(destination, 301));
   }
 
   const isCrmSubdomain = host.startsWith("crm.") || request.nextUrl.searchParams.get("__crm") === "1";
@@ -69,12 +82,12 @@ export function proxy(request: NextRequest) {
     pathname.startsWith("/images") ||
     pathname.startsWith("/uploads")
   ) {
-    return NextResponse.next();
+    return withAgentDiscoveryHeaders(NextResponse.next());
   }
 
   // API routes always pass directly to route handlers
   if (pathname.startsWith("/api")) {
-    return NextResponse.next();
+    return withAgentDiscoveryHeaders(NextResponse.next());
   }
 
   // --- CRM SUBDOMAIN / PATH ROUTING & AUTH ---
@@ -91,7 +104,7 @@ export function proxy(request: NextRequest) {
     // Protected route without authentication
     if (guarded && !authenticated && !demoEnabled) {
       const loginUrl = new URL(isCrmSubdomain ? "/login" : "/crm/login", request.url);
-      return NextResponse.redirect(loginUrl);
+      return withAgentDiscoveryHeaders(NextResponse.redirect(loginUrl));
     }
 
     // Already authenticated with a valid access token and visiting login or otp:
@@ -99,7 +112,7 @@ export function proxy(request: NextRequest) {
     // If the access token expired, never bounce them back to /home to prevent refresh loops.
     if ((effectivePath === "/login" || effectivePath === "/verify-otp") && hasValidAccess) {
       const homeUrl = new URL(isCrmSubdomain ? "/home" : "/crm/home", request.url);
-      return NextResponse.redirect(homeUrl);
+      return withAgentDiscoveryHeaders(NextResponse.redirect(homeUrl));
     }
 
     // Root path on CRM: redirect to home or login
@@ -108,15 +121,15 @@ export function proxy(request: NextRequest) {
         authenticated ? (isCrmSubdomain ? "/home" : "/crm/home") : (isCrmSubdomain ? "/login" : "/crm/login"),
         request.url
       );
-      return NextResponse.redirect(targetUrl);
+      return withAgentDiscoveryHeaders(NextResponse.redirect(targetUrl));
     }
 
     // If accessing CRM route without /crm prefix (subdomain or direct /home), rewrite path to /crm/...
     if (!isCrmPath) {
-      return NextResponse.rewrite(new URL(`/crm${pathname}`, request.url));
+      return withAgentDiscoveryHeaders(NextResponse.rewrite(new URL(`/crm${pathname}`, request.url)));
     }
 
-    return NextResponse.next();
+    return withAgentDiscoveryHeaders(NextResponse.next());
   }
 
   // --- MAIN WEBSITE CMS & MARKETING ROUTING ---
@@ -124,9 +137,9 @@ export function proxy(request: NextRequest) {
   if (pathname.startsWith("/dashboard")) {
     const session = request.cookies.get("admin_session");
     if (!session) {
-      return NextResponse.redirect(new URL("/login", request.url));
+      return withAgentDiscoveryHeaders(NextResponse.redirect(new URL("/login", request.url)));
     }
-    return NextResponse.next();
+    return withAgentDiscoveryHeaders(NextResponse.next());
   }
 
   // Paid / social UTMs on the homepage go to intent pages (landing, internship, pricing)
@@ -135,11 +148,11 @@ export function proxy(request: NextRequest) {
     if (intent && intent !== "/") {
       const dest = request.nextUrl.clone();
       dest.pathname = intent;
-      return NextResponse.redirect(dest);
+      return withAgentDiscoveryHeaders(NextResponse.redirect(dest));
     }
   }
 
-  return NextResponse.next();
+  return withAgentDiscoveryHeaders(NextResponse.next());
 }
 
 export const config = {

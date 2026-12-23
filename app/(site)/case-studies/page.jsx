@@ -3,7 +3,7 @@ import { getProjects } from "../../lib/projects";
 
 export const metadata = {
   title: "Case Studies | Skytech Ghana Portfolio",
-  description: "Websites Skytech Ghana built for companies, including Peter Edochie Legacy, Atlas Rent-A-Car, Cardinal Immersions, Rickens Group, Accord Industrial Services, Optevas Ghana, and Terra Santa Lodgings.",
+  description: "Websites Skytech Ghana built for companies, with a page for each live site.",
 };
 
 export const dynamic = "force-dynamic";

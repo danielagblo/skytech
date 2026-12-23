@@ -34,6 +34,11 @@ export const metadata = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning>
+      <head>
+        <link rel="describedby" href="https://skytechghana.com/llms.txt" type="text/markdown" title="Skytech Ghana" />
+        <link rel="terms-of-service" href="https://skytechghana.com/terms-of-use" title="Skytech Ghana terms of use" />
+        <link rel="privacy-policy" href="https://skytechghana.com/privacy-policy" title="Skytech Ghana privacy policy" />
+      </head>
       <body className={`${inter.className} bg-slate-950`} suppressHydrationWarning>
         <AutoDeploymentGuard />
         {children}
