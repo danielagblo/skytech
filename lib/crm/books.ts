@@ -1,15 +1,20 @@
 import { crmExecute, crmQuery, getCrmPool, MysqlRow, newId } from "@/lib/crm/db";
 import { parseCurrencyAmount } from "@/lib/crm/formatters";
+import { profilePhotoUrl } from "@/lib/crm/auth";
 import {
   BOOK_CATEGORIES,
   BOOK_PAYMENT_MODES,
   categoryLabel,
   paymentModeLabel,
+  type AgentMonthlyTargets,
   type BookEntry,
   type BookEntryType,
   type BookRecurrence,
+  type BookRevenueTargets,
   type BooksSnapshot,
+  type SaveAgentMonthlyTargetsRequest,
   type SaveBookEntryRequest,
+  type SaveBookRevenueTargetsRequest,
 } from "@/types/book.types";
 
 export class BookError extends Error {
@@ -223,6 +228,37 @@ const DROP_UNPAID_PIPELINE_REVENUE = `
     )
 `;
 
+export async function clearBooksOnce() {
+  const pool = await getCrmPool();
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS book_ledger_state (
+      id VARCHAR(36) PRIMARY KEY,
+      cleared_at DATETIME,
+      auto_import TINYINT(1) NOT NULL DEFAULT 0,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    )
+  `);
+  const state = await crmQuery<MysqlRow>(
+    "SELECT id, cleared_at FROM book_ledger_state LIMIT 1",
+  );
+  if (state[0]?.cleared_at) return false;
+  await crmExecute(
+    "UPDATE book_entries SET deleted_at = NOW() WHERE deleted_at IS NULL",
+  );
+  if (state[0]?.id) {
+    await crmExecute(
+      "UPDATE book_ledger_state SET cleared_at = NOW(), auto_import = 0 WHERE id = ?",
+      [state[0].id],
+    );
+  } else {
+    await crmExecute(
+      "INSERT INTO book_ledger_state (id, cleared_at, auto_import) VALUES (?, NOW(), 0)",
+      [newId()],
+    );
+  }
+  return true;
+}
+
 export async function syncPipelinePayments() {
   const pool = await getCrmPool();
   await pool.query(DROP_UNPAID_PIPELINE_REVENUE);
@@ -362,7 +398,8 @@ export async function loadBooks(
   range: { from: string; to: string },
   filters: { type?: string; source?: string; search?: string },
 ): Promise<BooksSnapshot> {
-  const imported = await syncPipelinePayments();
+  await clearBooksOnce();
+  const imported = 0;
   const rows = await crmQuery<MysqlRow>(
     `${entryQuery()}
      WHERE be.deleted_at IS NULL
@@ -421,6 +458,33 @@ export async function loadBooks(
     categoryMap.set(key, current);
   }
 
+  const balanceRows = await crmQuery<MysqlRow>(
+    `SELECT entry_type, payment_mode, amount
+     FROM book_entries
+     WHERE deleted_at IS NULL AND is_template = 0`,
+  );
+  const bankTotals = new Map<string, number>([
+    ["MOMO", 0],
+    ["BANK_TRANSFER", 0],
+    ["CASH", 0],
+    ["CHEQUE", 0],
+    ["UNASSIGNED", 0],
+  ]);
+  for (const row of balanceRows) {
+    const mode = String(row.payment_mode || "UNASSIGNED");
+    const key = bankTotals.has(mode) ? mode : "UNASSIGNED";
+    const amount = roundMoney(Number(row.amount || 0));
+    const signed = row.entry_type === "EXPENSE" ? -amount : amount;
+    bankTotals.set(key, roundMoney((bankTotals.get(key) || 0) + signed));
+  }
+  const bankNames: Record<string, string> = {
+    MOMO: "Mobile money",
+    BANK_TRANSFER: "Bank",
+    CASH: "Cash",
+    CHEQUE: "Cheque",
+    UNASSIGNED: "Undeposited funds",
+  };
+
   const search = filters.search?.trim() || "";
   const entries = periodEntries.filter((entry) => {
     if (filters.type === "REVENUE" || filters.type === "EXPENSE") {
@@ -448,6 +512,30 @@ export async function loadBooks(
     categoryTotals: Array.from(categoryMap.values())
       .map((item) => ({ ...item, total: roundMoney(item.total) }))
       .sort((a, b) => b.total - a.total),
+    accounts: [
+      ...Array.from(bankTotals.entries()).map(([id, balance]) => ({
+        id,
+        name: bankNames[id] || id,
+        kind: "BANK" as const,
+        balance,
+      })),
+      ...BOOK_CATEGORIES.REVENUE.map((item) => ({
+        id: item.value,
+        name: item.label,
+        kind: "INCOME" as const,
+        balance: roundMoney(
+          categoryMap.get(`REVENUE:${item.value}`)?.total || 0,
+        ),
+      })),
+      ...BOOK_CATEGORIES.EXPENSE.map((item) => ({
+        id: item.value,
+        name: item.label,
+        kind: "EXPENSE" as const,
+        balance: roundMoney(
+          categoryMap.get(`EXPENSE:${item.value}`)?.total || 0,
+        ),
+      })),
+    ],
     range,
     imported,
   };
@@ -627,4 +715,227 @@ export async function postRecurringEntry(
   const entry = await getBookEntry(entryId);
   if (!entry) throw new BookError("The entry could not be posted.", 500);
   return entry;
+}
+
+const quarterLabels = ["Jan–Mar", "Apr–Jun", "Jul–Sep", "Oct–Dec"] as const;
+
+async function ensureRevenueTargetTable() {
+  const pool = await getCrmPool();
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS book_revenue_targets (
+      target_year SMALLINT NOT NULL,
+      quarter TINYINT NOT NULL,
+      amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+      updated_by VARCHAR(36),
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (target_year, quarter)
+    )
+  `);
+}
+
+export async function loadRevenueTargets(year: number): Promise<BookRevenueTargets> {
+  if (!Number.isInteger(year) || year < 2000 || year > 2100) {
+    throw new BookError("Choose a valid year.");
+  }
+  await ensureRevenueTargetTable();
+  const targetRows = await crmQuery<MysqlRow>(
+    "SELECT quarter, amount FROM book_revenue_targets WHERE target_year = ?",
+    [year],
+  );
+  const collectedRows = await crmQuery<MysqlRow>(
+    `SELECT QUARTER(entry_date) AS quarter, SUM(amount) AS total
+     FROM book_entries
+     WHERE deleted_at IS NULL
+       AND is_template = 0
+       AND entry_type = 'REVENUE'
+       AND YEAR(entry_date) = ?
+     GROUP BY QUARTER(entry_date)`,
+    [year],
+  );
+  const targets = new Map(targetRows.map((row) => [Number(row.quarter), roundMoney(Number(row.amount || 0))]));
+  const collected = new Map(
+    collectedRows.map((row) => [Number(row.quarter), roundMoney(Number(row.total || 0))]),
+  );
+  const quarters = ([1, 2, 3, 4] as const).map((quarter) => ({
+    quarter,
+    label: quarterLabels[quarter - 1],
+    target: targets.get(quarter) || 0,
+    collected: collected.get(quarter) || 0,
+  }));
+  return {
+    year,
+    currency: "GHS",
+    quarters,
+    annualTarget: roundMoney(quarters.reduce((sum, item) => sum + item.target, 0)),
+    annualCollected: roundMoney(quarters.reduce((sum, item) => sum + item.collected, 0)),
+  };
+}
+
+export async function saveRevenueTargets(
+  user: { id: string; role: string },
+  input: SaveBookRevenueTargetsRequest,
+) {
+  if (user.role !== "ADMIN") {
+    throw new BookError("Only an administrator can edit the revenue target.", 403);
+  }
+  const year = Number(input.year);
+  if (!Number.isInteger(year) || year < 2000 || year > 2100) {
+    throw new BookError("Choose a valid year.");
+  }
+  if (!Array.isArray(input.quarters) || input.quarters.length !== 4) {
+    throw new BookError("Enter a revenue target for each quarter.");
+  }
+  const amounts = input.quarters.map((value) => roundMoney(parseCurrencyAmount(value)));
+  if (amounts.some((amount) => amount < 0 || !Number.isFinite(amount))) {
+    throw new BookError("Each quarterly target must be zero or more.");
+  }
+  await ensureRevenueTargetTable();
+  for (let index = 0; index < amounts.length; index += 1) {
+    await crmExecute(
+      `INSERT INTO book_revenue_targets (target_year, quarter, amount, updated_by)
+       VALUES (?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE amount = VALUES(amount), updated_by = VALUES(updated_by)`,
+      [year, index + 1, amounts[index], user.id],
+    );
+  }
+  return loadRevenueTargets(year);
+}
+
+async function ensureAgentMonthlyTargetTable() {
+  const pool = await getCrmPool();
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS book_agent_monthly_targets (
+      user_id VARCHAR(36) NOT NULL,
+      target_year SMALLINT NOT NULL,
+      target_month TINYINT NOT NULL,
+      amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+      updated_by VARCHAR(36),
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, target_year, target_month)
+    )
+  `);
+}
+
+const validYearMonth = (year: number, month: number) =>
+  Number.isInteger(year) &&
+  year >= 2000 &&
+  year <= 2100 &&
+  Number.isInteger(month) &&
+  month >= 1 &&
+  month <= 12;
+
+const canSeeAllAgentTargets = (role: string) => role === "ADMIN" || role === "MANAGER";
+
+export async function loadAgentMonthlyTargets(
+  viewer: { id: string; role: string },
+  year: number,
+  month: number,
+): Promise<AgentMonthlyTargets> {
+  if (!validYearMonth(year, month)) {
+    throw new BookError("Choose a valid month.");
+  }
+  await ensureAgentMonthlyTargetTable();
+  const agentRows = await crmQuery<MysqlRow>(
+    `SELECT id, first_name, last_name, role, profile_photo_url, updated_at,
+            (profile_photo IS NOT NULL AND OCTET_LENGTH(profile_photo) > 0) AS has_profile_photo
+     FROM users
+     WHERE deleted_at IS NULL
+       AND is_active = 1
+       AND role IN ('AGENT', 'MANAGER')
+     ORDER BY first_name, last_name`,
+  );
+  const visibleRows = canSeeAllAgentTargets(viewer.role)
+    ? agentRows
+    : agentRows.filter((row) => String(row.id) === viewer.id);
+  const targetRows = await crmQuery<MysqlRow>(
+    `SELECT user_id, amount
+     FROM book_agent_monthly_targets
+     WHERE target_year = ? AND target_month = ?`,
+    [year, month],
+  );
+  const collectedRows = await crmQuery<MysqlRow>(
+    `SELECT COALESCE(d.assigned_to, be.created_by) AS user_id, SUM(be.amount) AS total
+     FROM book_entries be
+     LEFT JOIN deals d ON d.id = be.deal_id AND d.deleted_at IS NULL
+     WHERE be.deleted_at IS NULL
+       AND be.is_template = 0
+       AND be.entry_type = 'REVENUE'
+       AND YEAR(be.entry_date) = ?
+       AND MONTH(be.entry_date) = ?
+     GROUP BY COALESCE(d.assigned_to, be.created_by)`,
+    [year, month],
+  );
+  const targets = new Map(
+    targetRows.map((row) => [String(row.user_id), roundMoney(Number(row.amount || 0))]),
+  );
+  const collected = new Map(
+    collectedRows.map((row) => [String(row.user_id), roundMoney(Number(row.total || 0))]),
+  );
+  const agents = [];
+  for (let index = 0; index < visibleRows.length; index += 1) {
+    const row = visibleRows[index];
+    const userId = String(row.id);
+    agents.push({
+      userId,
+      name: `${row.first_name || ""} ${row.last_name || ""}`.trim() || "Agent",
+      role: String(row.role || "AGENT"),
+      profilePhotoUrl: profilePhotoUrl({
+        id: row.id,
+        profile_photo_url: row.profile_photo_url,
+        has_profile_photo: row.has_profile_photo,
+        updated_at: row.updated_at,
+      }),
+      target: targets.get(userId) || 0,
+      collected: collected.get(userId) || 0,
+    });
+  }
+  return {
+    year,
+    month,
+    currency: "GHS",
+    agents,
+  };
+}
+
+export async function saveAgentMonthlyTargets(
+  user: { id: string; role: string },
+  input: SaveAgentMonthlyTargetsRequest,
+) {
+  if (user.role !== "ADMIN") {
+    throw new BookError("Only an administrator can edit agent targets.", 403);
+  }
+  const year = Number(input.year);
+  const month = Number(input.month);
+  if (!validYearMonth(year, month)) {
+    throw new BookError("Choose a valid month.");
+  }
+  if (!Array.isArray(input.targets)) {
+    throw new BookError("Enter a monthly target for each agent.");
+  }
+  await ensureAgentMonthlyTargetTable();
+  const agentRows = await crmQuery<MysqlRow>(
+    `SELECT id FROM users
+     WHERE deleted_at IS NULL
+       AND is_active = 1
+       AND role IN ('AGENT', 'MANAGER')`,
+  );
+  const allowed = new Set(agentRows.map((row) => String(row.id)));
+  for (let index = 0; index < input.targets.length; index += 1) {
+    const item = input.targets[index];
+    const userId = String(item?.userId || "");
+    const amount = roundMoney(parseCurrencyAmount(item?.amount));
+    if (!allowed.has(userId)) {
+      throw new BookError("Choose a valid agent.");
+    }
+    if (!Number.isFinite(amount) || amount < 0) {
+      throw new BookError("Each monthly target must be zero or more.");
+    }
+    await crmExecute(
+      `INSERT INTO book_agent_monthly_targets (user_id, target_year, target_month, amount, updated_by)
+       VALUES (?, ?, ?, ?, ?)
+       ON DUPLICATE KEY UPDATE amount = VALUES(amount), updated_by = VALUES(updated_by)`,
+      [userId, year, month, amount, user.id],
+    );
+  }
+  return loadAgentMonthlyTargets(user, year, month);
 }

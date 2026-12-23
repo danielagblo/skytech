@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getAuthUser, apiSuccess, apiError } from "@/lib/crm/auth";
+import { getAuthUser, apiSuccess, apiError, profilePhotoUrl } from "@/lib/crm/auth";
 import { crmQuery, initCrmSchema, MysqlRow } from "@/lib/crm/db";
 import { DashboardOverview } from "@/types/dashboard.types";
 
@@ -21,11 +21,14 @@ export async function GET(request: NextRequest) {
 
     // Top revenue per agent
     const revRows = await crmQuery<MysqlRow>(
-      `SELECT d.assigned_to as userId, CONCAT(u.first_name, ' ', u.last_name) as name, SUM(d.total_paid) as revenue
+      `SELECT d.assigned_to as userId, CONCAT(u.first_name, ' ', u.last_name) as name, SUM(d.total_paid) as revenue,
+              u.profile_photo_url, u.updated_at,
+              (u.profile_photo IS NOT NULL AND OCTET_LENGTH(u.profile_photo) > 0) AS has_profile_photo
        FROM deals d
        JOIN users u ON u.id = d.assigned_to
        WHERE d.deleted_at IS NULL
-       GROUP BY d.assigned_to, u.first_name, u.last_name
+       GROUP BY d.assigned_to, u.first_name, u.last_name, u.profile_photo_url, u.updated_at,
+                (u.profile_photo IS NOT NULL AND OCTET_LENGTH(u.profile_photo) > 0)
        ORDER BY revenue DESC LIMIT 5`
     );
 
@@ -33,6 +36,12 @@ export async function GET(request: NextRequest) {
       userId: String(r.userId),
       name: String(r.name || "Agent"),
       revenue: Number(r.revenue || 0),
+      profilePhotoUrl: profilePhotoUrl({
+        id: r.userId,
+        profile_photo_url: r.profile_photo_url,
+        has_profile_photo: r.has_profile_photo,
+        updated_at: r.updated_at,
+      }),
     }));
 
     // Follow-up reminders
@@ -99,7 +108,7 @@ export async function GET(request: NextRequest) {
       executivePerformance: topRevenuePerAgent.map((agent, idx) => ({
         userId: agent.userId,
         name: agent.name,
-        profilePhotoUrl: null,
+        profilePhotoUrl: agent.profilePhotoUrl,
         closedDeals: 1,
         revenue: agent.revenue,
         conversionRate: 85,

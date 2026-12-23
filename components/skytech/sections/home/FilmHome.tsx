@@ -11,6 +11,7 @@ import PartnersTrust from "@/components/skytech/sections/home/PartnersTrust";
 import HowItWorks from "@/components/skytech/sections/home/HowItWorks";
 import ServiceOffers from "@/components/skytech/sections/ServiceOffers";
 import CustomerSay, { type CustomerStory } from "@/components/skytech/sections/home/CustomerSay";
+import HomeFaq from "@/components/skytech/sections/home/HomeFaq";
 import ThankYouFooter from "@/components/skytech/layout/ThankYouFooter";
 import FilmServices from "@/components/skytech/sections/pages/FilmServices";
 import type { ServiceMenu } from "@/lib/crm/service-offers";
@@ -453,6 +454,9 @@ export default function FilmHome({
               <p data-hero-item className="mt-6 max-w-xl text-base font-medium leading-relaxed text-[#000364] md:text-lg">
                 No. 1 website development and virtual reality company in Ghana.
               </p>
+              <p data-hero-item className="mt-3 max-w-xl text-base leading-relaxed text-[#000364]/80 md:text-lg">
+                Skytech Ghana builds sites that earn the next sale, with a page people can find and a way to book or pay.
+              </p>
               <div data-hero-item className="mt-8 flex flex-wrap gap-3">
                 <BookMeetingButton className="inline-flex items-center gap-2 rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
                   Book a meeting
@@ -469,7 +473,7 @@ export default function FilmHome({
       <section data-lines className="relative px-3 pb-4 md:px-5">
         <div className="relative mx-auto flex min-h-[78vh] max-w-[1180px] items-center justify-center overflow-hidden rounded-[28px] bg-[#F5F6FB] px-6">
           {statementLines.map((line, index) => (
-            <h2
+            <p
               key={line.id || `${line.mark}-${index}`}
               data-statement
               className={`absolute left-6 right-6 text-center font-display text-3xl font-medium leading-tight tracking-tight md:text-5xl ${index === 0 ? "" : "opacity-0"}`}
@@ -477,7 +481,7 @@ export default function FilmHome({
               {line.lead}{" "}
               <span className="rounded-full bg-[#1C4B9A] px-3 text-white">{line.mark}</span>{" "}
               {line.rest}
-            </h2>
+            </p>
           ))}
         </div>
       </section>
@@ -493,12 +497,12 @@ export default function FilmHome({
         >
           <div className="px-6 py-10 md:px-10 md:py-14">
             <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">Our clients</p>
-            <h2 className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[0.95] tracking-tight">
+            <p className="mt-3 max-w-xl font-display text-[clamp(2rem,4vw,3.4rem)] font-medium leading-[0.95] tracking-tight">
               <span data-pill className="inline-flex items-center rounded-full bg-[#1C4B9A] px-[0.34em] py-[0.02em] text-white">
                 Sales skyrocket
               </span>
               <span className="mt-[0.12em] block">within the first year</span>
-            </h2>
+            </p>
             <p className="mt-5 max-w-md text-sm leading-relaxed text-black/55 md:text-base">
               of using our{" "}
               <span data-pill className="inline-flex items-center gap-[0.16em] rounded-full bg-[#1C4B9A] px-[0.34em] py-[0.02em] text-white">
@@ -630,12 +634,12 @@ export default function FilmHome({
                 </p>
               </header>
 
-              <h2 className="mt-8 max-w-4xl shrink-0 font-display text-[clamp(1.75rem,4.2vw,3.35rem)] font-medium leading-[1.05] tracking-tight md:mt-10">
+              <p className="mt-8 max-w-4xl shrink-0 font-display text-[clamp(1.75rem,4.2vw,3.35rem)] font-medium leading-[1.05] tracking-tight md:mt-10">
                 <span data-pill className="inline-flex items-center rounded-full bg-[#1C4B9A] px-[0.28em] py-[0.02em] text-white">
                   Our solution
                 </span>{" "}
                 bridges the gap between evolving needs and effective execution.
-              </h2>
+              </p>
 
               <div className="mt-6 grid gap-2.5 sm:mt-auto sm:gap-3 md:grid-cols-3">
                 {solutionConcepts.map((concept) => (
@@ -681,12 +685,12 @@ export default function FilmHome({
 
               <div className="mt-8 grid flex-1 items-center gap-6 sm:mt-12 sm:gap-10 md:mt-16 md:grid-cols-[1.05fr_.95fr] md:gap-8">
                 <div className="min-w-0">
-                  <h2 className="font-display text-[clamp(1.85rem,7vw,4rem)] font-medium leading-[1.02] tracking-tight md:text-[clamp(2.2rem,5vw,4rem)] md:leading-[0.98]">
+                  <p className="font-display text-[clamp(1.85rem,7vw,4rem)] font-medium leading-[1.02] tracking-tight md:text-[clamp(2.2rem,5vw,4rem)] md:leading-[0.98]">
                     Marketing &amp; Growth{" "}
                     <span data-pill className="inline-flex items-center rounded-full bg-[#1C4B9A] px-[0.28em] py-[0.02em] text-white">
                       Objectives
                     </span>
-                  </h2>
+                  </p>
                   <p className="mt-4 max-w-md text-sm leading-relaxed text-black/65 sm:mt-5 md:text-base">
                     Performance-driven objectives aligned with scalable growth in the short run. Clear, measurable growth targets guide our execution.
                   </p>
@@ -739,6 +743,8 @@ export default function FilmHome({
       </section>
 
       <CustomerSay stories={reviews} />
+
+      <HomeFaq />
 
       <HowItWorks />
 

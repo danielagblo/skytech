@@ -1,3 +1,7 @@
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.skytechghana\.com$ [NC]
+RewriteRule ^(.*)$ https://skytechghana.com/$1 [R=301,L]
+
 PassengerAppRoot /home/u362798031/domains/skytechghana.com/hbuilds/current/nodejs
 PassengerAppType node
 PassengerNodejs /opt/alt/alt-nodejs22/root/bin/node

@@ -1,13 +1,18 @@
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { initials } from "@/lib/utils";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 function photoSrc(id: string | undefined, src: string | undefined) {
-  if (!src) return undefined;
-  if (id && (src.startsWith("/uploads/") || src.startsWith("data:"))) {
-    return `/api/v1/users/${id}/photo`;
+  if (src && /^https?:\/\//i.test(src) && !src.includes("/uploads/") && !src.includes("/api/v1/users/")) {
+    return src;
   }
-  return src;
+  if (id) {
+    const query = src && src.includes("?") ? src.slice(src.indexOf("?")) : "";
+    return `/api/v1/users/${id}/photo${query}`;
+  }
+  return src || undefined;
 }
 
 export const UserAvatar = ({
@@ -22,22 +27,23 @@ export const UserAvatar = ({
   className?: string;
 }) => {
   const [currentSrc, setCurrentSrc] = useState<string | undefined>(photoSrc(id, src));
-  useEffect(() => setCurrentSrc(photoSrc(id, src)), [id, src]);
+  const retried = useRef(false);
+
   useEffect(() => {
-    if (!currentSrc) {
-      const key = id ? `profilePhoto:${id}` : `profilePhoto:${name}`;
-      const cached = typeof window !== "undefined" ? localStorage.getItem(key) : null;
-      if (cached) setCurrentSrc(cached);
-    }
-  }, [id, name, currentSrc]);
+    retried.current = false;
+    setCurrentSrc(photoSrc(id, src));
+  }, [id, src]);
+
   return (
     <Avatar className={className}>
       <AvatarImage
         src={currentSrc}
         onError={() => {
-          const apiPhoto = id ? `/api/v1/users/${id}/photo` : undefined;
-          if (apiPhoto && currentSrc !== apiPhoto) {
-            setCurrentSrc(apiPhoto);
+          if (id && !retried.current) {
+            retried.current = true;
+            window.setTimeout(() => {
+              setCurrentSrc(`/api/v1/users/${id}/photo?retry=${Date.now()}`);
+            }, 700);
             return;
           }
           const key = id ? `profilePhoto:${id}` : `profilePhoto:${name}`;

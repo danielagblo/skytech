@@ -1,10 +1,14 @@
 import api from "@/lib/axios";
 import type { ApiResponse } from "@/types/api.types";
 import type {
+  AgentMonthlyTargets,
   BookEntry,
   BookFilters,
+  BookRevenueTargets,
   BooksSnapshot,
+  SaveAgentMonthlyTargetsRequest,
   SaveBookEntryRequest,
+  SaveBookRevenueTargetsRequest,
 } from "@/types/book.types";
 
 export const booksService = {
@@ -25,4 +29,14 @@ export const booksService = {
   remove: (id: string) => api.delete<ApiResponse<{ id: string }>>(`/books/${id}`),
   postRecurring: (id: string, entryDate: string) =>
     api.post<ApiResponse<BookEntry>>(`/books/${id}/post`, { entryDate }),
+  getTargets: (year: number) =>
+    api.get<ApiResponse<BookRevenueTargets>>("/books/targets", { params: { year } }),
+  saveTargets: (data: SaveBookRevenueTargetsRequest) =>
+    api.put<ApiResponse<BookRevenueTargets>>("/books/targets", data),
+  getAgentTargets: (year: number, month: number) =>
+    api.get<ApiResponse<AgentMonthlyTargets>>("/books/agent-targets", {
+      params: { year, month },
+    }),
+  saveAgentTargets: (data: SaveAgentMonthlyTargetsRequest) =>
+    api.put<ApiResponse<AgentMonthlyTargets>>("/books/agent-targets", data),
 };

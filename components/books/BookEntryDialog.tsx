@@ -91,6 +91,7 @@ const placeholders: Record<string, string> = {
   PETTY_OFFICE: "Water, transport, and small office costs",
   RENT: "Office rent",
   HOSTING: "Monthly hosting",
+  DOMAIN: "Domain renewal",
 };
 
 export const BookEntryDialog = ({
@@ -179,8 +180,10 @@ export const BookEntryDialog = ({
   const title = entry?.isTemplate
     ? "Edit schedule"
     : entry
-      ? "Edit entry"
-      : "Record entry";
+      ? "Edit transaction"
+      : form.entryType === "EXPENSE"
+        ? "Record expense"
+        : "Receive payment";
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -194,7 +197,7 @@ export const BookEntryDialog = ({
                 ? "Update the amount, category, or how often this repeats. Months already posted stay as they are."
                 : entry?.recurrenceParentId
                   ? "This line was posted from a recurring schedule. Editing it changes only this occurrence."
-                  : "Record income or a cost. Salaries, petty office expenses, rent, and hosting can repeat."}
+                  : "Record money received or money spent. The bank account and the profit and loss report update from this transaction."}
           </DialogDescription>
         </DialogHeader>
         <form className="space-y-4" onSubmit={submit}>

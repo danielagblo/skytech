@@ -23,6 +23,22 @@ const nextConfig = {
       bodySizeLimit: '10mb',
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/",
+        has: [{ type: "host", value: "www.skytechghana.com" }],
+        destination: "https://skytechghana.com/",
+        statusCode: 301,
+      },
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.skytechghana.com" }],
+        destination: "https://skytechghana.com/:path*",
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

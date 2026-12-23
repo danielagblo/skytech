@@ -87,7 +87,7 @@ import {
   invoiceOfferById,
   invoiceOfferFromContext,
 } from "@/lib/crm/invoice-offers";
-import { invoiceContact } from "@/lib/crm/invoice-contact";
+import { clientWhatsAppUrl, invoiceContact } from "@/lib/crm/invoice-contact";
 
 const itemSchema = z.object({
   description: z.string().trim().min(2, "Describe this line item.").max(500),
@@ -100,10 +100,7 @@ const draftSchema = z.object({
   invoiceNumber: z.string().trim().max(50),
   recipientName: z.string().max(255),
   recipientCompany: z.string().max(255),
-  recipientEmail: z.union([
-    z.literal(""),
-    z.string().email("Enter a valid email.").max(255),
-  ]),
+  recipientEmail: z.string().trim().max(255),
   recipientAddress: z.string(),
   issueDate: z.union([
     z.literal(""),
@@ -118,10 +115,7 @@ const draftSchema = z.object({
 type DraftValues = z.infer<typeof draftSchema>;
 
 const sendSchema = z.object({
-  email: z.union([
-    z.literal(""),
-    z.string().email("Enter a valid email.").max(255),
-  ]),
+  email: z.string().trim().max(255),
   subject: z.string().max(255),
   message: z.string().max(5000),
 });
@@ -445,7 +439,12 @@ export const InvoiceWorkspace = ({
       shouldValidate: true,
       shouldDirty: true,
     });
-    form.setValue("recipientEmail", relatedLead.email || "", {
+    form.setValue("recipientEmail", invoiceContact(
+      relatedLead.email,
+      relatedLead.phone1,
+      relatedLead.whatsapp,
+      relatedLead.phone2,
+    ), {
       shouldValidate: true,
       shouldDirty: true,
     });
@@ -568,7 +567,6 @@ export const InvoiceWorkspace = ({
     deleteInvoice.isPending || voidInvoice.isPending;
   const canSend = Boolean(
     invoice &&
-    selectedLead.data?.emailOptIn &&
     ["DRAFT", "ISSUED", "SENT", "SEND_FAILED"].includes(invoice.status),
   );
   const canPay = Boolean(
@@ -734,10 +732,10 @@ export const InvoiceWorkspace = ({
                         <Input {...form.register("recipientCompany")} />
                       </div>
                       <div>
-                        <Label>Email</Label>
+                        <Label>Contact</Label>
                         <Input
-                          type="email"
                           {...form.register("recipientEmail")}
+                          placeholder="Email, or phone if no email"
                         />
                         {form.formState.errors.recipientEmail && (
                           <p className="text-xs text-danger">
@@ -1029,11 +1027,10 @@ export const InvoiceWorkspace = ({
             )}
 
             {invoice &&
-              !selectedLead.data?.emailOptIn &&
+              !previewEmail &&
               invoice.status !== "VOID" && (
                 <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950/30 dark:text-amber-100">
-                  This client has not consented to email communication. Provide
-                  a printed copy, then confirm reception above.
+                  This client has no email or phone yet. Add a contact before sending the invoice.
                 </div>
               )}
 
@@ -1374,28 +1371,56 @@ export const InvoiceWorkspace = ({
           <DialogHeader>
             <DialogTitle>Send invoice</DialogTitle>
             <DialogDescription>
-              The server will attach the generated PDF. Delivery status is
-              checked automatically.
+              Leave email blank to send through the client phone or WhatsApp.
+              The PDF downloads so it can be attached.
             </DialogDescription>
           </DialogHeader>
           <form
             className="space-y-4"
             onSubmit={sendForm.handleSubmit(async (values) => {
               if (!invoice) return;
+              const typed = values.email.trim();
+              const looksLikeEmail = typed.includes("@");
+              const phone =
+                invoiceContact(
+                  "",
+                  previewLead?.phone1,
+                  previewLead?.whatsapp,
+                  previewLead?.phone2,
+                ) || (!looksLikeEmail ? typed : "");
+              const message =
+                values.message.trim() ||
+                `Your Skytech Ghana invoice ${invoice.invoiceNumber || ""} is ready.`;
+              await download();
+              if (looksLikeEmail) {
+                window.open(
+                  `mailto:${typed}?subject=${encodeURIComponent(values.subject || `Invoice ${invoice.invoiceNumber || ""} from Skytech Ghana`)}&body=${encodeURIComponent(message)}`,
+                );
+              } else {
+                const chat = clientWhatsAppUrl(phone, message);
+                if (!chat) {
+                  toast.error("Add a phone number or email before sending this invoice.");
+                  return;
+                }
+                window.open(chat, "_blank", "noopener,noreferrer");
+              }
               await sendInvoice.mutateAsync({
                 id: invoice.id,
                 data: {
-                  email: values.email || undefined,
+                  email: looksLikeEmail ? typed : undefined,
                   subject: values.subject || undefined,
-                  message: values.message || undefined,
+                  message: message || undefined,
                 },
               });
               setSendOpen(false);
             })}
           >
             <div>
-              <Label>Email override</Label>
-              <Input type="email" {...sendForm.register("email")} />
+              <Label>Email</Label>
+              <Input
+                {...sendForm.register("email")}
+                placeholder="Optional. Phone is used when this is blank."
+              />
               {sendForm.formState.errors.email && (
                 <p className="text-xs text-danger">
                   {sendForm.formState.errors.email.message}
@@ -1422,7 +1447,7 @@ export const InvoiceWorkspace = ({
                 Cancel
               </Button>
               <Button type="submit" disabled={sendInvoice.isPending}>
-                {sendInvoice.isPending ? "Queuing…" : "Queue email"}
+                {sendInvoice.isPending ? "Sending…" : "Send invoice"}
               </Button>
             </DialogFooter>
           </form>

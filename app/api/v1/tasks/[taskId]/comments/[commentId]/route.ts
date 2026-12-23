@@ -1,5 +1,5 @@
 import { NextRequest } from "next/server";
-import { getAuthUser, apiSuccess, apiError } from "@/lib/crm/auth";
+import { getAuthUser, apiSuccess, apiError, commentPhotoUrl } from "@/lib/crm/auth";
 import { crmExecute, crmQuery, initCrmSchema, MysqlRow } from "@/lib/crm/db";
 import { Comment } from "@/types/deal.types";
 
@@ -22,7 +22,8 @@ export async function PUT(
     );
 
     const rows = await crmQuery<MysqlRow>(
-      `SELECT c.*, u.first_name, u.last_name, u.profile_photo_url
+      `SELECT c.*, u.first_name, u.last_name, u.profile_photo_url, u.updated_at AS author_updated_at,
+              (u.profile_photo IS NOT NULL AND OCTET_LENGTH(u.profile_photo) > 0) AS has_profile_photo
        FROM task_comments c
        LEFT JOIN users u ON u.id = c.author_id
        WHERE c.id = ? AND c.task_id = ?
@@ -37,7 +38,7 @@ export async function PUT(
       parentCommentId: rows[0].parent_comment_id ? String(rows[0].parent_comment_id) : null,
       authorId: String(rows[0].author_id),
       authorName: `${rows[0].first_name || ""} ${rows[0].last_name || ""}`.trim() || "User",
-      authorProfilePhotoUrl: rows[0].profile_photo_url || null,
+      authorProfilePhotoUrl: commentPhotoUrl(rows[0]),
       body: rows[0].body || "",
       createdAt: rows[0].created_at ? new Date(rows[0].created_at).toISOString() : new Date().toISOString(),
     };

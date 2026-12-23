@@ -505,6 +505,38 @@ export async function initCrmSchema() {
   `);
 
   await pool.query(`
+    CREATE TABLE IF NOT EXISTS book_ledger_state (
+      id VARCHAR(36) PRIMARY KEY,
+      cleared_at DATETIME,
+      auto_import TINYINT(1) NOT NULL DEFAULT 0,
+      created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+    );
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS book_revenue_targets (
+      target_year SMALLINT NOT NULL,
+      quarter TINYINT NOT NULL,
+      amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+      updated_by VARCHAR(36),
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (target_year, quarter)
+    );
+  `);
+
+  await pool.query(`
+    CREATE TABLE IF NOT EXISTS book_agent_monthly_targets (
+      user_id VARCHAR(36) NOT NULL,
+      target_year SMALLINT NOT NULL,
+      target_month TINYINT NOT NULL,
+      amount DECIMAL(15,2) NOT NULL DEFAULT 0,
+      updated_by VARCHAR(36),
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      PRIMARY KEY (user_id, target_year, target_month)
+    );
+  `);
+
+  await pool.query(`
     CREATE TABLE IF NOT EXISTS client_feedback (
       id VARCHAR(36) PRIMARY KEY,
       site_name VARCHAR(255) NOT NULL,

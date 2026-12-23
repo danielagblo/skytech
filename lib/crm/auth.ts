@@ -39,14 +39,37 @@ export function verifyToken(token: string): any {
   }
 }
 
+function photoBytesPresent(value: unknown): boolean {
+  if (!value) return false;
+  if (Buffer.isBuffer(value) || value instanceof Uint8Array) return value.length > 0;
+  if (typeof value === "string") return value.trim().length > 0;
+  if (typeof value === "object" && Array.isArray((value as { data?: unknown }).data)) {
+    return ((value as { data: unknown[] }).data.length > 0);
+  }
+  return true;
+}
+
 export function profilePhotoUrl(row: MysqlRow): string | null {
   const raw = typeof row.profile_photo_url === "string" ? row.profile_photo_url.trim() : "";
-  const blob = row.profile_photo;
-  const hasBlob = Buffer.isBuffer(blob) ? blob.length > 0 : Boolean(blob);
+  const hasBlob = Number(row.has_profile_photo) === 1 || photoBytesPresent(row.profile_photo);
   if (!raw && !hasBlob) return null;
-  if (/^https?:\/\//i.test(raw)) return raw;
+  if (/^https?:\/\//i.test(raw) && !raw.includes("/uploads/") && !raw.includes("/api/v1/users/")) {
+    return raw;
+  }
   const version = row.updated_at ? new Date(row.updated_at).getTime() : 0;
   return `/api/v1/users/${row.id}/photo?v=${version || 0}`;
+}
+
+export function commentPhotoUrl(row: MysqlRow): string | null {
+  const authorId = row.author_id;
+  if (!authorId) return null;
+  return profilePhotoUrl({
+    id: authorId,
+    profile_photo_url: row.profile_photo_url,
+    profile_photo: row.profile_photo,
+    has_profile_photo: row.has_profile_photo,
+    updated_at: row.author_updated_at || row.updated_at,
+  });
 }
 
 export function formatUser(row: MysqlRow): User {
@@ -72,14 +95,8 @@ export function formatUser(row: MysqlRow): User {
   };
 }
 
-export async function getAuthUser(request: NextRequest): Promise<User | null> {
-  await initCrmSchema();
-  let token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
-  if (!token) {
-    token = request.cookies.get("skytech_access")?.value;
-  }
+async function userFromToken(token: string | undefined): Promise<User | null> {
   if (!token) return null;
-
   const decoded = verifyToken(token);
   if (!decoded || !decoded.sub) return null;
 
@@ -87,6 +104,22 @@ export async function getAuthUser(request: NextRequest): Promise<User | null> {
   if (!users.length) return null;
 
   return formatUser(users[0]);
+}
+
+export async function getAuthUser(request: NextRequest): Promise<User | null> {
+  await initCrmSchema();
+  let token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "");
+  if (!token) {
+    token = request.cookies.get("skytech_access")?.value;
+  }
+  return userFromToken(token);
+}
+
+export async function getCrmViewer(request: NextRequest): Promise<User | null> {
+  const user = await getAuthUser(request);
+  if (user) return user;
+  await initCrmSchema();
+  return userFromToken(request.cookies.get("skytech_refresh")?.value);
 }
 
 export function canAccessBooks(user: { role: string; booksAccess?: boolean }) {

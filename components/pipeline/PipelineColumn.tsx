@@ -5,7 +5,6 @@ import type { Lead } from "@/types/lead.types";
 import type { User } from "@/types/user.types";
 import type { DealStage } from "@/types/api.types";
 import { DealCard } from "./DealCard";
-import { formatCurrency } from "@/lib/utils";
 const labels: Record<DealStage, string> = {
   PROSPECTING: "Prospecting",
   NEGOTIATION: "Negotiation",
@@ -50,13 +49,6 @@ export const PipelineColumn = ({
             {deals.length}
           </span>
         </div>
-        {stage !== "PROSPECTING" && stage !== "NEGOTIATION" && (
-          <strong className="text-xs">
-            {formatCurrency(
-              deals.reduce((total, deal) => total + deal.contractValue, 0),
-            )}
-          </strong>
-        )}
       </div>
     </div>
     <Droppable droppableId={stage}>

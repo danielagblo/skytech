@@ -71,8 +71,21 @@ function ReviewFace({ story }: { story: CustomerStory }) {
   );
 }
 
+const uniqueStories = (stories: CustomerStory[]) => {
+  const seen = new Set<string>();
+  const unique: CustomerStory[] = [];
+  for (let index = 0; index < stories.length; index += 1) {
+    const story = stories[index];
+    const key = `${story.name} ${story.quote}`.replace(/\s+/g, " ").trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    unique.push(story);
+  }
+  return unique;
+};
+
 export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[] }) {
-  const list = stories.length > 0 ? stories : fallback;
+  const list = uniqueStories(stories.length > 0 ? stories : fallback);
   const root = useRef<HTMLElement>(null);
   const timer = useRef<gsap.core.Tween | null>(null);
   const [index, setIndex] = useState(0);
@@ -97,6 +110,19 @@ export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[
   const previous = at(-1);
   const current = at(0);
   const upcoming = at(1);
+  const cards =
+    count >= 3
+      ? [
+          { story: previous, side: true },
+          { story: current, side: false },
+          { story: upcoming, side: true },
+        ]
+      : count === 2
+        ? [
+            { story: current, side: false },
+            { story: at(1), side: true },
+          ]
+        : [{ story: current, side: false }];
 
   const step = (direction: number) => {
     setIndex((value) => (value + direction + count) % count);
@@ -122,30 +148,24 @@ export default function CustomerSay({ stories = [] }: { stories?: CustomerStory[
           What customers say.
         </h2>
 
-        <div className="mx-auto mt-12 hidden max-w-[980px] items-stretch gap-5 md:grid md:grid-cols-3">
-          <button
-            type="button"
-            className="text-left"
-            onClick={() => step(-1)}
-            aria-label={`Show ${previous.name}`}
-          >
-            <ReviewFace story={previous} />
-          </button>
-          <div>
-            <ReviewFace story={current} />
-          </div>
-          <button
-            type="button"
-            className="text-left"
-            onClick={() => step(1)}
-            aria-label={`Show ${upcoming.name}`}
-          >
-            <ReviewFace story={upcoming} />
-          </button>
-        </div>
-
-        <div className="mt-8 md:hidden">
-          <ReviewFace story={current} />
+        <div className={`mx-auto mt-12 grid max-w-[980px] items-stretch gap-5 ${cards.length > 1 ? "md:grid-cols-3" : "max-w-md"}`}>
+          {cards.map((card) =>
+            card.side ? (
+              <button
+                key={`${card.story.name}-${card.story.quote}`}
+                type="button"
+                className="hidden text-left md:block"
+                onClick={() => step(card.story === previous ? -1 : 1)}
+                aria-label={`Show ${card.story.name}`}
+              >
+                <ReviewFace story={card.story} />
+              </button>
+            ) : (
+              <div key={`${card.story.name}-${card.story.quote}`}>
+                <ReviewFace story={card.story} />
+              </div>
+            ),
+          )}
         </div>
 
         <div className="mt-8 flex justify-center gap-1.5">

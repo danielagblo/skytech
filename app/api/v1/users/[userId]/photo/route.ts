@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import fs from "fs/promises";
 import path from "path";
-import { getAuthUser, apiSuccess, apiError, formatUser } from "@/lib/crm/auth";
+import { getAuthUser, getCrmViewer, apiSuccess, apiError, formatUser } from "@/lib/crm/auth";
 import { crmExecute, crmQuery, initCrmSchema, MysqlRow } from "@/lib/crm/db";
 
 const MAX_BYTES = 3_000_000;
@@ -9,8 +9,39 @@ const MAX_BYTES = 3_000_000;
 function asBuffer(value: unknown): Buffer | null {
   if (!value) return null;
   if (Buffer.isBuffer(value)) return value.length ? value : null;
-  if (value instanceof Uint8Array) return Buffer.from(value);
+  if (value instanceof Uint8Array) return value.length ? Buffer.from(value) : null;
+  if (value instanceof ArrayBuffer) return value.byteLength ? Buffer.from(value) : null;
+  if (typeof value === "string") {
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+    if (trimmed.startsWith("data:")) return decodeDataUrl(trimmed)?.bytes ?? null;
+    const bytes = Buffer.from(trimmed, "latin1");
+    return bytes.length ? bytes : null;
+  }
+  if (typeof value === "object" && Array.isArray((value as { data?: unknown }).data)) {
+    const bytes = Buffer.from((value as { data: number[] }).data);
+    return bytes.length ? bytes : null;
+  }
   return null;
+}
+
+function looksLikeImage(bytes: Buffer) {
+  if (bytes.length < 4) return false;
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) return true;
+  if (bytes[0] === 0x89 && bytes[1] === 0x50) return true;
+  if (bytes[0] === 0x47 && bytes[1] === 0x49) return true;
+  if (bytes[0] === 0x52 && bytes[1] === 0x49) return true;
+  return false;
+}
+
+function uploadPathFromUrl(url: string) {
+  if (url.startsWith("/uploads/")) return url;
+  try {
+    const parsed = new URL(url);
+    return parsed.pathname.startsWith("/uploads/") ? parsed.pathname : null;
+  } catch {
+    return null;
+  }
 }
 
 function decodeDataUrl(value: string): { mime: string; bytes: Buffer } | null {
@@ -69,7 +100,7 @@ export async function GET(
   { params }: { params: Promise<{ userId: string }> },
 ) {
   try {
-    const user = await getAuthUser(request);
+    const user = await getCrmViewer(request);
     if (!user) return apiError("Unauthorized", 401);
 
     const { userId } = await params;
@@ -83,14 +114,17 @@ export async function GET(
     const row = rows[0];
     const stored = asBuffer(row.profile_photo);
     const url = typeof row.profile_photo_url === "string" ? row.profile_photo_url.trim() : "";
+    const uploadPath = uploadPathFromUrl(url);
     const resolved =
-      stored && stored.length
+      stored && looksLikeImage(stored)
         ? { mime: String(row.profile_photo_mime || "image/jpeg"), bytes: stored }
         : url.startsWith("data:")
           ? decodeDataUrl(url)
-          : url.startsWith("/uploads/")
-            ? await readStoredFile(url)
-            : null;
+          : uploadPath
+            ? await readStoredFile(uploadPath)
+            : stored && stored.length
+              ? { mime: String(row.profile_photo_mime || "image/jpeg"), bytes: stored }
+              : null;
 
     if (!resolved?.bytes.length) return new NextResponse(null, { status: 404 });
     if (!stored?.length) void rememberPhoto(userId, resolved.mime, resolved.bytes);

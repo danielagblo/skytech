@@ -61,7 +61,10 @@ const schema = z
     phone1: z.string().trim().min(7, "Enter a contact phone number."),
     phone2: z.string().optional(),
     whatsapp: z.string().optional(),
-    emailAddress: z.string().trim().email("Enter a valid email."),
+    emailAddress: z.union([
+      z.literal(""),
+      z.string().trim().email("Enter a valid email."),
+    ]),
     address: z.string(),
     launchTimeline: z.enum([
       "IN_1_WEEK",

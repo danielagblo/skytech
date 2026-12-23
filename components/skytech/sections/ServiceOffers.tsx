@@ -76,7 +76,7 @@ export default function ServiceOffers({
               <p className={`text-xs uppercase tracking-[0.16em] ${featured ? "text-white/55" : "text-black/45"}`}>
                 {offer.eyebrow}
               </p>
-              <h2 className="mt-3 font-display text-3xl font-medium tracking-tight">{offer.name}</h2>
+              <h3 className="mt-3 font-display text-3xl font-medium tracking-tight">{offer.name}</h3>
               {offer.total != null ? (
                 <p className="mt-3 font-display text-4xl">
                   {money(offer.total)}

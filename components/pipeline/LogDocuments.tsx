@@ -14,7 +14,7 @@ import { useInvoices } from "@/hooks/useInvoices";
 import { useLead } from "@/hooks/useLeads";
 import { formatDate } from "@/lib/utils";
 import { invoiceOfferById, invoiceOfferFromContext } from "@/lib/crm/invoice-offers";
-import { invoiceContact } from "@/lib/crm/invoice-contact";
+import { clientWhatsAppUrl, invoiceContact } from "@/lib/crm/invoice-contact";
 import { leadsService } from "@/services/leads.service";
 import api from "@/lib/axios";
 import InvoicePreview, { type InvoiceData } from "@/components/invoices/InvoicePreview";
@@ -232,7 +232,11 @@ function receiptFromLog(
     email: ISSUER.email,
     address: ISSUER.address,
     recipientName: clientName(deal, lead),
-    recipientAddress: [lead?.companyName, lead?.address, lead?.email].filter(Boolean).join("\n"),
+    recipientAddress: [
+      lead?.companyName,
+      lead?.address,
+      invoiceContact(lead?.email, lead?.phone1, lead?.whatsapp, lead?.phone2),
+    ].filter(Boolean).join("\n"),
     receiptNo: invoiceNo,
     paymentRef: log.receiptNumber || "—",
     transactionDate: prettyDay(log.createdAt),
@@ -340,9 +344,34 @@ export function LogDocuments({ dealId, log }: { dealId: string; log: DealLog }) 
       const filename = `${next.invoiceNo || "invoice"}.pdf`;
       if (isMobile()) await openInvoicePdf(next);
       else await downloadInvoicePDF(next, filename);
+      return next;
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "The invoice could not be downloaded.");
+      return null;
     }
+  };
+
+  const sendInvoice = async () => {
+    const next = await saveInvoice();
+    if (!next) return;
+    const lead = currentLead();
+    const email = lead?.email?.trim() || "";
+    const phone = lead?.whatsapp?.trim() || lead?.phone1?.trim() || lead?.phone2?.trim() || "";
+    const message = `Hello ${next.clientName || ""}, your Skytech Ghana invoice ${next.invoiceNo || ""} is ready. The PDF has been downloaded so it can be attached.`.trim();
+    if (email) {
+      window.open(
+        `mailto:${email}?subject=${encodeURIComponent(`Invoice ${next.invoiceNo || ""} from Skytech Ghana`)}&body=${encodeURIComponent(message)}`,
+      );
+      toast.success("Invoice downloaded. Attach the PDF to the email.");
+      return;
+    }
+    const chat = clientWhatsAppUrl(phone, message);
+    if (chat) {
+      window.open(chat, "_blank", "noopener,noreferrer");
+      toast.success("Invoice downloaded. Attach the PDF in WhatsApp.");
+      return;
+    }
+    toast.success("Invoice downloaded. Add a phone number on the client to send it.");
   };
 
   const openReceipt = async () => {
@@ -380,9 +409,14 @@ export function LogDocuments({ dealId, log }: { dealId: string; log: DealLog }) 
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           {settlement ? (
-            <DropdownMenuItem onSelect={() => void openInvoice()}>
-              Preview invoice
-            </DropdownMenuItem>
+            <>
+              <DropdownMenuItem onSelect={() => void openInvoice()}>
+                Preview invoice
+              </DropdownMenuItem>
+              <DropdownMenuItem onSelect={() => void sendInvoice()}>
+                Send invoice
+              </DropdownMenuItem>
+            </>
           ) : (
             <>
               <DropdownMenuItem onSelect={() => void openReceipt()}>
@@ -411,8 +445,11 @@ export function LogDocuments({ dealId, log }: { dealId: string; log: DealLog }) 
             <Button type="button" variant="outline" onClick={() => setInvoiceOpen(false)}>
               Close
             </Button>
-            <Button type="button" onClick={() => void saveInvoice()}>
+            <Button type="button" variant="outline" onClick={() => void saveInvoice()}>
               Download PDF
+            </Button>
+            <Button type="button" onClick={() => void sendInvoice()}>
+              Send invoice
             </Button>
           </DialogFooter>
         </DialogContent>

@@ -1,4 +1,5 @@
 import { createdOn, formatCalendarDay, validFor14Days } from "@/lib/crm/invoice-dates";
+import { invoiceContact } from "@/lib/crm/invoice-contact";
 import { invoiceOfferById, invoiceOfferFromContext, type InvoiceOffer } from "@/lib/crm/invoice-offers";
 import { invoiceWasDeleted } from "@/lib/crm/document-deletions";
 import { crmExecute, crmQuery, newId, type MysqlRow } from "@/lib/crm/db";
@@ -164,7 +165,7 @@ export async function ensureSettlementInvoice(input: {
         invoiceNumber,
         recipientName,
         lead?.company_name || null,
-        lead?.email || null,
+        invoiceContact(lead?.email, lead?.phone_1, lead?.whatsapp, lead?.phone_2) || null,
         lead?.address || null,
         issueDate,
         dueDate,

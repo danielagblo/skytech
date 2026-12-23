@@ -145,9 +145,9 @@ export default function FilmServices({ services = [] }: { services?: FilmService
                   </Link>
                 </div>
                 <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-2 text-center">
-                  <h2 className="max-w-3xl font-display text-[clamp(1.7rem,3.6vw,3.15rem)] font-semibold leading-[1.05] tracking-tight">
+                  <p className="max-w-3xl font-display text-[clamp(1.7rem,3.6vw,3.15rem)] font-semibold leading-[1.05] tracking-tight">
                     {service.idea}
-                  </h2>
+                  </p>
                   <p className="mt-5 max-w-xl text-base leading-snug text-white/90 md:text-lg">{service.offer}</p>
                 </div>
               </article>

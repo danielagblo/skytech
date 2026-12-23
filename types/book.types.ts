@@ -9,8 +9,6 @@ export const BOOK_CATEGORIES: Record<
   REVENUE: [
     { value: "CLIENT_PAYMENT", label: "Client payment" },
     { value: "RETENTION", label: "Retention" },
-    { value: "HOSTING", label: "Hosting" },
-    { value: "DOMAIN", label: "Domain" },
     { value: "MAINTENANCE", label: "Maintenance" },
     { value: "OTHER_INCOME", label: "Other income" },
   ],
@@ -18,6 +16,8 @@ export const BOOK_CATEGORIES: Record<
     { value: "SALARY", label: "Salaries" },
     { value: "PETTY_OFFICE", label: "Petty office expense" },
     { value: "RENT", label: "Rent" },
+    { value: "HOSTING", label: "Hosting" },
+    { value: "DOMAIN", label: "Domain" },
     { value: "UTILITIES", label: "Utilities" },
     { value: "INTERNET", label: "Internet & airtime" },
     { value: "MARKETING", label: "Marketing" },
@@ -112,13 +112,63 @@ export interface BookCategoryTotal {
   total: number;
 }
 
+export interface BookAccountBalance {
+  id: string;
+  name: string;
+  kind: "BANK" | "INCOME" | "EXPENSE";
+  balance: number;
+}
+
 export interface BooksSnapshot {
   entries: BookEntry[];
   templates: BookEntry[];
   summary: BookSummary;
   categoryTotals: BookCategoryTotal[];
+  accounts: BookAccountBalance[];
   range: { from: string; to: string };
   imported: number;
+}
+
+export interface BookQuarterTarget {
+  quarter: 1 | 2 | 3 | 4;
+  label: string;
+  target: number;
+  collected: number;
+}
+
+export interface BookRevenueTargets {
+  year: number;
+  currency: string;
+  quarters: BookQuarterTarget[];
+  annualTarget: number;
+  annualCollected: number;
+}
+
+export interface SaveBookRevenueTargetsRequest {
+  year: number;
+  quarters: [number, number, number, number];
+}
+
+export interface AgentMonthlyTarget {
+  userId: string;
+  name: string;
+  role: string;
+  profilePhotoUrl: string | null;
+  target: number;
+  collected: number;
+}
+
+export interface AgentMonthlyTargets {
+  year: number;
+  month: number;
+  currency: string;
+  agents: AgentMonthlyTarget[];
+}
+
+export interface SaveAgentMonthlyTargetsRequest {
+  year: number;
+  month: number;
+  targets: Array<{ userId: string; amount: number }>;
 }
 
 export interface BookFilters {

@@ -29,7 +29,7 @@ export default function ThankYouFooter({
   const rootRef = useRef<HTMLElement>(null);
   const [guidesOpen, setGuidesOpen] = useState(false);
   const guidePreviewCount = 12;
-  const websiteHost = "www.skytechghana.com";
+  const websiteHost = "skytechghana.com";
   const websiteHref = "https://skytechghana.com";
   const phoneHref = `tel:${contactPhone.replace(/[^\d+]/g, "")}`;
 
@@ -132,11 +132,11 @@ export default function ThankYouFooter({
 
         <div className="mt-8 grid gap-8 sm:mt-10 sm:gap-10 md:mt-14 md:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] md:items-end md:gap-10 lg:mt-16">
           <div data-ft-thanks className="relative min-w-0 max-w-3xl">
-            <h2 className="font-display text-[clamp(2.1rem,12vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-[#000364] sm:text-[clamp(2.35rem,13vw,7.5rem)] sm:leading-[0.88]">
+            <p className="font-display text-[clamp(2.1rem,12vw,7.5rem)] font-semibold leading-[0.92] tracking-[-0.04em] text-[#000364] sm:text-[clamp(2.35rem,13vw,7.5rem)] sm:leading-[0.88]">
               Thank
               <br />
               You
-            </h2>
+            </p>
             <p
               data-ft-aside
               className="mt-3 max-w-[12rem] text-[13px] leading-snug text-[#1C4B9A] sm:text-sm md:absolute md:bottom-[0.55em] md:left-[min(52%,18rem)] md:mt-0 md:max-w-[11rem] md:text-[15px]"

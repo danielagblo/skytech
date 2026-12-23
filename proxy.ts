@@ -29,9 +29,28 @@ function hasValidCrmToken(token?: string) {
   }
 }
 
+function requestHost(request: NextRequest) {
+  const forwarded = request.headers.get("x-forwarded-host");
+  const host = (forwarded || request.headers.get("host") || "")
+    .split(",")[0]
+    .trim()
+    .toLowerCase();
+  return host.replace(/:\d+$/, "");
+}
+
 export function proxy(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
-  const host = (request.headers.get("host") || "").toLowerCase();
+  const host = requestHost(request);
+
+  // Keep one public host so www and non-www are not indexed as two sites.
+  if (host === "www.skytechghana.com") {
+    const destination = new URL(
+      `${request.nextUrl.pathname}${request.nextUrl.search}`,
+      "https://skytechghana.com",
+    );
+    return NextResponse.redirect(destination, 301);
+  }
+
   const isCrmSubdomain = host.startsWith("crm.") || request.nextUrl.searchParams.get("__crm") === "1";
   const isCrmPath = pathname.startsWith("/crm");
   const isCrmDirectRoute =

@@ -6,9 +6,13 @@ import { getApiErrorMessage } from "@/lib/api-error";
 import { demoResponse, isDemoSession } from "@/lib/demo-data";
 import { booksService } from "@/services/books.service";
 import type {
+  AgentMonthlyTargets,
   BookFilters,
+  BookRevenueTargets,
   BooksSnapshot,
+  SaveAgentMonthlyTargetsRequest,
   SaveBookEntryRequest,
+  SaveBookRevenueTargetsRequest,
 } from "@/types/book.types";
 
 const invalidate = (client: ReturnType<typeof useQueryClient>) =>
@@ -32,9 +36,86 @@ const demoSnapshot = (filters: BookFilters): BooksSnapshot => ({
     currency: "GHS",
   },
   categoryTotals: [],
+  accounts: [],
   range: { from: filters.from || "", to: filters.to || "" },
   imported: 0,
 });
+
+const demoTargets = (year: number): BookRevenueTargets => ({
+  year,
+  currency: "GHS",
+  quarters: [
+    { quarter: 1, label: "Jan–Mar", target: 0, collected: 0 },
+    { quarter: 2, label: "Apr–Jun", target: 0, collected: 0 },
+    { quarter: 3, label: "Jul–Sep", target: 0, collected: 0 },
+    { quarter: 4, label: "Oct–Dec", target: 0, collected: 0 },
+  ],
+  annualTarget: 0,
+  annualCollected: 0,
+});
+
+export const useBookTargets = (year: number, enabled = true) =>
+  useQuery({
+    queryKey: ["books", "targets", year],
+    enabled,
+    queryFn: () =>
+      isDemoSession()
+        ? demoResponse(demoTargets(year))
+        : booksService.getTargets(year),
+    select: (response) => response.data.data,
+  });
+
+export const useSaveBookTargets = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (data: SaveBookRevenueTargetsRequest) => {
+      if (isDemoSession()) {
+        return Promise.reject(new Error("Targets are not saved in the demo session."));
+      }
+      return booksService.saveTargets(data);
+    },
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ["books", "targets"] });
+      toast.success("Revenue targets saved.");
+    },
+    onError: (error) => fail(error, "The revenue targets could not be saved."),
+  });
+};
+
+const demoAgentTargets = (year: number, month: number): AgentMonthlyTargets => ({
+  year,
+  month,
+  currency: "GHS",
+  agents: [],
+});
+
+export const useAgentMonthlyTargets = (year: number, month: number, enabled = true) =>
+  useQuery({
+    queryKey: ["books", "agent-targets", year, month],
+    enabled,
+    queryFn: () =>
+      isDemoSession()
+        ? demoResponse(demoAgentTargets(year, month))
+        : booksService.getAgentTargets(year, month),
+    select: (response) => response.data.data,
+  });
+
+export const useSaveAgentMonthlyTargets = () => {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (data: SaveAgentMonthlyTargetsRequest) => {
+      if (isDemoSession()) {
+        return Promise.reject(new Error("Targets are not saved in the demo session."));
+      }
+      return booksService.saveAgentTargets(data);
+    },
+    onSuccess: () => {
+      void client.invalidateQueries({ queryKey: ["books", "agent-targets"] });
+      toast.success("Agent targets saved.");
+    },
+    onError: (error) => fail(error, "The agent targets could not be saved."),
+  });
+};
 
 export const useBooks = (filters: BookFilters, enabled = true) =>
   useQuery({
