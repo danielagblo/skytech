@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useQueries } from "@tanstack/react-query";
 import { DragDropContext, type DropResult } from "@hello-pangea/dnd";
@@ -25,7 +25,7 @@ const stages: DealStage[] = [
   "PAYMENT",
   "CLIENT_RETENTION",
 ];
-export const PipelineBoard = () => {
+export const PipelineBoard = ({ actions }: { actions?: ReactNode }) => {
   const pipeline = usePipeline();
   const leads = useLeads({ page: 0, size: 100 });
   const users = useUsers({ page: 0, size: 100 });
@@ -172,53 +172,72 @@ export const PipelineBoard = () => {
       return;
     commitStage(result.draggableId, stage);
   };
+  const boardReady = !(pipeline.isLoading || leads.isLoading || users.isLoading);
+  const dealCount = !boardReady
+    ? ""
+    : search.trim()
+      ? `${visibleItems.length} of ${items.length} deals`
+      : `${items.length} deals`;
+  const toolbar = (
+    <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+      <div className="flex items-center justify-between gap-3 sm:justify-start">
+        <h1 className="text-lg font-semibold tracking-tight">Pipeline</h1>
+        <p className="text-xs text-muted-foreground sm:hidden">{dealCount}</p>
+        <div className="sm:hidden">{actions}</div>
+      </div>
+      <div className="relative min-w-0 flex-1">
+        <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+        <Input
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search deals, clients, company, or phone"
+          aria-label="Search pipeline"
+          className="h-9 rounded-lg border-border/80 bg-card pl-9 pr-9 shadow-sm"
+        />
+        {search ? (
+          <button
+            type="button"
+            onClick={() => setSearch("")}
+            className="absolute right-2 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
+            aria-label="Clear pipeline search"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        ) : null}
+      </div>
+      <p className="hidden shrink-0 text-xs text-muted-foreground sm:block">
+        {dealCount}
+      </p>
+      <div className="hidden sm:block">{actions}</div>
+    </div>
+  );
   if (pipeline.isLoading || leads.isLoading || users.isLoading)
     return (
-      <div className="flex gap-4 overflow-hidden">
-        {stages.map((stage) => (
-          <Skeleton key={stage} className="h-[600px] min-w-[285px] flex-1" />
-        ))}
+      <div className="flex min-h-0 flex-1 flex-col gap-2">
+        {toolbar}
+        <div className="flex gap-4 overflow-hidden">
+          {stages.map((stage) => (
+            <Skeleton key={stage} className="h-[600px] min-w-[285px] flex-1" />
+          ))}
+        </div>
       </div>
     );
   if (pipeline.isError)
     return (
-      <EmptyState
-        icon={AlertCircle}
-        title="Pipeline could not be loaded"
-        message="Check your connection and refresh this page to try again."
-      />
+      <div className="flex min-h-0 flex-1 flex-col gap-2">
+        {toolbar}
+        <EmptyState
+          icon={AlertCircle}
+          title="Pipeline could not be loaded"
+          message="Check your connection and refresh this page to try again."
+        />
+      </div>
     );
   return (
-    <div className="flex min-h-0 flex-1 flex-col gap-3">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative w-full sm:max-w-xl">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            placeholder="Search deals, clients, company, or phone"
-            aria-label="Search pipeline"
-            className="h-11 rounded-xl border-border/80 bg-card pl-10 pr-10 shadow-sm"
-          />
-          {search ? (
-            <button
-              type="button"
-              onClick={() => setSearch("")}
-              className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted hover:text-foreground"
-              aria-label="Clear pipeline search"
-            >
-              <X className="h-4 w-4" />
-            </button>
-          ) : null}
-        </div>
-        <p className="text-sm text-muted-foreground">
-          {search.trim()
-            ? `${visibleItems.length} of ${items.length} deals`
-            : `${items.length} deals`}
-        </p>
-      </div>
+    <div className="flex min-h-0 flex-1 flex-col gap-2">
+      {toolbar}
       <DragDropContext onDragEnd={drop}>
-        <div className="dot-grid scrollbar-thin flex min-h-[620px] flex-1 snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden rounded-lg border p-3 sm:p-4 lg:h-full lg:min-h-0 2xl:gap-5 2xl:p-5">
+        <div className="dot-grid scrollbar-thin flex min-h-[620px] flex-1 snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden rounded-lg border p-2 sm:p-3 lg:h-full lg:min-h-0 2xl:gap-5 2xl:p-4">
           {stages.map((stage) => {
             const columnDeals = visibleItems.filter((deal) => deal.stage === stage);
             const sortedDeals =
