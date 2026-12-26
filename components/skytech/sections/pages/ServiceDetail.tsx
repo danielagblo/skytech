@@ -3,8 +3,10 @@ import Link from "next/link";
 import FilmNav from "@/components/skytech/layout/FilmNav";
 import ServiceOffers from "@/components/skytech/sections/ServiceOffers";
 import SeoStack from "@/components/skytech/sections/pages/SeoStack";
-import BookMeetingButton from "@/components/skytech/ui/BookMeetingButton";
+import ServiceContactForm from "@/components/skytech/sections/pages/ServiceContactForm";
+import ServiceProblemsIndex from "@/components/skytech/sections/pages/ServiceProblemsIndex";
 import { getServiceMenus } from "@/app/lib/pricing-display";
+import { getSettings } from "@/app/lib/settings";
 import { SERVICE_MENUS, type ServiceKey } from "@/lib/crm/service-offers";
 import type { ServiceDetail as ServiceDetailContent } from "@/components/skytech/sections/pages/service-details";
 
@@ -15,7 +17,11 @@ async function offersFor(menuId: ServiceKey) {
 }
 
 export default async function ServiceDetail({ detail }: { detail: ServiceDetailContent }) {
-  const offers = detail.menuId ? await offersFor(detail.menuId) : null;
+  const [offers, settings, menus] = await Promise.all([
+    detail.menuId ? offersFor(detail.menuId) : Promise.resolve(null),
+    getSettings(),
+    getServiceMenus(),
+  ]);
   const jsonLd = {
     "@context": "https://schema.org",
     "@graph": [
@@ -105,16 +111,19 @@ export default async function ServiceDetail({ detail }: { detail: ServiceDetailC
       <h2 className="font-display text-3xl font-medium tracking-tight md:text-4xl">{detail.offerHeading}</h2>
       {offers ? (
         <div className="mt-6">
-          <ServiceOffers menus={offers} initial={detail.menuId} />
+          <ServiceOffers menus={offers} initial={detail.menuId} enquireHref="#enquire" />
         </div>
       ) : (
         <div className="mt-6 rounded-[28px] bg-white p-8">
           <p className="max-w-xl text-sm leading-relaxed text-black/65 md:text-base">
             Tell us what you sell and the step a customer should take. We will say what to do first, and what can wait.
           </p>
-          <BookMeetingButton className="mt-6 rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
-            Book a meeting
-          </BookMeetingButton>
+          <a
+            href="#enquire"
+            className="mt-6 inline-flex rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white"
+          >
+            Tell us what you need
+          </a>
         </div>
       )}
     </section>
@@ -188,9 +197,12 @@ export default async function ServiceDetail({ detail }: { detail: ServiceDetailC
               <a href="#offers" className="rounded-full bg-[#1C4B9A] px-5 py-2.5 text-sm font-medium text-white">
                 See the offer
               </a>
-              <BookMeetingButton className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium text-[#000364]">
-                Book a meeting
-              </BookMeetingButton>
+              <a
+                href="#enquire"
+                className="rounded-full border border-black/10 bg-white px-5 py-2.5 text-sm font-medium text-[#000364]"
+              >
+                Tell us what you need
+              </a>
               <a href="/#services" className="rounded-full px-5 py-2.5 text-sm font-medium text-[#000364]">
                 All services
               </a>
@@ -229,11 +241,15 @@ export default async function ServiceDetail({ detail }: { detail: ServiceDetailC
 
         {expectSection}
 
+        <ServiceProblemsIndex slug={detail.slug} label={detail.kicker} />
+
         <section className="relative px-3 pb-4 md:px-5">
           <div className="mx-auto max-w-[1180px] rounded-[28px] bg-[#F5F6FB] px-6 py-12 md:px-10 [&>section]:mt-0">
             {offerSection}
           </div>
         </section>
+
+        <ServiceContactForm slug={detail.slug} menus={menus} whatsapp={settings.whatsapp} />
 
         <section className="relative px-3 pb-16 md:px-5 [&>section]:mt-0">
           {faqSection}

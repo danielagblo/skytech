@@ -1,8 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChoiceList, ConversationalForm, type ConversationalStep } from "@/components/skytech/ui/ConversationalForm";
 import { LEAD_INDUSTRIES, LEAD_SERVICES } from "@/lib/crm-options";
+import { SERVICE_PROBLEMS } from "@/lib/service-problems";
+import { contactBudgetsFor } from "@/lib/contact-budgets";
+import {
+  SERVICE_MENUS,
+  type DisplayOffer,
+  type ServiceKey,
+  type ServiceMenu,
+} from "@/lib/crm/service-offers";
 import { WHATSAPP_NUMBER } from "@/app/lib/whatsapp";
 import { trackGtagLead } from "@/app/lib/gtag";
 import { useDiscountClaim } from "@/components/DiscountClaimModal";
@@ -21,6 +29,18 @@ interface WhatsAppOfferFormProps {
   subtitle?: string;
   /** Show the green WhatsApp chat label under the subtitle. */
   showWhatsAppLabel?: boolean;
+  /** Heading above the questions. Defaults to the meeting form title. */
+  title?: string;
+  /** Hide the Skytech Ghana line above the heading. */
+  showBrand?: boolean;
+  /** How many fields to show on each stage. */
+  fieldsPerStep?: 1 | 2;
+  /** Contact page: service first, then problem, fix, budget, and contact details together. */
+  contactFlow?: boolean;
+  /** When set, the contact flow starts on this service and skips the service picker. */
+  initialService?: (typeof LEAD_SERVICES)[number];
+  /** Published offers used for the contact budget step. */
+  menus?: ServiceMenu[];
   /** Kept so existing pages can pass it. The form always asks the same required details. */
   extended?: boolean;
 }
@@ -38,8 +58,41 @@ const COUNTRY_CODES = [
   { code: "+971", label: "AE +971", flag: "🇦🇪" },
 ];
 
+const FIX_TIMING_OPTIONS = [
+  "Immediately",
+  "Very Soon",
+  "Within a Month",
+  "Let's Talk first",
+] as const;
+
 function emailOk(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+}
+
+function money(amount: number) {
+  return `GH₵${amount.toLocaleString("en-GH")}`;
+}
+
+function formatOfferPrice(offer: DisplayOffer) {
+  if (offer.total == null) return "Priced with the brief";
+  return `${money(offer.total)}${offer.period ? ` ${offer.period}` : ""}`;
+}
+
+function menuForService(
+  service: (typeof LEAD_SERVICES)[number],
+  menus: ServiceMenu[],
+) {
+  const id: ServiceKey =
+    service === "SEO"
+      ? "seo"
+      : service === "Virtual tour website"
+        ? "tour"
+        : service === "Customers management software (CRM)"
+          ? "crm"
+          : service === "Mobile App"
+            ? "app"
+            : "website";
+  return menus.find((menu) => menu.id === id) ?? SERVICE_MENUS.find((menu) => menu.id === id) ?? null;
 }
 
 function WhatsAppOfferForm({
@@ -51,6 +104,12 @@ function WhatsAppOfferForm({
   showReturn = true,
   subtitle = "A few details so we know who to call.",
   showWhatsAppLabel = true,
+  title = "Book a meeting",
+  showBrand = true,
+  fieldsPerStep = 1,
+  contactFlow = false,
+  initialService,
+  menus = SERVICE_MENUS,
 }: WhatsAppOfferFormProps) {
   const { openDiscountClaim } = useDiscountClaim();
   const complete = onComplete || openDiscountClaim;
@@ -61,142 +120,212 @@ function WhatsAppOfferForm({
   const [phone, setPhone] = useState("");
   const [company, setCompany] = useState("");
   const [industry, setIndustry] = useState<(typeof LEAD_INDUSTRIES)[number] | null>(null);
-  const [offering, setOffering] = useState<(typeof LEAD_SERVICES)[number] | null>(null);
+  const [offering, setOffering] = useState<(typeof LEAD_SERVICES)[number] | null>(
+    initialService ?? null,
+  );
+  const [problem, setProblem] = useState<string | null>(null);
+  const [budgetId, setBudgetId] = useState<string | null>(null);
+  const [timing, setTiming] = useState<(typeof FIX_TIMING_OPTIONS)[number] | null>(null);
   const [activity, setActivity] = useState("");
   const [sending, setSending] = useState(false);
+  const [thankYou, setThankYou] = useState(false);
+  const claimPayloadRef = useRef<DiscountClaimPayload | null>(null);
 
   const phoneDigits = phone.replace(/[^\d]/g, "");
   const phoneOk = phoneDigits.length >= 7;
   const fullPhone = `${countryCode}${phoneDigits}`;
+  const serviceProblems = offering ? SERVICE_PROBLEMS[offering] : null;
+  const selectedProblem =
+    serviceProblems?.problems.find((item) => item.problem === problem) ?? null;
+  const serviceMenu = offering ? menuForService(offering, menus) : null;
+  const budgetList = contactBudgetsFor(offering, problem, menus, serviceMenu);
+  const selectedBudget =
+    budgetList.offers.find((offer) => offer.id === budgetId) ?? null;
+  const budgetLabel = selectedBudget ? formatOfferPrice(selectedBudget) : "";
   const isValid = Boolean(
-    name.trim() && emailOk(email) && phoneOk && company.trim() && industry && offering,
+    name.trim() &&
+      emailOk(email) &&
+      phoneOk &&
+      company.trim() &&
+      industry &&
+      offering &&
+      (!contactFlow || (selectedProblem && selectedBudget && timing)),
   );
   const advance = () => setStep((current) => current + 1);
 
   const fieldClass =
-    "w-full rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-base text-[#000364] outline-none transition placeholder:text-black/35 focus:border-[#000364] focus:ring-1 focus:ring-[#000364]/10";
+    "w-full min-w-0 rounded-2xl border border-black/10 bg-white px-4 py-3.5 text-base text-[#000364] outline-none transition placeholder:text-black/35 focus:border-[#000364] focus:ring-1 focus:ring-[#000364]/10";
 
-  const steps: ConversationalStep[] = [
+  const nameField = (
+    <input
+      type="text"
+      value={name}
+      autoComplete="name"
+      onChange={(event) => setName(event.target.value)}
+      placeholder="Your name"
+      className={fieldClass}
+    />
+  );
+  const emailField = (
+    <div>
+      <input
+        type="email"
+        value={email}
+        autoComplete="email"
+        onChange={(event) => setEmail(event.target.value)}
+        placeholder="name@company.com"
+        className={fieldClass}
+      />
+      {email.trim() && !emailOk(email) && (
+        <p className="mt-2 text-sm text-red-600">Enter a valid email.</p>
+      )}
+    </div>
+  );
+  const phoneField = (
+    <div>
+      <div className="flex min-w-0 overflow-hidden rounded-2xl border border-black/10 bg-white focus-within:border-[#000364]">
+        <label className="sr-only" htmlFor="wa-country-code">
+          Country code
+        </label>
+        <select
+          id="wa-country-code"
+          value={countryCode}
+          onChange={(event) => setCountryCode(event.target.value)}
+          className="max-w-[8.5rem] shrink-0 border-0 border-r border-black/10 bg-transparent px-2 py-3.5 text-sm text-[#000364] outline-none"
+        >
+          {COUNTRY_CODES.map((country) => (
+            <option key={country.code} value={country.code}>
+              {country.flag} {country.label}
+            </option>
+          ))}
+        </select>
+        <input
+          type="tel"
+          inputMode="numeric"
+          value={phone}
+          autoComplete="tel-national"
+          onChange={(event) => setPhone(event.target.value.replace(/[^\d\s-]/g, ""))}
+          placeholder="Phone number"
+          className="min-w-0 flex-1 border-0 bg-transparent px-4 py-3.5 text-base text-slate-800 outline-none placeholder:text-slate-400"
+        />
+      </div>
+      {phone.trim() && !phoneOk && (
+        <p className="mt-2 text-sm text-red-600">Enter at least 7 digits.</p>
+      )}
+    </div>
+  );
+  const companyField = (
+    <input
+      type="text"
+      value={company}
+      autoComplete="organization"
+      onChange={(event) => setCompany(event.target.value)}
+      placeholder="Company name"
+      className={fieldClass}
+    />
+  );
+  const offeringField = (
+    <ChoiceList
+      accent="emerald"
+      options={LEAD_SERVICES}
+      value={offering}
+      onChange={(value) => {
+        setOffering(value);
+        setProblem(null);
+        setBudgetId(null);
+        if (fieldsPerStep === 1 || contactFlow) advance();
+      }}
+    />
+  );
+  const industryField = (
+    <ChoiceList
+      accent="emerald"
+      options={LEAD_INDUSTRIES}
+      value={industry}
+      onChange={(value) => {
+        setIndustry(value);
+        if (!contactFlow && fieldsPerStep === 1) advance();
+      }}
+    />
+  );
+  const activityField = (
+    <textarea
+      value={activity}
+      rows={4}
+      onChange={(event) => setActivity(event.target.value)}
+      placeholder="Tell us what you have in mind…"
+      className={`${fieldClass} min-h-28 resize-y`}
+    />
+  );
+  const timingField = (
+    <ChoiceList
+      accent="emerald"
+      options={FIX_TIMING_OPTIONS}
+      value={timing}
+      onChange={(value) => {
+        setTiming(value);
+        advance();
+      }}
+    />
+  );
+  const detailsField = (
+    <div className="space-y-4">
+      <label className="block min-w-0">
+        <span className="mb-2 block text-sm font-medium text-[#000364]">Full name</span>
+        {nameField}
+      </label>
+      <label className="block min-w-0">
+        <span className="mb-2 block text-sm font-medium text-[#000364]">Company name</span>
+        {companyField}
+      </label>
+      <label className="block min-w-0">
+        <span className="mb-2 block text-sm font-medium text-[#000364]">Contact</span>
+        {phoneField}
+      </label>
+      <label className="block min-w-0">
+        <span className="mb-2 block text-sm font-medium text-[#000364]">Email</span>
+        {emailField}
+      </label>
+    </div>
+  );
+
+  const singleSteps: ConversationalStep[] = [
     {
       id: "name",
       question: "What is your name?",
       valid: Boolean(name.trim()),
-      body: (
-        <input
-          type="text"
-          value={name}
-          autoComplete="name"
-          onChange={(event) => setName(event.target.value)}
-          placeholder="Your name"
-          className={fieldClass}
-        />
-      ),
+      body: nameField,
     },
     {
       id: "email",
       question: "What is your email?",
       valid: emailOk(email),
-      body: (
-        <div>
-          <input
-            type="email"
-            value={email}
-            autoComplete="email"
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="name@company.com"
-            className={fieldClass}
-          />
-          {email.trim() && !emailOk(email) && (
-            <p className="mt-2 text-sm text-red-600">Enter a valid email.</p>
-          )}
-        </div>
-      ),
+      body: emailField,
     },
     {
       id: "contact",
       question: "What number can we reach you on?",
       hint: "Include your WhatsApp number.",
       valid: phoneOk,
-      body: (
-        <div>
-          <div className="flex overflow-hidden rounded-2xl border border-black/10 bg-[#F5F6FB] focus-within:border-[#000364]">
-            <label className="sr-only" htmlFor="wa-country-code">
-              Country code
-            </label>
-            <select
-              id="wa-country-code"
-              value={countryCode}
-              onChange={(event) => setCountryCode(event.target.value)}
-              className="max-w-[8.5rem] shrink-0 border-0 border-r border-black/10 bg-transparent px-2 py-3.5 text-sm text-[#000364] outline-none"
-            >
-              {COUNTRY_CODES.map((country) => (
-                <option key={country.code} value={country.code}>
-                  {country.flag} {country.label}
-                </option>
-              ))}
-            </select>
-            <input
-              type="tel"
-              inputMode="numeric"
-              value={phone}
-              autoComplete="tel-national"
-              onChange={(event) => setPhone(event.target.value.replace(/[^\d\s-]/g, ""))}
-              placeholder="Phone number"
-                className="min-w-0 flex-1 border-0 bg-transparent px-4 py-3.5 text-base text-slate-800 outline-none placeholder:text-slate-400"
-            />
-          </div>
-          {phone.trim() && !phoneOk && (
-            <p className="mt-2 text-sm text-red-600">Enter at least 7 digits.</p>
-          )}
-        </div>
-      ),
+      body: phoneField,
     },
     {
       id: "offering",
       question: "What do you want?",
       valid: Boolean(offering),
-      body: (
-        <ChoiceList
-          accent="emerald"
-          options={LEAD_SERVICES}
-          value={offering}
-          onChange={(value) => {
-            setOffering(value);
-            advance();
-          }}
-        />
-      ),
+      body: offeringField,
     },
     {
       id: "company",
       question: "What company is this for?",
       valid: Boolean(company.trim()),
-      body: (
-        <input
-          type="text"
-          value={company}
-          autoComplete="organization"
-          onChange={(event) => setCompany(event.target.value)}
-          placeholder="Company name"
-          className={fieldClass}
-        />
-      ),
+      body: companyField,
     },
     {
       id: "industry",
       question: "Which industry is this for?",
       valid: Boolean(industry),
-      body: (
-        <ChoiceList
-          accent="emerald"
-          options={LEAD_INDUSTRIES}
-          value={industry}
-          onChange={(value) => {
-            setIndustry(value);
-            advance();
-          }}
-        />
-      ),
+      body: industryField,
     },
     {
       id: "activity",
@@ -204,24 +333,159 @@ function WhatsAppOfferForm({
       hint: "This part is optional. Share a few words, or skip it and finish.",
       optional: true,
       valid: true,
+      body: activityField,
+    },
+  ];
+
+  const contactSteps: ConversationalStep[] = [
+    {
+      id: "offering",
+      question: "Service required",
+      hint: "Select the service you need.",
+      valid: Boolean(offering),
+      hideContinue: true,
+      body: offeringField,
+    },
+    {
+      id: "problem",
+      question: "Your Problem?",
+      hint: serviceProblems
+        ? `${serviceProblems.title}. Choose the problem you want fixed.`
+        : "Choose the problem you want fixed.",
+      valid: Boolean(selectedProblem),
+      hideContinue: true,
+      body: serviceProblems ? (
+        <ChoiceList
+          accent="emerald"
+          options={serviceProblems.problems.map((item) => item.problem)}
+          value={problem}
+          onChange={(value) => {
+            setProblem(value);
+            setBudgetId(null);
+            advance();
+          }}
+        />
+      ) : null,
+    },
+    {
+      id: "fix",
+      question: "Our fix?",
+      hint: selectedProblem?.problem,
+      valid: Boolean(selectedProblem),
+      continueLabel: "Confirm budget",
+      body: selectedProblem ? (
+        <ul className="space-y-2.5 text-sm leading-relaxed text-[#000364]">
+          {selectedProblem.fixes.map((fix) => (
+            <li key={fix} className="flex gap-2">
+              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C4B9A]" aria-hidden />
+              <span>{fix}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null,
+    },
+    {
+      id: "budget",
+      question: "Budget",
+      hint: budgetList.hint,
+      valid: Boolean(selectedBudget),
+      hideContinue: true,
+      body: budgetList.offers.length ? (
+        <div className="space-y-2.5">
+          {budgetList.offers.map((offer) => {
+            const active = budgetId === offer.id;
+            return (
+              <button
+                key={offer.id}
+                type="button"
+                onClick={() => {
+                  setBudgetId(offer.id);
+                  advance();
+                }}
+                className={`flex w-full items-center justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left transition ${
+                  active
+                    ? "border-[#1C4B9A] bg-[#1C4B9A] text-white"
+                    : "border-black/10 bg-white text-[#000364] hover:border-[#000364]"
+                }`}
+              >
+                <span className="text-sm font-medium">{offer.name}</span>
+                <span className="flex shrink-0 items-center gap-2">
+                  <span className={`text-xl font-medium tracking-tight ${active ? "text-white" : "text-[#000364]"}`}>
+                    {formatOfferPrice(offer)}
+                  </span>
+                  {active ? <span aria-hidden="true">✓</span> : null}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      ) : null,
+    },
+    {
+      id: "timing",
+      question: "How soon do you need the fix?",
+      hint: "Choose Immediately to start Boosting your earnings right away.",
+      valid: Boolean(timing),
+      hideContinue: true,
+      body: timingField,
+    },
+    {
+      id: "details",
+      question: "Your details",
+      hint: "Share your name, company, contact, and email.",
+      valid: Boolean(name.trim()) && Boolean(company.trim()) && phoneOk && emailOk(email),
+      body: detailsField,
+    },
+    {
+      id: "industry",
+      question: "Industry",
+      hint: "Select the industry this work is for.",
+      valid: Boolean(industry),
+      hideContinue: true,
       body: (
-        <textarea
-          value={activity}
-          rows={4}
-          onChange={(event) => setActivity(event.target.value)}
-          placeholder="Tell us what you have in mind…"
-          className={`${fieldClass} min-h-28 resize-y`}
+        <ChoiceList
+          accent="emerald"
+          options={LEAD_INDUSTRIES}
+          value={industry}
+          onChange={(value) => {
+            setIndustry(value);
+            void handleSubmit(value);
+          }}
         />
       ),
     },
   ];
 
-  const handleSubmit = async () => {
-    if (!isValid || sending) return;
+  const steps = contactFlow
+    ? initialService
+      ? contactSteps.filter((step) => step.id !== "offering")
+      : contactSteps
+    : singleSteps;
+
+  async function handleSubmit(industryOverride?: (typeof LEAD_INDUSTRIES)[number]) {
+    const chosenIndustry = industryOverride ?? industry;
+    const ready = Boolean(
+      name.trim() &&
+        emailOk(email) &&
+        phoneOk &&
+        company.trim() &&
+        chosenIndustry &&
+        offering &&
+        (!contactFlow || (selectedProblem && selectedBudget && timing)),
+    );
+    if (!ready || sending) return;
+    setSending(true);
 
     const interestLine = packageName
       ? `Hi Skytech Ghana, I'd like to select the *${packageName}${packagePrice ? ` (${packagePrice})` : ""}*.\n`
       : `Hi Skytech Ghana, I'd like to chat about your services.\n`;
+
+    const problemNote = selectedProblem ? `Problem: ${selectedProblem.problem}` : "";
+    const budgetNote = selectedBudget
+      ? `Budget: ${selectedBudget.name} · ${budgetLabel}`
+      : "";
+    const timingNote = timing ? `Timing: ${timing}` : "";
+    const description = [activity.trim(), problemNote, budgetNote, timingNote].filter(Boolean).join("\n\n");
 
     const message = [
       interestLine,
@@ -230,8 +494,11 @@ function WhatsAppOfferForm({
       `Email: ${email.trim()}`,
       `Contact: ${fullPhone}`,
       `Company: ${company.trim()}`,
-      `Industry: ${industry}`,
+      `Industry: ${chosenIndustry}`,
       `Service: ${offering}`,
+      problemNote || null,
+      budgetNote || null,
+      timingNote || null,
       activity.trim() ? `Activity: ${activity.trim()}` : null,
     ]
       .filter(Boolean)
@@ -250,20 +517,22 @@ function WhatsAppOfferForm({
       phone: fullPhone,
       email: email.trim(),
       company: company.trim(),
-      description: activity.trim(),
-      industry: industry || "",
+      description,
+      industry: chosenIndustry || "",
       service: offering || "",
       building: offering || "",
-      projectType: packageName || "",
-      budget: packagePrice || "",
-      timeline: "",
-      urgency: "",
+      projectType: packageName || selectedBudget?.name || "",
+      budget: packagePrice || budgetLabel,
+      timeline: timing || "",
+      urgency: timing || "",
       coupon: "",
       couponLabel: "",
       referral: "",
-      packageName: packageName || "",
-      packagePrice: packagePrice || "",
+      packageName: packageName || selectedBudget?.name || "",
+      packagePrice: packagePrice || budgetLabel,
       source,
+      leadSource: "WEBSITE",
+      whatsapp: fullPhone,
       message,
     };
 
@@ -288,8 +557,6 @@ function WhatsAppOfferForm({
         }).catch((error) => console.error("Failed to save lead to CRM:", error)),
       );
     }
-
-    setSending(true);
 
     // Fire-and-forget lead saves — do not block the discount popup on slow/hanging APIs.
     void Promise.allSettled([
@@ -317,12 +584,38 @@ function WhatsAppOfferForm({
     };
 
     setSending(false);
+    if (contactFlow) {
+      claimPayloadRef.current = claimPayload;
+      setThankYou(true);
+      return;
+    }
     // Close the sheet first, then open the discount claim so the two overlays don't fight.
     onClose?.();
     window.setTimeout(() => {
       complete(claimPayload);
     }, 320);
   };
+
+  useEffect(() => {
+    if (!thankYou) return;
+    const timer = window.setTimeout(() => {
+      if (claimPayloadRef.current) complete(claimPayloadRef.current);
+    }, 2800);
+    return () => window.clearTimeout(timer);
+  }, [thankYou, complete]);
+
+  if (thankYou) {
+    return (
+      <div className="flex min-h-[24rem] flex-1 flex-col items-center justify-center py-8 text-center">
+        <h2 className="font-display text-3xl font-medium tracking-tight text-[#000364] md:text-4xl">
+          Thank you
+        </h2>
+        <p className="mt-3 max-w-md text-base leading-relaxed text-black/55 md:text-lg">
+          An Agent will attend to you shortly.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <ConversationalForm
@@ -332,13 +625,19 @@ function WhatsAppOfferForm({
       onSubmit={() => void handleSubmit()}
       submitting={sending}
       submitLabel="Submit"
+      textBack={contactFlow}
       intro={
+        contactFlow && !showBrand && !title && !subtitle && !packageName && !showWhatsAppLabel ? null : (
         <div className="pr-8 text-center md:pr-10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">Skytech Ghana</p>
-          <h2 className="mt-2 font-display text-[1.75rem] font-medium leading-tight tracking-tight text-[#000364] md:text-[2rem]">
-            Book a meeting
+          {showBrand ? (
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-black/45">Skytech Ghana</p>
+          ) : null}
+          <h2 className={`${showBrand ? "mt-2" : ""} font-display text-[1.75rem] font-medium leading-tight tracking-tight text-[#000364] md:text-[2rem]`}>
+            {title}
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-black/55 md:text-[15px]">{subtitle}</p>
+          {subtitle ? (
+            <p className="mt-2 text-sm leading-relaxed text-black/55 md:text-[15px]">{subtitle}</p>
+          ) : null}
           {packageName ? (
             <p className="mt-3 inline-flex rounded-full bg-[#1C4B9A] px-3 py-1 text-sm font-medium text-white">
               {packageName}
@@ -354,6 +653,7 @@ function WhatsAppOfferForm({
             </p>
           ) : null}
         </div>
+        )
       }
       footerNote={
         showReturn && onClose ? (

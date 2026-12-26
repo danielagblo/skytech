@@ -23,6 +23,11 @@ const links = [
 
 export default function FilmNav({ className = "" }: { className?: string }) {
   const pathname = usePathname();
+  const serviceParts = pathname.split("/").filter(Boolean);
+  const enquireHref =
+    serviceParts[0] === "services" && serviceParts.length >= 3
+      ? `/services/${serviceParts[1]}#enquire`
+      : "#enquire";
   const lenis = useLenis();
   const [open, setOpen] = useState(false);
   const [hash, setHash] = useState("");
@@ -264,9 +269,19 @@ export default function FilmNav({ className = "" }: { className?: string }) {
               })}
             </div>
             <div className="mt-2 border-t border-black/8 p-2">
-              <BookMeetingButton className="flex w-full items-center justify-center rounded-2xl bg-[#1C4B9A] px-4 py-3 text-sm font-medium text-white">
-                Book a meeting
-              </BookMeetingButton>
+              {pathname.startsWith("/services/") ? (
+                <a
+                  href={enquireHref}
+                  onClick={() => setOpen(false)}
+                  className="flex w-full items-center justify-center rounded-2xl bg-[#1C4B9A] px-4 py-3 text-sm font-medium text-white"
+                >
+                  Tell us what you need
+                </a>
+              ) : (
+                <BookMeetingButton className="flex w-full items-center justify-center rounded-2xl bg-[#1C4B9A] px-4 py-3 text-sm font-medium text-white">
+                  Book a meeting
+                </BookMeetingButton>
+              )}
             </div>
           </nav>
         </div>,

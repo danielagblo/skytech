@@ -2,6 +2,7 @@ import { NextRequest } from "next/server";
 import { getAuthUser, apiSuccess, apiError } from "@/lib/crm/auth";
 import { crmQuery, initCrmSchema } from "@/lib/crm/db";
 import type { LeadStats } from "@/types/lead.types";
+import { normalizeLeadSource } from "@/lib/crm/lead-source";
 
 export async function GET(request: NextRequest) {
   try {
@@ -46,12 +47,14 @@ export async function GET(request: NextRequest) {
       GOOGLE: 0,
       BANNER: 0,
       META_ADS: 0,
+      WEBSITE: 0,
     };
 
     sourceRows.forEach((r) => {
-      const src = (r.lead_source || "").toUpperCase();
+      const src = (normalizeLeadSource(r.lead_source) || "").toUpperCase();
       const count = Number(r.count || 0);
-      sourceBreakdown[src] = count;
+      if (!src) return;
+      sourceBreakdown[src] = (sourceBreakdown[src] || 0) + count;
     });
 
     const stats: LeadStats = {

@@ -25,6 +25,7 @@ function parseDateOnly(val: any): string | null {
 
 import { MysqlRow } from "./db";
 import { Lead } from "@/types/lead.types";
+import { normalizeLeadSource } from "./lead-source";
 import { Deal, DealLog, Comment } from "@/types/deal.types";
 import { Task, SubTask } from "@/types/task.types";
 import { Invoice } from "@/types/invoice.types";
@@ -63,7 +64,7 @@ export function formatLead(row: MysqlRow): Lead {
     industry: row.industry || null,
     service: row.service || null,
     category: row.category || null,
-    leadSource: row.lead_source || null,
+    leadSource: (normalizeLeadSource(row.lead_source) as Lead["leadSource"]) || null,
     priority: row.priority || "MEDIUM",
     status: row.status || "NEW",
     launchTimeline: row.launch_timeline || null,

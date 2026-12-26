@@ -53,6 +53,7 @@ const schema = z
       "GOOGLE",
       "BANNER",
       "META_ADS",
+      "WEBSITE",
     ]),
     priority: z.enum(["LOW", "MEDIUM", "HIGH"]),
     companyName: z.string().trim().min(1, "Enter a company name."),
@@ -199,7 +200,10 @@ export const CreateLeadModal = ({
             lastName: "",
             birthday: lead.birthday ? (lead.birthday.length > 5 ? lead.birthday.slice(-5) : lead.birthday) : "",
             role: lead.role ?? "",
-            leadSource: lead.leadSource ?? "SMS",
+            leadSource:
+              lead.leadSource === "WEBSITE" || String(lead.leadSource || "").startsWith("/")
+                ? "WEBSITE"
+                : (lead.leadSource ?? "SMS"),
             priority: lead.priority ?? "MEDIUM",
             companyName: lead.companyName ?? "",
             service: storedService(lead),
@@ -444,6 +448,7 @@ export const CreateLeadModal = ({
                       "GOOGLE",
                       "BANNER",
                       "META_ADS",
+                      "WEBSITE",
                     ] as const
                   ).map((value) => (
                     <SelectItem key={value} value={value}>

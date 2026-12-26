@@ -24,6 +24,7 @@ export const LeadRow = ({
   const role = lead.role || "—";
   const email = lead.email || "—";
   const category = lead.category || "—";
+  const service = lead.service || "—";
   const assignees = (lead.assignedTo ?? [])
     .map((id) => users.find((user) => user.id === id))
     .filter((user): user is User => Boolean(user)) as UserSummary[];
@@ -73,6 +74,9 @@ export const LeadRow = ({
       <TableCell className="overflow-hidden">
         <span className="block truncate" title={category}>{category}</span>
       </TableCell>
+      <TableCell className="overflow-hidden">
+        <span className="block truncate" title={service}>{service}</span>
+      </TableCell>
       <TableCell>
         <div className="flex items-center gap-2">
           <span className="h-1.5 w-16 overflow-hidden rounded-full bg-gray-100">
@@ -87,7 +91,7 @@ export const LeadRow = ({
       <TableCell>
         {lead.leadSource ? (
           <span className="block max-w-full truncate rounded bg-muted px-1.5 py-1 text-[10px]" title={lead.leadSource.replace(/_/g, " ")}>
-            {lead.leadSource.replace(/_/g, " ")}
+            {lead.leadSource === "WEBSITE" ? "Website" : lead.leadSource.replace(/_/g, " ")}
           </span>
         ) : (
           "—"

@@ -13,10 +13,13 @@ export default function ServiceOffers({
   initial = "website",
   syncUrl = false,
   menus = SERVICE_MENUS,
+  enquireHref,
 }: {
   initial?: string;
   syncUrl?: boolean;
   menus?: ServiceMenu[];
+  /** When set, offer buttons jump to this enquiry form instead of the meeting modal. */
+  enquireHref?: string;
 }) {
   const { open } = useWhatsAppModal();
   const list = menus?.length ? menus : SERVICE_MENUS;
@@ -98,6 +101,16 @@ export default function ServiceOffers({
                   Renewal {money(offer.renewal)}
                 </p>
               ) : null}
+              {enquireHref ? (
+              <a
+                href={enquireHref}
+                className={`mt-6 block w-full rounded-full px-4 py-3 text-center text-sm font-medium ${
+                  featured ? "bg-white text-[#000364]" : "bg-[#1C4B9A] text-white"
+                }`}
+              >
+                {offer.total != null ? "Claim this offer" : "Ask for this offer"}
+              </a>
+              ) : (
               <button
                 type="button"
                 onClick={() =>
@@ -112,6 +125,7 @@ export default function ServiceOffers({
               >
                 {offer.total != null ? "Claim this offer" : "Ask for this offer"}
               </button>
+              )}
             </article>
           );
         })}

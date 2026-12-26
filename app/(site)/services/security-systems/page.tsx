@@ -8,6 +8,7 @@ import BiometricAndAutomatedGate from "./BiometricAndAutomatedGate";
 import CyberSecurity from "./CyberSecurity";
 import MobileTracking from "./MobileTracking";
 import HardwareProcurementAndSupply from "./HardwareProcurementAndSupply";
+import ServiceContactForm from "@/components/skytech/sections/pages/ServiceContactForm";
 
 const cards = [
   {
@@ -135,6 +136,8 @@ function SecuritySystemsPage() {
           </div>
         </div>
       </section>
+
+      <ServiceContactForm slug="security-systems" />
     </div>
   );
 }

@@ -21,12 +21,15 @@ const bare = new Set([
   "/services/software",
 ]);
 
+const bareServiceDetail =
+  /^\/services\/(website|seo|virtual-tour|crm|digital-consulting|digital-ads|ecommerce|mobile-app|software)(\/|$)/;
+
 export default function FilmFrame({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const contact = pathname === "/contact";
   const insightArticle = pathname.startsWith("/insights/");
 
-  if (bare.has(pathname)) {
+  if (bare.has(pathname) || bareServiceDetail.test(pathname)) {
     return children;
   }
 

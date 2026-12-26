@@ -15,6 +15,11 @@ This file lists the main public pages. Prices are on the pricing page. Do not tr
 - [SEO](https://skytechghana.com/services/seo): SEO services
 - [Virtual tour](https://skytechghana.com/services/virtual-tour): Virtual tour work
 - [CRM](https://skytechghana.com/services/crm): CRM service
+- [Website not bringing paying customers](https://skytechghana.com/services/website/website-not-bringing-paying-customers): Website problem and fix
+- [Competitors rank first on Google](https://skytechghana.com/services/seo/competitors-rank-first-on-google): SEO problem and fix
+- [Photos do not show the space](https://skytechghana.com/services/virtual-tour/photos-do-not-show-the-space): Virtual tour problem and fix
+- [Customers scattered across chats](https://skytechghana.com/services/crm/customers-scattered-across-chats): CRM problem and fix
+- [Customers buy once and forget](https://skytechghana.com/services/mobile-app/customers-buy-once-and-forget): Mobile app problem and fix
 - [Pricing](https://skytechghana.com/pricing): Published service prices
 - [Work](https://skytechghana.com/work): Company websites Skytech Ghana built
 - [Case studies](https://skytechghana.com/case-studies): Project pages

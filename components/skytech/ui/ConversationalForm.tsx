@@ -13,6 +13,9 @@ export type ConversationalStep = {
   optional?: boolean;
   valid: boolean;
   body: ReactNode;
+  continueLabel?: string;
+  /** Choice steps that advance as soon as an option is picked. */
+  hideContinue?: boolean;
 };
 
 export function ChoiceList<T extends string>({
@@ -35,7 +38,7 @@ export function ChoiceList<T extends string>({
             key={option}
             type="button"
             onClick={() => onChange(option)}
-            className={`flex w-full items-center justify-between rounded-2xl border px-4 py-3.5 text-left text-sm transition ${
+            className={`flex w-full items-start justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left text-sm leading-snug transition ${
               active
                 ? "border-[#1C4B9A] bg-[#1C4B9A] font-medium text-white"
                 : "border-black/10 bg-white text-[#000364] hover:border-[#000364]"
@@ -60,6 +63,7 @@ export function ConversationalForm({
   intro,
   footerNote,
   accent = "emerald",
+  textBack = false,
 }: {
   steps: ConversationalStep[];
   index: number;
@@ -70,6 +74,7 @@ export function ConversationalForm({
   intro?: ReactNode;
   footerNote?: ReactNode;
   accent?: "emerald" | "slate";
+  textBack?: boolean;
 }) {
   const safeIndex = Math.min(Math.max(index, 0), Math.max(steps.length - 1, 0));
   const step = steps[safeIndex];
@@ -138,7 +143,7 @@ export function ConversationalForm({
       onKeyDown={onKeyDown}
     >
       {intro}
-      <div className="mt-6">
+      <div className={intro ? "mt-6" : ""}>
         <div className="mb-2 flex items-center justify-between text-[11px] font-medium uppercase tracking-[0.16em] text-black/45">
           <span>
             Step {safeIndex + 1} of {steps.length}
@@ -165,42 +170,52 @@ export function ConversationalForm({
         )}
       </div>
 
-      <div className="mt-8 flex items-center gap-3">
-        {safeIndex > 0 && (
-          <button
-            type="button"
-            onPointerDown={() => {
-              armedStep.current = step.id;
-            }}
-            onClick={() => onIndexChange(safeIndex - 1)}
-            className="rounded-full border border-black/10 bg-white px-5 py-3 font-medium text-[#000364] transition hover:border-[#000364]"
-          >
-            Back
-          </button>
-        )}
-        {step.optional && (
-          <button
-            type="button"
-            onClick={() => (last ? onSubmit() : onIndexChange(safeIndex + 1))}
-            disabled={submitting}
-            className="rounded-full border border-black/10 px-5 py-3 font-medium text-black/50 transition hover:text-[#000364]"
-          >
-            {last ? "Skip and finish" : "Skip"}
-          </button>
-        )}
+      {(safeIndex > 0 || step.optional || !step.hideContinue) && (
+      <div className={`mt-8 flex gap-3 ${step.optional ? "flex-col sm:flex-row sm:items-center" : "items-center"}`}>
+        <div className={`flex items-center gap-3 ${step.optional ? "" : "contents"}`}>
+          {safeIndex > 0 && (
+            <button
+              type="button"
+              onPointerDown={() => {
+                armedStep.current = step.id;
+              }}
+              onClick={() => onIndexChange(safeIndex - 1)}
+              className={
+                textBack
+                  ? "px-1 py-3 font-medium text-[#000364] transition hover:text-[#1C4B9A]"
+                  : "rounded-full border border-black/10 bg-white px-5 py-3 font-medium text-[#000364] transition hover:border-[#000364]"
+              }
+            >
+              Back
+            </button>
+          )}
+          {step.optional && (
+            <button
+              type="button"
+              onClick={() => (last ? onSubmit() : onIndexChange(safeIndex + 1))}
+              disabled={submitting}
+              className="rounded-full border border-black/10 px-5 py-3 font-medium text-black/50 transition hover:text-[#000364]"
+            >
+              {last ? "Skip and finish" : "Skip"}
+            </button>
+          )}
+        </div>
+        {!step.hideContinue && (
         <button
           type="submit"
           onPointerDown={() => {
             armedStep.current = step.id;
           }}
           disabled={submitting || (!canContinue && blocked)}
-          className={`flex-1 rounded-full py-3.5 font-medium text-white transition disabled:cursor-not-allowed ${
-            canContinue && !submitting ? primary : "bg-[#000364]/25"
-          }`}
+          className={`rounded-full py-3.5 font-medium text-white transition disabled:cursor-not-allowed ${
+            step.optional ? "w-full sm:flex-1" : "flex-1"
+          } ${canContinue && !submitting ? primary : "bg-[#000364]/25"}`}
         >
-          {submitting ? "Sending..." : last ? submitLabel : "Continue"}
+          {submitting ? "Sending..." : last ? submitLabel : step.continueLabel || "Continue"}
         </button>
+        )}
       </div>
+      )}
       {footerNote && <div className="mt-4 text-center text-sm text-black/45">{footerNote}</div>}
     </form>
   );

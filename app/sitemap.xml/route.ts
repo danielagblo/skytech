@@ -4,6 +4,7 @@ import { FOOTER_GUIDES } from "@/app/lib/footer-guides";
 import { GUIDE_LINKS } from "@/app/lib/guide-links";
 import { QUERY_GUIDE_LINKS } from "@/app/lib/query-guide-links";
 import { CLIENT_WORK } from "@/app/lib/client-work";
+import { SERVICE_PROBLEM_PAGES } from "@/lib/service-problem-pages";
 
 export const dynamic = "force-dynamic";
 
@@ -42,6 +43,7 @@ export async function GET() {
     "/services/ecommerce",
     "/services/mobile-app",
     "/services/software",
+    ...SERVICE_PROBLEM_PAGES.map((page) => page.path),
     "/pricing",
     "/insights",
     ...articleRoutes,

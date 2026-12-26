@@ -9,6 +9,11 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: ["/dashboard", "/crm", "/login", "/admin", "/api", "/alert-sounds"],
       },
+      {
+        userAgent: "OAI-SearchBot",
+        allow: "/",
+        disallow: ["/dashboard", "/crm", "/login", "/admin", "/api", "/alert-sounds"],
+      },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
   };

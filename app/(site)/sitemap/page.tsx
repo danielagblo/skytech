@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CLIENT_WORK } from "@/app/lib/client-work";
 import { FOOTER_ALL_GUIDES } from "@/app/lib/footer-guides";
+import { SERVICE_PROBLEM_PAGES } from "@/lib/service-problem-pages";
 
 const sections = [
   {
@@ -29,6 +30,10 @@ const sections = [
       { name: "Custom software", path: "/services/software" },
       { name: "Security Systems", path: "/services/security-systems" },
     ],
+  },
+  {
+    title: "Problems",
+    links: SERVICE_PROBLEM_PAGES.map((page) => ({ name: page.title, path: page.path })),
   },
   {
     title: "Resources",

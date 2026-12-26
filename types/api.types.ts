@@ -41,7 +41,7 @@ export type TaskStatus = "TODO" | "DOING" | "DONE" | "OVERDUE";
 export type LeadStatus =
   "NEW" | "CONTACTED" | "QUALIFIED" | "LOST" | "CONVERTED";
 export type LeadSource =
-  "SMS" | "EMAIL" | "FACEBOOK" | "GOOGLE" | "BANNER" | "META_ADS";
+  "SMS" | "EMAIL" | "FACEBOOK" | "GOOGLE" | "BANNER" | "META_ADS" | "WEBSITE";
 export type BroadcastStatus = "DRAFT" | "SENT" | "WAITING" | "FAILED";
 export type LogType =
   "NEGOTIATION" | "SETTLEMENT" | "PAYMENT" | "CLIENT_RETENTION";

@@ -99,7 +99,7 @@ export const LeadsTable = () => {
         ) : (
           <>
             <div className="overflow-x-auto">
-              <Table className="table-fixed min-w-[1240px]">
+              <Table className="table-fixed min-w-[1390px]">
                 <TableHeader>
                   <TableRow>
                     <TableHead className="h-auto w-[160px] whitespace-nowrap px-3 py-3 tracking-normal">Name</TableHead>
@@ -110,6 +110,7 @@ export const LeadsTable = () => {
                     <TableHead className="h-auto w-[170px] whitespace-nowrap px-3 py-3 tracking-normal">Email</TableHead>
                     <TableHead className="h-auto w-[110px] whitespace-nowrap px-3 py-3 tracking-normal">Assignee</TableHead>
                     <TableHead className="h-auto w-[120px] whitespace-nowrap px-3 py-3 tracking-normal">Category</TableHead>
+                    <TableHead className="h-auto w-[150px] whitespace-nowrap px-3 py-3 tracking-normal">Service</TableHead>
                     <TableHead className="h-auto w-[130px] whitespace-nowrap px-3 py-3 tracking-normal">Conversion</TableHead>
                     <TableHead className="h-auto w-[130px] whitespace-nowrap px-3 py-3 tracking-normal">Lead source</TableHead>
                     <TableHead className="h-auto w-[100px] whitespace-nowrap px-3 py-3 tracking-normal">Priority</TableHead>

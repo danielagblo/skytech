@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { crmExecute, crmQuery, initCrmSchema, MysqlRow, newId } from "@/lib/crm/db";
+import { normalizeLeadSource } from "@/lib/crm/lead-source";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -28,27 +29,40 @@ export async function POST(request: NextRequest) {
 
     const email = body.email || null;
     const phone = body.phone || body.phone1 || null;
+    const whatsapp = body.whatsapp || phone;
     const companyName = body.companyName || body.company || null;
     const industry = body.industry || null;
     const service = String(body.service || body.building || "").trim() || null;
     const activity = String(body.description || "").trim();
-    const description = activity || null;
-    const source = body.source || body.leadSource || "WEBSITE";
+    const budget = String(body.budget || body.packagePrice || "").trim();
+    const timing = String(body.timeline || body.urgency || "").trim();
+    const notes = [
+      service ? `Service: ${service}` : null,
+      industry ? `Industry: ${industry}` : null,
+      activity || null,
+      budget && !activity.includes("Budget:") ? `Budget: ${budget}` : null,
+      timing && !activity.includes("Timing:") ? `Timing: ${timing}` : null,
+    ]
+      .filter(Boolean)
+      .join("\n\n");
+    const description = notes || null;
+    const source = normalizeLeadSource(body.leadSource || body.source) || "WEBSITE";
 
     const leadId = newId();
 
     await crmExecute(
       `INSERT INTO leads (
-        id, first_name, last_name, email, phone_1,
+        id, first_name, last_name, email, phone_1, whatsapp,
         company_name, industry, category, service, description, lead_source, priority, status,
         conversion_score
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'HIGH', 'NEW', 50)`,
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'HIGH', 'NEW', 50)`,
       [
         leadId,
         firstName || "Web",
         lastName || "Lead",
         email,
         phone,
+        whatsapp,
         companyName,
         industry,
         industry,

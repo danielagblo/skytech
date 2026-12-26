@@ -7,6 +7,7 @@ const labels: Record<LeadSource, string> = {
   GOOGLE: "Google",
   BANNER: "Banner",
   META_ADS: "Meta Ads",
+  WEBSITE: "Website",
 };
 
 export const LeadSourceStats = ({

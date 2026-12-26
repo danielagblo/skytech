@@ -182,17 +182,16 @@ export default function DiscountClaimPopup({
 
       <div className="absolute inset-0 flex items-center justify-center px-5 py-10">
         <div className="relative w-full max-w-[22rem]">
-          <div
-            ref={giftRef}
-            className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-[42%]"
-          >
-            <GiftIllustration />
+          <div className="pointer-events-none absolute left-1/2 top-0 z-20 -translate-x-1/2 -translate-y-[58%]">
+            <div ref={giftRef}>
+              <GiftIllustration />
+            </div>
           </div>
 
           <div
             ref={cardRef}
             onClick={(event) => event.stopPropagation()}
-            className="relative overflow-hidden rounded-[28px] bg-white px-7 pb-7 pt-16 shadow-[0_28px_80px_rgba(20,20,20,0.28)]"
+            className="relative overflow-hidden rounded-[28px] bg-white px-7 pb-7 pt-[4.75rem] shadow-[0_28px_80px_rgba(20,20,20,0.28)]"
           >
             <div className="text-center">
               <p className="text-sm font-medium text-[#000364]/70">Save up to</p>
