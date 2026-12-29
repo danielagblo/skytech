@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { MessageCircle, Send, X } from "lucide-react";
+import { Send, X } from "lucide-react";
 import { LEAD_INDUSTRIES, LEAD_SERVICES } from "@/lib/crm-options";
 import { SERVICE_PROBLEMS } from "@/lib/service-problems";
 import { contactBudgetsFor } from "@/lib/contact-budgets";
@@ -124,6 +124,38 @@ function looksLikeQuestion(value: string) {
   return /^(how|what|where|when|why|who|which|can|do|does|is|are|will|would)\b/i.test(text);
 }
 
+type ChatbotMood = "idle" | "pressed" | "talking" | "reply";
+
+function ChatbotAvatar({
+  size,
+  online = false,
+  mood = "idle",
+}: {
+  size: number;
+  online?: boolean;
+  mood?: ChatbotMood;
+}) {
+  return (
+    <span
+      className={`chatbot-avatar chatbot-avatar-${mood} relative inline-flex shrink-0`}
+      style={{ width: size, height: size }}
+    >
+      <span className="relative block h-full w-full">
+        <Image
+          src="/images/chatbot-avatar.png"
+          alt=""
+          fill
+          sizes={`${size}px`}
+          className="pointer-events-none object-contain drop-shadow-[0_8px_16px_rgba(0,3,100,0.28)]"
+        />
+      </span>
+      {online ? (
+        <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#000364] bg-emerald-400" />
+      ) : null}
+    </span>
+  );
+}
+
 export default function ChatFab({
   whatsapp,
   menus = SERVICE_MENUS,
@@ -139,6 +171,8 @@ export default function ChatFab({
 
   const [open, setOpen] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [iconPressed, setIconPressed] = useState(false);
+  const [iconMood, setIconMood] = useState<ChatbotMood>("idle");
   const [stage, setStage] = useState<Stage>("service");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [draft, setDraft] = useState("");
@@ -161,6 +195,7 @@ export default function ChatFab({
   const runId = useRef(0);
   const started = useRef(false);
   const claimRef = useRef<DiscountClaimPayload | null>(null);
+  const replyTimer = useRef<number | null>(null);
 
   const problems = service ? SERVICE_PROBLEMS[service] : null;
   const selectedProblem = problems?.problems.find((item) => item.problem === problem) ?? null;
@@ -232,11 +267,43 @@ export default function ChatFab({
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    const mobile = window.matchMedia("(max-width: 767px)");
+    if (!mobile.matches) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    return () => {
+      if (replyTimer.current) window.clearTimeout(replyTimer.current);
+    };
+  }, []);
+
   if (hide) return null;
 
   const push = (from: ChatMessage["from"], text: string) => {
     setMessages((current) => [...current, { id: uid(), from, text, at: Date.now() }]);
+    if (from === "agent") markReply();
   };
+
+  const markTalking = () => {
+    if (replyTimer.current) window.clearTimeout(replyTimer.current);
+    setIconMood("talking");
+  };
+
+  const markReply = () => {
+    setIconMood("reply");
+    if (replyTimer.current) window.clearTimeout(replyTimer.current);
+    replyTimer.current = window.setTimeout(() => setIconMood("idle"), 520);
+  };
+
+  const pressIcon = () => setIconPressed(true);
+  const releaseIcon = () => setIconPressed(false);
 
   const wait = (ms: number, token: number) =>
     new Promise<boolean>((resolve) => {
@@ -246,6 +313,7 @@ export default function ChatFab({
   const agentSay = async (text: string, token: number) => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     setTyping(true);
+    markTalking();
     const alive = await wait(reduce ? 80 : 720, token);
     if (!alive) return false;
     setTyping(false);
@@ -257,6 +325,9 @@ export default function ChatFab({
     runId.current += 1;
     started.current = false;
     setTyping(false);
+    setIconPressed(false);
+    setIconMood("idle");
+    if (replyTimer.current) window.clearTimeout(replyTimer.current);
     setStage(pathService ? "problem" : "service");
     setMessages([]);
     setDraft("");
@@ -515,6 +586,7 @@ export default function ChatFab({
     setDraft("");
     setError("");
     setTyping(true);
+    markTalking();
     try {
       const response = await fetch("/api/chat/answer", {
         method: "POST",
@@ -617,152 +689,187 @@ export default function ChatFab({
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[60] flex justify-end px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 sm:px-5">
-      <div className="pointer-events-auto flex w-full max-w-[24.5rem] flex-col items-end gap-3">
-        {open ? (
-          <section
-            role="dialog"
-            aria-modal="true"
-            aria-label="Skytech Ghana enquiry chat"
-            className="flex h-[min(36rem,calc(100dvh-6.5rem))] w-full flex-col overflow-hidden rounded-[1.4rem] border border-[#1C4B9A]/15 bg-[#F5F6FB] shadow-[0_22px_60px_rgba(0,3,100,0.22)]"
-          >
-            <header className="flex items-center gap-3 bg-[#000364] px-4 py-3 text-white">
-              <span className="relative grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-full bg-white">
-                <Image
-                  src="/brand-icon-32.png"
-                  alt=""
-                  width={28}
-                  height={28}
-                  className="h-7 w-7 object-contain"
-                />
-                <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#000364] bg-emerald-400" />
-              </span>
-              <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-semibold">Skytech Ghana</p>
-                <p className="text-[11px] text-white/70">
-                  {typing ? "Checking our answers…" : "Ask a question or start an enquiry"}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={closeChat}
-                aria-label="Close chat"
-                className="grid h-9 w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </header>
-
-            <div ref={threadRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4">
-              {messages.map((message) => {
-                const mine = message.from === "user";
-                return (
-                  <div key={message.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                    <div
-                      className={`max-w-[85%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm ${
-                        mine
-                          ? "rounded-br-md bg-[#1C4B9A] text-white"
-                          : "rounded-bl-md bg-white text-[#000364]"
-                      }`}
-                    >
-                      <p className="whitespace-pre-wrap">{message.text}</p>
-                      <p className={`mt-1 text-[10px] ${mine ? "text-white/65" : "text-[#000364]/40"}`}>
-                        {clock(message.at)}
-                      </p>
-                    </div>
-                  </div>
-                );
-              })}
-
-              {typing ? (
-                <div className="flex justify-start">
-                  <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-3.5 py-3 shadow-sm">
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#1C4B9A]/70 [animation-delay:-0.2s]" />
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#1C4B9A]/70 [animation-delay:-0.1s]" />
-                    <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#1C4B9A]/70" />
-                  </div>
-                </div>
-              ) : null}
-
-              {choices.length ? (
-                <div className="flex flex-wrap gap-2 pt-1">
-                  {choices.map((choice) => (
-                    <button
-                      key={choice.id}
-                      type="button"
-                      onClick={() => void pickChoice(choice)}
-                      className="max-w-full rounded-2xl border border-[#1C4B9A]/20 bg-white px-3 py-2 text-left text-[12px] leading-snug text-[#000364] shadow-sm transition hover:border-[#1C4B9A] hover:bg-[#1C4B9A] hover:text-white"
-                    >
-                      <span className="block">{choice.label}</span>
-                      {choice.detail ? (
-                        <span className="mt-0.5 block text-[13px] font-semibold">{choice.detail}</span>
-                      ) : null}
-                    </button>
-                  ))}
-                </div>
-              ) : null}
-            </div>
-
-            <form
-              className="border-t border-[#1C4B9A]/10 bg-white px-3 py-2.5"
-              onSubmit={(event) => {
-                event.preventDefault();
-                void sendDraft();
-              }}
-            >
-              {stage === "phone" ? (
-                <label className="mb-2 block">
-                  <span className="sr-only">Country code</span>
-                  <select
-                    value={countryCode}
-                    onChange={(event) => setCountryCode(event.target.value)}
-                    className="w-full rounded-xl border border-black/10 bg-[#F5F6FB] px-3 py-2 text-sm text-[#000364] outline-none"
-                  >
-                    {COUNTRY_CODES.map((country) => (
-                      <option key={country.code} value={country.code}>
-                        {country.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              ) : null}
-              <div className="flex items-center gap-2">
-                <input
-                  ref={inputRef}
-                  type={stage === "email" ? "email" : stage === "phone" ? "tel" : "text"}
-                  value={draft}
-                  disabled={!composerOpen}
-                  onChange={(event) => {
-                    setDraft(event.target.value);
-                    if (error) setError("");
-                  }}
-                  placeholder={composerOpen ? placeholder : "Ask a question"}
-                  className="min-w-0 flex-1 rounded-full border border-black/10 bg-[#F5F6FB] px-4 py-2.5 text-sm text-[#000364] outline-none placeholder:text-[#000364]/35 disabled:opacity-60"
-                />
-                <button
-                  type="submit"
-                  disabled={!composerOpen || !draft.trim()}
-                  aria-label="Send message"
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#1C4B9A] text-white transition hover:bg-[#163E82] disabled:opacity-40"
-                >
-                  <Send className="h-4 w-4" />
-                </button>
-              </div>
-              {error ? <p className="mt-1.5 px-1 text-xs text-red-600">{error}</p> : null}
-            </form>
-          </section>
-        ) : null}
-
+    <>
+      {open ? (
         <button
           type="button"
-          onClick={open ? closeChat : openChat}
-          aria-label={open ? "Close chat" : "Open enquiry chat"}
-          aria-expanded={open}
-          className="grid h-14 w-14 place-items-center rounded-full bg-[#000364] text-white shadow-[0_12px_28px_rgba(0,3,100,0.28)] transition hover:bg-[#1C4B9A] active:scale-95"
+          aria-label="Close chat"
+          onClick={closeChat}
+          className="fixed inset-0 z-[58] bg-[#000364]/45 md:hidden"
+        />
+      ) : null}
+
+      {open ? (
+        <section
+          role="dialog"
+          aria-modal="true"
+          aria-label="Skytech Ghana enquiry chat"
+          className="fixed z-[60] flex flex-col overflow-hidden rounded-[1.35rem] border border-[#1C4B9A]/15 bg-[#F5F6FB] shadow-[0_22px_60px_rgba(0,3,100,0.22)] inset-x-3 top-[5.15rem] bottom-[max(0.75rem,env(safe-area-inset-bottom))] md:inset-auto md:bottom-5 md:right-5 md:top-auto md:h-[min(36rem,calc(100dvh-6.25rem))] md:w-[24.5rem]"
         >
-          {open ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
+          <header className="flex items-center gap-3 bg-[#000364] px-4 py-3 text-white">
+            <button
+              type="button"
+              onClick={closeChat}
+              onPointerDown={pressIcon}
+              onPointerUp={releaseIcon}
+              onPointerCancel={releaseIcon}
+              onPointerLeave={releaseIcon}
+              aria-label="Close chat"
+              className="touch-manipulation"
+            >
+              <ChatbotAvatar
+                size={42}
+                online
+                mood={iconPressed ? "pressed" : typing ? "talking" : iconMood}
+              />
+            </button>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-semibold">Skytech Ghana</p>
+              <p className="text-[11px] text-white/70">
+                {typing ? "Checking our answers…" : "Ask a question or start an enquiry"}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={closeChat}
+              aria-label="Close chat"
+              className="grid h-9 w-9 place-items-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </header>
+
+          <div ref={threadRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto px-3 py-4">
+            {messages.map((message) => {
+              const mine = message.from === "user";
+              return (
+                <div
+                  key={message.id}
+                  className={`flex items-end gap-2 ${mine ? "justify-end" : "justify-start"}`}
+                >
+                  {mine ? null : (
+                    <ChatbotAvatar
+                      size={28}
+                      mood={
+                        message.id === messages[messages.length - 1]?.id && iconMood === "reply"
+                          ? "reply"
+                          : "idle"
+                      }
+                    />
+                  )}
+                  <div
+                    className={`max-w-[82%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed shadow-sm ${
+                      mine
+                        ? "rounded-br-md bg-[#1C4B9A] text-white"
+                        : "rounded-bl-md bg-white text-[#000364]"
+                    }`}
+                  >
+                    <p className="whitespace-pre-wrap">{message.text}</p>
+                    <p className={`mt-1 text-[10px] ${mine ? "text-white/65" : "text-[#000364]/40"}`}>
+                      {clock(message.at)}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+
+            {typing ? (
+              <div className="flex items-end gap-2">
+                <ChatbotAvatar size={28} mood="talking" />
+                <div className="flex items-center gap-1 rounded-2xl rounded-bl-md bg-white px-3.5 py-3 shadow-sm">
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#1C4B9A]/70 [animation-delay:-0.2s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#1C4B9A]/70 [animation-delay:-0.1s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-[#1C4B9A]/70" />
+                </div>
+              </div>
+            ) : null}
+
+            {choices.length ? (
+              <div className="grid gap-2 pt-1 pl-9">
+                {choices.map((choice) => (
+                  <button
+                    key={choice.id}
+                    type="button"
+                    onClick={() => void pickChoice(choice)}
+                    className="w-full rounded-2xl border border-[#1C4B9A]/20 bg-white px-3.5 py-2.5 text-left text-[13px] leading-snug text-[#000364] shadow-sm transition hover:border-[#1C4B9A] hover:bg-[#1C4B9A] hover:text-white"
+                  >
+                    <span className="flex items-center justify-between gap-3">
+                      <span>{choice.label}</span>
+                      {choice.detail ? (
+                        <span className="shrink-0 text-[13px] font-semibold">{choice.detail}</span>
+                      ) : null}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          <form
+            className="border-t border-[#1C4B9A]/10 bg-white px-3 py-2.5"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void sendDraft();
+            }}
+          >
+            {stage === "phone" ? (
+              <label className="mb-2 block">
+                <span className="sr-only">Country code</span>
+                <select
+                  value={countryCode}
+                  onChange={(event) => setCountryCode(event.target.value)}
+                  className="w-full rounded-xl border border-black/10 bg-[#F5F6FB] px-3 py-2 text-sm text-[#000364] outline-none"
+                >
+                  {COUNTRY_CODES.map((country) => (
+                    <option key={country.code} value={country.code}>
+                      {country.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+            <div className="flex items-center gap-2">
+              <input
+                ref={inputRef}
+                type={stage === "email" ? "email" : stage === "phone" ? "tel" : "text"}
+                value={draft}
+                disabled={!composerOpen}
+                onChange={(event) => {
+                  setDraft(event.target.value);
+                  if (error) setError("");
+                }}
+                placeholder={composerOpen ? placeholder : "Ask a question"}
+                className="min-w-0 flex-1 rounded-full border border-black/10 bg-[#F5F6FB] px-4 py-2.5 text-sm text-[#000364] outline-none placeholder:text-[#000364]/35 disabled:opacity-60"
+              />
+              <button
+                type="submit"
+                disabled={!composerOpen || !draft.trim()}
+                aria-label="Send message"
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#1C4B9A] text-white transition hover:bg-[#163E82] disabled:opacity-40"
+              >
+                <Send className="h-4 w-4" />
+              </button>
+            </div>
+            {error ? <p className="mt-1.5 px-1 text-xs text-red-600">{error}</p> : null}
+          </form>
+        </section>
+      ) : (
+        <button
+          type="button"
+          onClick={openChat}
+          onPointerDown={pressIcon}
+          onPointerUp={releaseIcon}
+          onPointerCancel={releaseIcon}
+          onPointerLeave={releaseIcon}
+          aria-label="Open enquiry chat"
+          aria-expanded={false}
+          className={`chatbot-fab fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] grid h-16 w-16 touch-manipulation place-items-center overflow-visible bg-transparent sm:right-5 ${
+            iconPressed ? "chatbot-fab-pressed" : "chatbot-fab-idle"
+          }`}
+        >
+          <ChatbotAvatar size={64} mood={iconPressed ? "pressed" : "idle"} />
         </button>
-      </div>
-    </div>
+      )}
+    </>
   );
 }
