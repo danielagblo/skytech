@@ -120,7 +120,8 @@ function looksLikeQuestion(value: string) {
   const text = value.trim();
   if (!text) return false;
   if (text.endsWith("?")) return true;
-  return /^(how|what|where|when|why|who|which|can|do|does|is|are|will|would)\b/i.test(text);
+  if (/^(hi|hello|hey|thanks|thank you|help)\b/i.test(text)) return true;
+  return /^(how|what|where|when|why|who|which|can|do|does|is|are|will|would|need|want)\b/i.test(text);
 }
 
 type ChatbotMood = "idle" | "pressed" | "talking" | "reply";
@@ -208,7 +209,6 @@ export default function ChatFab({
   const [industry, setIndustry] = useState<LeadIndustry | null>(null);
 
   const threadRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const runId = useRef(0);
   const started = useRef(false);
   const claimRef = useRef<DiscountClaimPayload | null>(null);
@@ -272,11 +272,6 @@ export default function ChatFab({
     if (!node) return;
     node.scrollTop = node.scrollHeight;
   }, [messages, typing, choices, open]);
-
-  useEffect(() => {
-    if (!composerOpen) return;
-    inputRef.current?.focus();
-  }, [composerOpen, stage]);
 
   useEffect(() => {
     if (!open) return;
@@ -622,7 +617,13 @@ export default function ChatFab({
       const response = await fetch("/api/chat/answer", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question }),
+        body: JSON.stringify({
+          question,
+          history: messages
+            .filter((item) => item.from === "user")
+            .slice(-4)
+            .map((item) => item.text),
+        }),
       });
       const data = (await response.json()) as {
         answer?: string;
@@ -861,7 +862,6 @@ export default function ChatFab({
             ) : null}
             <div className="flex items-center gap-2">
               <input
-                ref={inputRef}
                 type={stage === "email" ? "email" : stage === "phone" ? "tel" : "text"}
                 value={draft}
                 disabled={!composerOpen}
@@ -892,12 +892,16 @@ export default function ChatFab({
           onPointerUp={releaseIcon}
           onPointerCancel={releaseIcon}
           onPointerLeave={releaseIcon}
-          aria-label="Open enquiry chat"
+          aria-label="Open enquiry chat. Can I take your order? Takes only 5 seconds."
           aria-expanded={false}
-          className={`chatbot-fab fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] grid h-16 w-16 touch-manipulation place-items-center overflow-visible bg-transparent sm:right-5 ${
+          className={`chatbot-fab fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex max-w-[calc(100vw-1.5rem)] touch-manipulation flex-col items-end gap-1.5 overflow-visible bg-transparent sm:right-5 sm:flex-row sm:items-end sm:gap-2 ${
             iconPressed ? "chatbot-fab-pressed" : "chatbot-fab-idle"
           }`}
         >
+          <span className="chatbot-fab-prompt">
+            <span className="chatbot-fab-prompt-title">Can I take your order?</span>
+            <span className="chatbot-fab-prompt-note">Takes only 5 seconds.</span>
+          </span>
           <ChatbotAvatar size={64} mood={iconPressed ? "pressed" : "idle"} />
         </button>
       )}

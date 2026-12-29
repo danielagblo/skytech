@@ -584,6 +584,87 @@ html.home-scroll-hold #home-load {
   transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
+.chatbot-fab-prompt {
+  position: relative;
+  display: flex;
+  max-width: 12.75rem;
+  flex-direction: column;
+  gap: 0.12rem;
+  border: 1px solid rgba(0, 3, 100, 0.08);
+  border-radius: 1.05rem 1.05rem 0.4rem 1.05rem;
+  background: #fff;
+  padding: 0.62rem 0.85rem 0.68rem;
+  color: #000364;
+  text-align: left;
+  box-shadow: 0 14px 32px rgba(0, 3, 100, 0.14);
+  animation: chatbot-prompt-in 0.45s ease-out;
+}
+
+.chatbot-fab-prompt::after {
+  content: "";
+  position: absolute;
+  right: 1.15rem;
+  bottom: -6px;
+  width: 12px;
+  height: 12px;
+  border-right: 1px solid rgba(0, 3, 100, 0.08);
+  border-bottom: 1px solid rgba(0, 3, 100, 0.08);
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.chatbot-fab-prompt-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+
+.chatbot-fab-prompt-note {
+  color: rgba(0, 3, 100, 0.52);
+  font-size: 0.7rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+@media (min-width: 640px) {
+  .chatbot-fab-prompt {
+    max-width: 13.75rem;
+    margin-bottom: 0.85rem;
+    border-radius: 1.1rem 1.1rem 0.4rem 1.1rem;
+    padding: 0.7rem 0.95rem 0.74rem;
+  }
+
+  .chatbot-fab-prompt::after {
+    top: auto;
+    right: -6px;
+    bottom: 1.05rem;
+    border-right: 1px solid rgba(0, 3, 100, 0.08);
+    border-bottom: 0;
+    border-top: 1px solid rgba(0, 3, 100, 0.08);
+    transform: rotate(45deg);
+  }
+
+  .chatbot-fab-prompt-title {
+    font-size: 0.875rem;
+  }
+
+  .chatbot-fab-prompt-note {
+    font-size: 0.75rem;
+  }
+}
+
+@keyframes chatbot-prompt-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .chatbot-fab-idle {
   animation: chatbot-idle 2.6s ease-in-out infinite;
 }
@@ -692,7 +773,8 @@ html.home-scroll-hold #home-load {
   .chatbot-pole,
   .chatbot-avatar-talking .chatbot-pole,
   .chatbot-avatar-reply .chatbot-pole,
-  .chatbot-avatar-pressed .chatbot-pole {
+  .chatbot-avatar-pressed .chatbot-pole,
+  .chatbot-fab-prompt {
     animation: none !important;
   }
 }

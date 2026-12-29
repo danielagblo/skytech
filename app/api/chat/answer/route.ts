@@ -2,8 +2,11 @@ import { answerChatQuestion } from "@/lib/chat-knowledge";
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { question?: unknown };
+    const body = (await request.json()) as { question?: unknown; history?: unknown };
     const question = typeof body.question === "string" ? body.question.trim() : "";
+    const history = Array.isArray(body.history)
+      ? body.history.filter((item): item is string => typeof item === "string").slice(-6)
+      : [];
 
     if (!question) {
       return Response.json({ error: "Question is required." }, { status: 400 });
@@ -12,12 +15,12 @@ export async function POST(request: Request) {
       return Response.json({ error: "Question is too long." }, { status: 400 });
     }
 
-    const hit = await answerChatQuestion(question);
+    const hit = await answerChatQuestion(question, history);
     if (!hit) {
       return Response.json({
         found: false,
         answer:
-          "I could not find that in our published answers. You can ask another question, or continue the enquiry.",
+          "I can help with websites, SEO, CRM, prices, and how to start. Ask one of those, or choose a service below.",
       });
     }
 
