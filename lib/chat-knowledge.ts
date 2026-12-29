@@ -223,17 +223,21 @@ const SYNONYMS: Record<string, string[]> = {
   app: ["android", "ios", "mobileapp"],
 };
 
+function addUnique(list: string[], value: string) {
+  if (list.indexOf(value) === -1) list.push(value);
+}
+
 function expandTokens(queryTokens: string[]) {
-  const expanded = new Set(queryTokens);
+  const expanded = queryTokens.slice();
   for (const token of queryTokens) {
     for (const [canon, alts] of Object.entries(SYNONYMS)) {
       if (token === canon || alts.includes(token)) {
-        expanded.add(canon);
-        for (const alt of alts) expanded.add(alt);
+        addUnique(expanded, canon);
+        for (const alt of alts) addUnique(expanded, alt);
       }
     }
   }
-  return [...expanded];
+  return expanded;
 }
 
 function editDistance(a: string, b: string) {
@@ -254,10 +258,11 @@ function editDistance(a: string, b: string) {
   return row[b.length];
 }
 
-function fuzzyHas(haystackTokens: Set<string>, token: string) {
-  if (haystackTokens.has(token)) return true;
+function fuzzyHas(haystackTokens: string[], token: string) {
+  if (haystackTokens.indexOf(token) !== -1) return true;
   if (token.length < 5) return false;
-  for (const word of haystackTokens) {
+  for (let index = 0; index < haystackTokens.length; index += 1) {
+    const word = haystackTokens[index];
     if (word.length < 5) continue;
     if (editDistance(token, word) <= 1) return true;
   }
@@ -315,7 +320,7 @@ function withHistory(question: string, history: string[]) {
 
 function scoreItem(query: string, queryTokens: string[], item: KnowledgeItem, intent: string) {
   const question = item.question.toLowerCase();
-  const haystackTokens = new Set(tokens(item.haystack));
+  const haystackTokens = tokens(item.haystack);
   let score = 0;
 
   if (question === query) score += 20;
