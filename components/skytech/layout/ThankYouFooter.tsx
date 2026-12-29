@@ -32,6 +32,9 @@ export default function ThankYouFooter({
   const websiteHost = "skytechghana.com";
   const websiteHref = "https://skytechghana.com";
   const phoneHref = `tel:${contactPhone.replace(/[^\d+]/g, "")}`;
+  const mapEmbedSrc =
+    "https://maps.google.com/maps?cid=2569549115196442997&z=16&output=embed";
+  const mapHref = "https://www.google.com/maps?cid=2569549115196442997";
 
   const contacts = [
     { label: contactPhone, href: phoneHref, Icon: Phone, external: false },
@@ -57,7 +60,7 @@ export default function ThankYouFooter({
 
           if (reduce) {
             gsap.set(
-              ["[data-ft-brand]", "[data-ft-rule]", "[data-ft-thanks]", "[data-ft-aside]", "[data-ft-item]", "[data-ft-bottom]"],
+              ["[data-ft-brand]", "[data-ft-rule]", "[data-ft-thanks]", "[data-ft-aside]", "[data-ft-item]", "[data-ft-map]", "[data-ft-bottom]"],
               { clearProps: "all", opacity: 1, y: 0, x: 0, scaleX: 1 },
             );
             return;
@@ -87,6 +90,7 @@ export default function ThankYouFooter({
               },
               0.34,
             )
+            .from("[data-ft-map]", { opacity: 0, y: mobile ? 10 : 14, duration: 0.4 }, 0.48)
             .from("[data-ft-bottom]", { opacity: 0, y: 8, duration: 0.4 }, 0.55);
         },
       );
@@ -148,22 +152,44 @@ export default function ThankYouFooter({
             </p>
           </div>
 
-          <ul className="grid gap-1 sm:gap-2 md:justify-self-end md:space-y-1 md:pb-2">
-            {contacts.map(({ label, href, Icon, external }) => (
-              <li key={label} data-ft-item>
-                <a
-                  href={href}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-                  className="group flex min-h-11 items-center gap-3 rounded-xl px-1 py-2 text-[13px] text-[#000364] transition hover:text-[#1C4B9A] active:bg-[#1C4B9A]/[0.06] sm:min-h-0 sm:rounded-none sm:px-0 sm:py-1.5 sm:text-sm md:text-[15px]"
-                >
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#1C4B9A] text-white transition group-hover:scale-105 group-hover:bg-[#163E82] sm:h-8 sm:w-8">
-                    <Icon className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden />
-                  </span>
-                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">{label}</span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="md:justify-self-end md:pb-2">
+            <ul className="grid gap-1 sm:gap-2 md:space-y-1">
+              {contacts.map(({ label, href, Icon, external }) => (
+                <li key={label} data-ft-item>
+                  <a
+                    href={href}
+                    {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                    className="group flex min-h-11 items-center gap-3 rounded-xl px-1 py-2 text-[13px] text-[#000364] transition hover:text-[#1C4B9A] active:bg-[#1C4B9A]/[0.06] sm:min-h-0 sm:rounded-none sm:px-0 sm:py-1.5 sm:text-sm md:text-[15px]"
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#1C4B9A] text-white transition group-hover:scale-105 group-hover:bg-[#163E82] sm:h-8 sm:w-8">
+                      <Icon className="h-3.5 w-3.5" strokeWidth={2.2} aria-hidden />
+                    </span>
+                    <span className="min-w-0 break-words [overflow-wrap:anywhere]">{label}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <div
+              data-ft-map
+              className="mt-4 overflow-hidden rounded-2xl border border-[#1C4B9A]/20 bg-[#F5F6FB] sm:mt-5"
+            >
+              <iframe
+                title="Skytech Ghana location on Google Maps"
+                src={mapEmbedSrc}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-36 w-full border-0 sm:h-40 md:h-36 md:w-[18.5rem]"
+              />
+              <a
+                href={mapHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block px-3 py-2 text-[11px] font-medium text-[#1C4B9A] transition hover:text-[#163E82] sm:text-xs"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
         </div>
 
         <nav aria-label="Guides" className="mt-8 border-t border-[#1C4B9A]/20 pt-4 sm:mt-12 md:mt-16">
