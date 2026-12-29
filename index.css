@@ -550,6 +550,24 @@ html.home-scroll-hold #home-load {
   transition: transform 0.16s ease;
 }
 
+.chatbot-pole {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: chatbot-pole-shake 1.7s ease-in-out infinite;
+}
+
+.chatbot-avatar-talking .chatbot-pole {
+  animation: chatbot-pole-talk 0.42s ease-in-out infinite;
+}
+
+.chatbot-avatar-reply .chatbot-pole {
+  animation: chatbot-pole-reply 0.55s ease-out;
+}
+
+.chatbot-avatar-pressed .chatbot-pole {
+  animation: chatbot-pole-press 0.28s ease-out;
+}
+
 .chatbot-avatar-pressed {
   transform: scale(0.9);
 }
@@ -610,10 +628,71 @@ html.home-scroll-hold #home-load {
   }
 }
 
+@keyframes chatbot-pole-shake {
+  0%,
+  62%,
+  100% {
+    transform: rotate(0deg);
+  }
+  70% {
+    transform: rotate(-16deg);
+  }
+  78% {
+    transform: rotate(14deg);
+  }
+  86% {
+    transform: rotate(-9deg);
+  }
+  93% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes chatbot-pole-talk {
+  0%,
+  100% {
+    transform: rotate(-12deg);
+  }
+  50% {
+    transform: rotate(12deg);
+  }
+}
+
+@keyframes chatbot-pole-reply {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-18deg);
+  }
+  55% {
+    transform: rotate(16deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes chatbot-pole-press {
+  0% {
+    transform: rotate(0deg);
+  }
+  40% {
+    transform: rotate(-14deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .chatbot-avatar-talking,
   .chatbot-avatar-reply,
-  .chatbot-fab-idle {
+  .chatbot-fab-idle,
+  .chatbot-pole,
+  .chatbot-avatar-talking .chatbot-pole,
+  .chatbot-avatar-reply .chatbot-pole,
+  .chatbot-avatar-pressed .chatbot-pole {
     animation: none !important;
   }
 }

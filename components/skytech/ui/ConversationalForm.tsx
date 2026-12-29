@@ -53,6 +53,40 @@ export function ChoiceList<T extends string>({
   );
 }
 
+export function MultiChoiceList<T extends string>({
+  options,
+  values,
+  onToggle,
+}: {
+  options: readonly T[];
+  values: readonly T[];
+  onToggle: (value: T) => void;
+}) {
+  return (
+    <div className="space-y-2.5">
+      {options.map((option) => {
+        const active = values.includes(option);
+        return (
+          <button
+            key={option}
+            type="button"
+            aria-pressed={active}
+            onClick={() => onToggle(option)}
+            className={`flex w-full items-start justify-between gap-3 rounded-2xl border px-4 py-3.5 text-left text-sm leading-snug transition ${
+              active
+                ? "border-[#1C4B9A] bg-[#1C4B9A] font-medium text-white"
+                : "border-black/10 bg-white text-[#000364] hover:border-[#000364]"
+            }`}
+          >
+            <span>{option}</span>
+            {active && <span aria-hidden="true">✓</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export function ConversationalForm({
   steps,
   index,

@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { Send, X } from "lucide-react";
 import { LEAD_INDUSTRIES, LEAD_SERVICES } from "@/lib/crm-options";
@@ -140,15 +139,33 @@ function ChatbotAvatar({
       className={`chatbot-avatar chatbot-avatar-${mood} relative inline-flex shrink-0`}
       style={{ width: size, height: size }}
     >
-      <span className="relative block h-full w-full">
-        <Image
-          src="/images/chatbot-avatar.png"
-          alt=""
-          fill
-          sizes={`${size}px`}
-          className="pointer-events-none object-contain drop-shadow-[0_8px_16px_rgba(0,3,100,0.28)]"
+      <svg
+        viewBox="0 0 64 64"
+        className="pointer-events-none h-full w-full overflow-visible drop-shadow-[0_8px_16px_rgba(0,3,100,0.28)]"
+        aria-hidden="true"
+      >
+        <g className="chatbot-pole">
+          <rect x="30.4" y="8.2" width="3.2" height="9.4" rx="1.6" fill="#0F3066" />
+          <circle cx="32" cy="6.4" r="3.3" fill="#11316C" />
+        </g>
+        <rect x="6.5" y="27.5" width="8.5" height="14" rx="4.2" fill="#163B82" />
+        <rect x="49" y="27.5" width="8.5" height="14" rx="4.2" fill="#163B82" />
+        <path
+          d="M14.5 33.5c0-11.2 7.8-18.8 17.5-18.8s17.5 7.6 17.5 18.8v3.2H14.5v-3.2z"
+          fill="#163B82"
         />
-      </span>
+        <rect x="13.5" y="32.5" width="37" height="22.5" rx="11" fill="#386DCB" />
+        <circle cx="24.2" cy="42.2" r="2.5" fill="#fff" />
+        <circle cx="39.8" cy="42.2" r="2.5" fill="#fff" />
+        <path
+          d="M26.2 48.4c1.7 1.8 3.6 2.6 5.8 2.6s4.1-.8 5.8-2.6"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+        />
+        <rect x="24.5" y="54.2" width="15" height="4.2" rx="2.1" fill="#032A6F" />
+      </svg>
       {online ? (
         <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[#000364] bg-emerald-400" />
       ) : null}
@@ -167,7 +184,7 @@ export default function ChatFab({
   const { openDiscountClaim } = useDiscountClaim();
   const whatsappNumber = whatsapp || WHATSAPP_NUMBER;
   const pathService = serviceFromPath(pathname);
-  const hide = pathname === "/landing" || pathname === "/forms";
+  const hide = pathname === "/landing" || pathname === "/forms" || pathname === "/contact";
 
   const [open, setOpen] = useState(false);
   const [typing, setTyping] = useState(false);
@@ -229,6 +246,9 @@ export default function ChatFab({
     if (stage === "industry") {
       return LEAD_INDUSTRIES.map((item) => ({ id: item, label: item }));
     }
+    if (stage === "email") {
+      return [{ id: "skip-email", label: "Skip" }];
+    }
     return [];
   }, [budgetList.offers, problems, sending, stage, typing]);
 
@@ -244,7 +264,7 @@ export default function ChatFab({
         : stage === "phone"
           ? "Type your number, or ask a question"
           : stage === "email"
-            ? "Type your email, or ask a question"
+            ? "Type your email, or skip"
             : "Ask a question";
 
   useEffect(() => {
@@ -438,7 +458,7 @@ export default function ChatFab({
       "Hi Skytech Ghana, I'd like to chat about your services.",
       "",
       `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
+      email.trim() ? `Email: ${email.trim()}` : null,
       `Contact: ${fullPhone}`,
       `Company: ${company.trim()}`,
       `Industry: ${chosenIndustry}`,
@@ -446,7 +466,9 @@ export default function ChatFab({
       problemNote,
       budgetNote,
       timingNote,
-    ].join("\n");
+    ]
+      .filter(Boolean)
+      .join("\n");
     const source = window.location.pathname;
 
     trackGtagLead({
@@ -577,6 +599,15 @@ export default function ChatFab({
       const chosen = choice.id as LeadIndustry;
       setIndustry(chosen);
       await afterUser(choice.label, () => submitLead(chosen, token));
+      return;
+    }
+
+    if (stage === "email" && choice.id === "skip-email") {
+      setEmail("");
+      await afterUser("Skip", async () => {
+        const ok = await agentSay("Which industry is this for?", token);
+        if (ok) setStage("industry");
+      });
     }
   };
 
@@ -614,7 +645,7 @@ export default function ChatFab({
               ? "What company is this for?"
               : stage === "phone"
                 ? "What number can we reach you on?"
-                : "What is your email?";
+                : "What is your email? You can skip this.";
         await agentSay(prompt, token);
       }
     } catch {
@@ -669,7 +700,7 @@ export default function ChatFab({
       }
       setPhone(digits);
       await afterUser(`${countryCode} ${digits}`, async () => {
-        const ok = await agentSay("What is your email?", token);
+        const ok = await agentSay("What is your email? You can skip this.", token);
         if (ok) setStage("email");
       });
       return;

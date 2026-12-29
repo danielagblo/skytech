@@ -309,23 +309,52 @@ function crmBudgets(): ContactBudgetList {
   };
 }
 
+function problemList(problem: string | readonly string[] | null): string[] {
+  if (!problem) return [];
+  return (Array.isArray(problem) ? problem : [problem]).filter(Boolean);
+}
+
+function highestOfferTotal(list: ContactBudgetList) {
+  return Math.max(...list.offers.map((offer) => offer.total ?? 0), 0);
+}
+
+function combinedProblemBudgets(
+  problems: string[],
+  lookup: (problem: string) => ContactBudgetList | null,
+): ContactBudgetList | null {
+  const lists = problems
+    .map((problem) => lookup(problem))
+    .filter((list): list is ContactBudgetList => Boolean(list?.offers.length));
+  if (!lists.length) return null;
+  if (lists.length === 1) return lists[0];
+  const chosen = lists.reduce((best, current) =>
+    highestOfferTotal(current) > highestOfferTotal(best) ? current : best,
+  );
+  return {
+    ...chosen,
+    hint: "You selected more than one problem. Choose the budget for this combined fix.",
+  };
+}
+
 export function contactBudgetsFor(
   service: (typeof LEAD_SERVICES)[number] | null,
-  problem: string | null,
+  problem: string | readonly string[] | null,
   _menus: ServiceMenu[],
   fallbackMenu: ServiceMenu | null,
 ): ContactBudgetList {
-  if (service === "Website + SEO" && problem) {
-    const mapped = websiteProblemBudgets(problem);
+  const problems = problemList(problem);
+
+  if (service === "Website + SEO" && problems.length) {
+    const mapped = combinedProblemBudgets(problems, websiteProblemBudgets);
     if (mapped?.offers.length) return mapped;
   }
 
-  if (service === "SEO" && problem) {
-    const mapped = seoProblemBudgets(problem);
+  if (service === "SEO" && problems.length) {
+    const mapped = combinedProblemBudgets(problems, seoProblemBudgets);
     if (mapped?.offers.length) return mapped;
   }
 
-  if (service === "Customers management software (CRM)" && problem) {
+  if (service === "Customers management software (CRM)" && problems.length) {
     return crmBudgets();
   }
 

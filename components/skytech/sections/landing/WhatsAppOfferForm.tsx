@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChoiceList, ConversationalForm, type ConversationalStep } from "@/components/skytech/ui/ConversationalForm";
+import { ChoiceList, ConversationalForm, MultiChoiceList, type ConversationalStep } from "@/components/skytech/ui/ConversationalForm";
 import { LEAD_INDUSTRIES, LEAD_SERVICES } from "@/lib/crm-options";
 import { SERVICE_PROBLEMS } from "@/lib/service-problems";
 import { contactBudgetsFor } from "@/lib/contact-budgets";
@@ -69,6 +69,10 @@ function emailOk(value: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
 }
 
+function emailReady(value: string) {
+  return !value.trim() || emailOk(value);
+}
+
 function money(amount: number) {
   return `GH₵${amount.toLocaleString("en-GH")}`;
 }
@@ -123,7 +127,7 @@ function WhatsAppOfferForm({
   const [offering, setOffering] = useState<(typeof LEAD_SERVICES)[number] | null>(
     initialService ?? null,
   );
-  const [problem, setProblem] = useState<string | null>(null);
+  const [problems, setProblems] = useState<string[]>([]);
   const [budgetId, setBudgetId] = useState<string | null>(null);
   const [timing, setTiming] = useState<(typeof FIX_TIMING_OPTIONS)[number] | null>(null);
   const [activity, setActivity] = useState("");
@@ -135,21 +139,21 @@ function WhatsAppOfferForm({
   const phoneOk = phoneDigits.length >= 7;
   const fullPhone = `${countryCode}${phoneDigits}`;
   const serviceProblems = offering ? SERVICE_PROBLEMS[offering] : null;
-  const selectedProblem =
-    serviceProblems?.problems.find((item) => item.problem === problem) ?? null;
+  const selectedProblems =
+    serviceProblems?.problems.filter((item) => problems.includes(item.problem)) ?? [];
   const serviceMenu = offering ? menuForService(offering, menus) : null;
-  const budgetList = contactBudgetsFor(offering, problem, menus, serviceMenu);
+  const budgetList = contactBudgetsFor(offering, problems, menus, serviceMenu);
   const selectedBudget =
     budgetList.offers.find((offer) => offer.id === budgetId) ?? null;
   const budgetLabel = selectedBudget ? formatOfferPrice(selectedBudget) : "";
   const isValid = Boolean(
     name.trim() &&
-      emailOk(email) &&
+      emailReady(email) &&
       phoneOk &&
       company.trim() &&
       industry &&
       offering &&
-      (!contactFlow || (selectedProblem && selectedBudget && timing)),
+      (!contactFlow || (selectedProblems.length && selectedBudget && timing)),
   );
   const advance = () => setStep((current) => current + 1);
 
@@ -173,7 +177,7 @@ function WhatsAppOfferForm({
         value={email}
         autoComplete="email"
         onChange={(event) => setEmail(event.target.value)}
-        placeholder="name@company.com"
+        placeholder="Optional"
         className={fieldClass}
       />
       {email.trim() && !emailOk(email) && (
@@ -231,7 +235,7 @@ function WhatsAppOfferForm({
       value={offering}
       onChange={(value) => {
         setOffering(value);
-        setProblem(null);
+        setProblems([]);
         setBudgetId(null);
         if (fieldsPerStep === 1 || contactFlow) advance();
       }}
@@ -283,7 +287,7 @@ function WhatsAppOfferForm({
         {phoneField}
       </label>
       <label className="block min-w-0">
-        <span className="mb-2 block text-sm font-medium text-[#000364]">Email</span>
+        <span className="mb-2 block text-sm font-medium text-[#000364]">Email (optional)</span>
         {emailField}
       </label>
     </div>
@@ -299,7 +303,8 @@ function WhatsAppOfferForm({
     {
       id: "email",
       question: "What is your email?",
-      valid: emailOk(email),
+      hint: "Optional. Leave it blank if you prefer.",
+      valid: emailReady(email),
       body: emailField,
     },
     {
@@ -350,19 +355,20 @@ function WhatsAppOfferForm({
       id: "problem",
       question: "Your Problem?",
       hint: serviceProblems
-        ? `${serviceProblems.title}. Choose the problem you want fixed.`
-        : "Choose the problem you want fixed.",
-      valid: Boolean(selectedProblem),
-      hideContinue: true,
+        ? `${serviceProblems.title}. Select every problem you want fixed.`
+        : "Select every problem you want fixed.",
+      valid: selectedProblems.length > 0,
       body: serviceProblems ? (
-        <ChoiceList
-          accent="emerald"
+        <MultiChoiceList
           options={serviceProblems.problems.map((item) => item.problem)}
-          value={problem}
-          onChange={(value) => {
-            setProblem(value);
+          values={problems}
+          onToggle={(value) => {
+            setProblems((current) =>
+              current.includes(value)
+                ? current.filter((item) => item !== value)
+                : [...current, value],
+            );
             setBudgetId(null);
-            advance();
           }}
         />
       ) : null,
@@ -370,18 +376,30 @@ function WhatsAppOfferForm({
     {
       id: "fix",
       question: "Our fix?",
-      hint: selectedProblem?.problem,
-      valid: Boolean(selectedProblem),
+      hint:
+        selectedProblems.length > 1
+          ? "The fixes for the problems you selected."
+          : selectedProblems[0]?.problem,
+      valid: selectedProblems.length > 0,
       continueLabel: "Confirm budget",
-      body: selectedProblem ? (
-        <ul className="space-y-2.5 text-sm leading-relaxed text-[#000364]">
-          {selectedProblem.fixes.map((fix) => (
-            <li key={fix} className="flex gap-2">
-              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C4B9A]" aria-hidden />
-              <span>{fix}</span>
-            </li>
+      body: selectedProblems.length ? (
+        <div className="space-y-5">
+          {selectedProblems.map((item) => (
+            <div key={item.slug}>
+              {selectedProblems.length > 1 ? (
+                <p className="mb-2 text-sm font-medium text-[#000364]">{item.problem}</p>
+              ) : null}
+              <ul className="space-y-2.5 text-sm leading-relaxed text-[#000364]">
+                {item.fixes.map((fix) => (
+                  <li key={fix} className="flex gap-2">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#1C4B9A]" aria-hidden />
+                    <span>{fix}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       ) : null,
     },
     {
@@ -432,8 +450,8 @@ function WhatsAppOfferForm({
     {
       id: "details",
       question: "Your details",
-      hint: "Share your name, company, contact, and email.",
-      valid: Boolean(name.trim()) && Boolean(company.trim()) && phoneOk && emailOk(email),
+      hint: "Share your name, company, and contact. Email is optional.",
+      valid: Boolean(name.trim()) && Boolean(company.trim()) && phoneOk && emailReady(email),
       body: detailsField,
     },
     {
@@ -466,12 +484,12 @@ function WhatsAppOfferForm({
     const chosenIndustry = industryOverride ?? industry;
     const ready = Boolean(
       name.trim() &&
-        emailOk(email) &&
+        emailReady(email) &&
         phoneOk &&
         company.trim() &&
         chosenIndustry &&
         offering &&
-        (!contactFlow || (selectedProblem && selectedBudget && timing)),
+        (!contactFlow || (selectedProblems.length && selectedBudget && timing)),
     );
     if (!ready || sending) return;
     setSending(true);
@@ -480,7 +498,11 @@ function WhatsAppOfferForm({
       ? `Hi Skytech Ghana, I'd like to select the *${packageName}${packagePrice ? ` (${packagePrice})` : ""}*.\n`
       : `Hi Skytech Ghana, I'd like to chat about your services.\n`;
 
-    const problemNote = selectedProblem ? `Problem: ${selectedProblem.problem}` : "";
+    const problemNote = selectedProblems.length
+      ? selectedProblems.length === 1
+        ? `Problem: ${selectedProblems[0].problem}`
+        : `Problems:\n${selectedProblems.map((item) => `- ${item.problem}`).join("\n")}`
+      : "";
     const budgetNote = selectedBudget
       ? `Budget: ${selectedBudget.name} · ${budgetLabel}`
       : "";
@@ -491,7 +513,7 @@ function WhatsAppOfferForm({
       interestLine,
       ``,
       `Name: ${name.trim()}`,
-      `Email: ${email.trim()}`,
+      email.trim() ? `Email: ${email.trim()}` : null,
       `Contact: ${fullPhone}`,
       `Company: ${company.trim()}`,
       `Industry: ${chosenIndustry}`,
