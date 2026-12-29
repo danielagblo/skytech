@@ -4,7 +4,9 @@ import Footer from '../../components/skytech/layout/Footer';
 import { getSettings } from '../lib/settings';
 import { getLatestBlogPosts } from '../lib/blog';
 import { getAffiliates } from '../lib/affiliates';
+import { getServiceMenus } from '../lib/pricing-display';
 import FilmFrame from '../../components/skytech/layout/FilmFrame';
+import ChatFab from '../../components/skytech/layout/ChatFab';
 import SmoothScroll from '../../components/skytech/layout/SmoothScroll';
 import { WhatsAppModalProvider } from '../../components/WhatsAppModal';
 import { DiscountClaimProvider } from '../../components/DiscountClaimModal';
@@ -37,9 +39,10 @@ export async function generateMetadata() {
 
 export default async function SiteLayout({ children }: { children: ReactNode }) {
   const settings = await getSettings();
-  const [latestPosts, affiliates] = await Promise.all([
+  const [latestPosts, affiliates, menus] = await Promise.all([
     getLatestBlogPosts(4),
     getAffiliates(),
+    getServiceMenus(),
   ]);
 
   const sponsors = affiliates.map((affiliate) => ({
@@ -68,6 +71,7 @@ export default async function SiteLayout({ children }: { children: ReactNode }) 
               <main>{children}</main>
             </FilmFrame>
             <Footer latestPosts={latestPosts} sponsors={sponsors} settings={settings} />
+            <ChatFab whatsapp={settings.whatsapp} menus={menus} />
           </div>
         </WhatsAppModalProvider>
       </DiscountClaimProvider>

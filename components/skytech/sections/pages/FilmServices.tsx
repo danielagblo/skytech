@@ -28,8 +28,8 @@ const serviceCards: ServiceCard[] = [
   {
     id: "website",
     kicker: "Website",
-    idea: "A website that cannot take the booking is just a brochure.",
-    offer: "Ours is where they ask, book, or pay, without chasing you on WhatsApp.",
+    idea: "A business website should let customers enquire, book, or pay.",
+    offer: "Skytech Ghana builds the site with hosting, a domain, search setup, and support after launch.",
     href: "/services/website",
   },
   {
